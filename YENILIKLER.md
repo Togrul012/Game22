@@ -1,6 +1,6 @@
-# 615 yenilik
+# 616 yenilik
 
-1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–615: on üçüncü versiyada əlavə olunanlar.
+1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–616: on üçüncü versiyada əlavə olunanlar.
 
 49-cu bənd (kadr həddi) üçüncü versiyada götürülüb, çünki oyun indi ekranın öz tezliyi ilə işləyir.
 
@@ -785,3 +785,4 @@
 613. Təmir 10 qəpikdir: ekrandakı düymə ilə və ya klaviaturada R
 614. Qəpiyi çatmayan üçün təmir pulsuzdur ki, oyunda ilişib qalmasın
 615. Botlar da sınanda 3 saniyə dayanıb təmir olunur
+616. Qapını qorumaq missiyaları götürüldü: yerinə Aeroport yarışı və Zavod yarışı gəldi
