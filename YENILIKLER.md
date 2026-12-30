@@ -531,3 +531,29 @@
 405. Yeni səslər: şüşə, metal, tor, alqış, nəğmə, təkər, turbo, ürək döyüntüsü, qələbə, məğlubiyyət
 406. 6 yeni siqnal, cəmi 14
 407. Otaqda telefon ləngiyəndə maşın kənara sıçramır
+
+## Versiya 8: profil, qəpiklər, missiyalar, mini oyunlar
+
+408. İlk açılışda profil yaradılır, üç yaddaş yeri var
+409. Hər profilin öz maşınları, qəpikləri, missiyaları və ayarları olur
+410. Qəpiklər: matç, missiya, mini oyun, tapşırıq və nailiyyət üçün verilir
+411. Başlanğıcda 6000 qəpik: bir güclü və ya iki sadə maşına çatır
+412. Maşınlar qarajda qəpiklə alınır, qiymətlər 2 200-dən 50 000-ə qədər
+413. Tuning: mühərrik, turbo, nitro və şinlər, hər biri üç mərhələ
+414. Oyundan sonra qısa reklama baxıb qazancı 2× etmək olur
+415. 24 missiyalıq karyera
+416. Sərbəst sürüş: vaxtsız və rəqibsiz, meydanda qəpiklər
+417. 16 mini oyun: Qapı yarışı, Slalom, Qəpik ovu, Drift ustası, Penalti, Hədəf atışı, Qapıçı, Bovlinq, Göy halqaları, Sumo, İsti bomba, Təqib, Meteor yağışı, Topu saxla, Dayanacaq, Dərbi
+418. Hər mini oyunda bürünc, gümüş və qızıl medal, şəxsi rekord
+419. 40 maşının hamısına yeni ad, üç dildə
+420. Bütün yeni yazılar, bot adları və oyun içi mesajlar üç dildə
+421. Kompüterin öz görünüşü: əqrəbli dairəvi speedometr, bütün meydanı göstərən xəritə, geniş hesab lövhəsi, səviyyə zolağı
+422. Telefonda xəritənin narıncı halqası səviyyəni göstərir, topa vuranda və qol vuranda dolur
+423. Ana menyuda top, xəritə, hava, maşın və rəng dərhal dəyişir
+424. Ekstrem qrafika oyun zamanı özünü sadələşdirmir
+425. Ekstrem: menyuda, təkrarda və qolda arxa fon yumşalır, projektorlardan işıq zolağı çıxır
+426. Daxili videokartda Ekstrem daha sürətlidir
+427. Nitro bitir: dolu balon təxminən 3 saniyəyə boşalır, düymə buraxılmayınca yenidən yanmır
+428. Təkrar düymə ilə və ya ekrana toxunmaqla keçilir, onlaynda hamı basanda keçir
+429. Döngədə maşın yana sürüşüb getmir, divara dəyəndə yapışmır
+430. 9 yeni nailiyyət

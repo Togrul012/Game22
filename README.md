@@ -1,6 +1,6 @@
 # Maşın Futbolu
 
-Brauzerdə işləyən 3D maşın futbolu: 40 maşın, 20 stadion, 1×1-dən 5×5-ə qədər matç, botlarla və ya dostlarla. Kompüterdə və telefonda oynanır. Azərbaycan, rus və ingilis dilində, qara və ağ temada. Quraşdırma və öz serverin lazım deyil.
+Brauzerdə işləyən 3D maşın futbolu: 40 maşın, 20 stadion, 24 missiya, 16 mini oyun, 1×1-dən 5×5-ə qədər matç, botlarla və ya dostlarla. Kompüterdə və telefonda oynanır. Azərbaycan, rus və ingilis dilində, qara və ağ temada. Quraşdırma və öz serverin lazım deyil.
 
 Yeniliklərin tam siyahısı: [YENILIKLER.md](YENILIKLER.md)
 
@@ -22,6 +22,25 @@ Köhnə versiya artıq yüklənibsə, eyni yolla yeni faylları üstünə yükl�
 
 Hamıda oyunun eyni versiyası olmalıdır. Otağı açan tab matç bitənə qədər açıq qalmalıdır. Telefonda otaq açmısansa, başqa tətbiqə keçmə: telefon oyunu dayandıra bilər. 5×5 otağını güclü cihazda açmaq yaxşıdır, çünki hesablamanı otağı açan edir.
 
+## Profil, qəpiklər və tuning
+
+İlk açılışda ad yazıb profil yaradırsan. Üç yaddaş yeri var, **Profil → Profili dəyiş** bölməsindən keçirsən. Profil yalnız həmin brauzerdə saxlanır: brauzerin məlumatını silsən, o da silinir.
+
+Başlanğıcda 6000 qəpik verilir. Matç, missiya, mini oyun və sərbəst sürüş qəpik qazandırır. Qarajda qəpiklə maşın alırsan və hər maşının mühərrikini, turbosunu, nitrosunu və şinlərini üç mərhələ gücləndirirsən.
+
+### Reklamla 2×
+
+Oyunun sonunda **Reklama bax: 2×** qazancı ikiqat edir. Hazırda burada oyunun öz 6 saniyəlik reklamı göstərilir və o pul gətirmir. Əsl reklam üçün reklam şirkətində hesab açıb onun mükafatlı reklam kodunu `index.html` faylına əlavə etmək və belə bir funksiya yaratmaq lazımdır:
+
+```html
+<script>
+window.MF_ADS = { rewarded: async () => {
+  // şirkətin reklamını burada göstər
+  return true; // sona qədər baxılıbsa true, bağlanıbsa false
+} };
+</script>
+```
+
 ## Telefonda idarə
 
 Oyun açılan kimi səhifə yan vəziyyətə çevrilir. **Başlamaq üçün ekrana toxun** yazısına toxunanda tam ekran və səs açılır (brauzerlər tam ekrana yalnız toxunuşdan sonra icazə verir). iPhone-da brauzer tam ekran vermir, orada oyunu ana ekrana əlavə edib oradan açmaq lazımdır.
@@ -38,7 +57,7 @@ Oyun açılan kimi səhifə yan vəziyyətə çevrilir. **Başlamaq üçün ekra
 | Qum saatı | vaxtı yavaşladır, yalnız botlarla oyunda |
 | Yuxarıdakı ikonlar | fasilə, kamera görünüşü, top kamerası, əlavə düymələr |
 
-Dairəvi xəritə maşınla birlikdə fırlanır. Ətrafındakı halqa matçın qalan vaxtını, alovun yanındakı rəqəm bu matçda vurduğun qolları göstərir.
+Dairəvi xəritə maşınla birlikdə fırlanır. Ətrafındakı narıncı halqa səviyyəni göstərir: topa vuranda, qol vuranda dolur.
 
 **Ayarlar → Telefon idarəsi** bölməsində:
 
