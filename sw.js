@@ -1,6 +1,6 @@
 // Oflayn işləmək üçün: əvvəl şəbəkə (yeni versiya dərhal görünür), internet yoxdursa yaddaş.
-const NAME = 'masin-futbolu-v2';
-const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', ...['main', 'data', 'physics', 'bot', 'net', 'car', 'ball', 'stadium', 'effects', 'post', 'input', 'camera', 'audio', 'profile'].map(f => `js/${f}.js`), 'lib/three.module.min.js', 'lib/peerjs.min.js', 'lib/addons/utils/BufferGeometryUtils.js'];
+const NAME = 'masin-futbolu-v3';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'maskable-512.png'];
 addEventListener('install', e => { skipWaiting(); e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES))); });
 addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('masin-futbolu-') && n !== NAME).map(n => caches.delete(n)))).then(() => clients.claim())));
 addEventListener('fetch', e => {
