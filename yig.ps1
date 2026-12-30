@@ -25,7 +25,8 @@ $h = Set-Part $h '<script type="module" src="js/main.js"></script>' ($tags.ToStr
 [IO.File]::WriteAllText("$out\index.html", $h, $enc)
 [IO.File]::WriteAllText("$out\manifest.webmanifest", (Set-Part (Read-Txt 'manifest.webmanifest') 'icons/' ''), $enc)
 $sw = [regex]::Replace((Read-Txt 'sw.js'), "(?m)^const FILES = .*$", "const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'maskable-512.png'];")
-$sw = Set-Part $sw "masin-futbolu-v10'" "masin-futbolu-v10g'"
+$sw = Set-Part $sw "masin-futbolu-v12'" "masin-futbolu-v12g'"
+
 [IO.File]::WriteAllText("$out\sw.js", $sw, $enc)
 Copy-Item (Join-Path $r 'icons\*.png') $out -Force
 [IO.File]::WriteAllText("$out\lisenziyalar.txt", "three.js`r`n" + (Read-Txt 'lib/THREE-LICENSE.txt') + "`r`n`r`nPeerJS`r`n" + (Read-Txt 'lib/PEERJS-LICENSE.txt') + "`r`n`r`nBarlow Condensed, Sofia Sans Extra Condensed`r`n" + (Read-Txt 'lib/fonts/LICENSE.txt'), $enc)
