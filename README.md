@@ -1,6 +1,6 @@
 # Maşın Futbolu
 
-Brauzerdə işləyən 3D maşın futbolu: 14 maşın, 1×1-dən 3×3-ə qədər matç, botlarla və ya dostlarla. Kompüterdə və telefonda oynanır. Quraşdırma və öz serverin lazım deyil.
+Brauzerdə işləyən 3D maşın futbolu: 20 maşın, 6 stadion, 1×1-dən 5×5-ə qədər matç, botlarla və ya dostlarla. Kompüterdə və telefonda oynanır. Azərbaycan, rus və ingilis dilində, qara və ağ temada. Quraşdırma və öz serverin lazım deyil.
 
 Yeniliklərin tam siyahısı: [YENILIKLER.md](YENILIKLER.md)
 
@@ -18,15 +18,20 @@ Köhnə versiya artıq yüklənibsə, eyni yolla yeni faylları üstünə yükl�
 
 1. **Dostla oyna → Otaq yarat**, qaydaları seç, **Otağı aç**. 6 simvolluq kod çıxır.
 2. Kodu və ya linki dostlarına göndər.
-3. Dostun kodu yazıb **Qoşul** basır, matç başlayır. Otağın ölçüsünə görə 6 nəfərə qədər qoşula bilər, oyun gedə-gedə də. Boş yerləri botlar tutur.
+3. Dostun kodu yazıb **Qoşul** basır, matç başlayır. Otağın ölçüsünə görə 10 nəfərə qədər oynaya bilər, oyun gedə-gedə də qoşulmaq olur. Boş yerləri botlar tutur.
 
-Otağı açan tab matç bitənə qədər açıq qalmalıdır. Telefonda otaq açmısansa, başqa tətbiqə keçmə: telefon oyunu dayandıra bilər.
+Hamıda oyunun eyni versiyası olmalıdır. Otağı açan tab matç bitənə qədər açıq qalmalıdır. Telefonda otaq açmısansa, başqa tətbiqə keçmə: telefon oyunu dayandıra bilər. 5×5 otağını güclü cihazda açmaq yaxşıdır, çünki hesablamanı otağı açan edir.
 
 ## Telefonda idarə
 
-Ekranın sol yarısına toxun, joystik barmağının altında açılır. Toxunanda maşın gedir, yana çəkəndə dönür, aşağı çəkəndə əyləc verir. Sağda Nitro, Tullan və Drift düymələri var.
+Maşın özü gedir. Sol barmağını ekranın sol yarısında istənilən yerə qoyub yana çək: maşın dönür. Aşağı çəkəndə əyləc işləyir. Sağda Nitro, Tullan, Drift, Əyləc və top kamerası düymələri var.
 
-**Ayarlar → Telefon idarəsi** bölməsində düymələrə və ya telefonu əyməyə keçmək, solaxay rejimini, avtomatik qazı, düymələrin ölçüsünü və həssaslığı dəyişmək olur.
+**Ayarlar → Telefon idarəsi** bölməsində:
+
+- sükanı seçmək: joystik, sükan çarxı, oxlar və ya telefonu əymək;
+- avtomatik qazı söndürmək, solaxay rejimini yandırmaq;
+- düymələrin ölçüsünü, görünməsini və sükanın həssaslığını dəyişmək;
+- hər düyməni barmaqla istədiyin yerə sürüşdürmək və ölçüsünü ayrıca dəyişmək.
 
 Tətbiq kimi quraşdırmaq: Android-də Chrome menyusu → **Ana ekrana əlavə et**; iPhone-da Safari → Paylaş → **Ana ekrana əlavə et**.
 
@@ -43,7 +48,8 @@ Tətbiq kimi quraşdırmaq: Android-də Chrome menyusu → **Ana ekrana əlavə 
 | B | arxaya baxmaq |
 | R | dayananda öz qapına qayıtmaq (nitro sıfırlanır) |
 | H | siqnal |
-| T, sonra 1–8 | hazır mesaj |
+| G | sərbəst məşqdə topu çağırmaq |
+| T, sonra 1–9 | hazır mesaj |
 | Tab | statistika |
 | M | xəritə |
 | F | tam ekran |
@@ -56,7 +62,7 @@ Shift-i dalbadal 5 dəfə basanda Windows "Sticky Keys" pəncərəsi açırsa, o
 
 ## Qrafika
 
-"Avto" rejimi cihaza uyğun pilləni özü seçir və kadr düşəndə yüngülləşdirir. Əl ilə **Ayarlar → Qrafika** bölməsində seçilir:
+Kadr həddi yoxdur: oyun ekranın öz tezliyinə çatmağa çalışır. "Avto" rejimi yükləmə zamanı cihazın gücünü ölçüb uyğun pilləni seçir, kadr gecikəndə isə dəqiqliyi özü azaldıb qaytarır. Pilləni **Ayarlar → Qrafika** bölməsində əl ilə də seçmək olur.
 
 | Pillə | Kimin üçün |
 |---|---|
@@ -66,7 +72,7 @@ Shift-i dalbadal 5 dəfə basanda Windows "Sticky Keys" pəncərəsi açırsa, o
 | Aşağı | zəif kompüter, orta telefon |
 | Çox zəif cihaz | köhnə telefon və kompüter |
 
-Donma olsa, bir pillə aşağı seç. Kompüterdə brauzerin aparat sürətləndirməsi yandırılmış olmalıdır.
+Telefon enerjiyə qənaət rejimindədirsə, bir çox cihaz brauzeri özü yavaşladır. Donma olsa, əvvəlcə o rejimi söndür, sonra bir pillə aşağı seç. Kompüterdə brauzerin aparat sürətləndirməsi yandırılmış olmalıdır.
 
 ## Əlaqə necə qurulur
 
@@ -84,4 +90,4 @@ Kodda dəyişiklik edəndən sonra `yig.ps1` faylını PowerShell ilə işlət: 
 
 ## İstifadə olunan kitabxanalar
 
-three.js 0.170.0 (MIT), PeerJS 1.5.4 (MIT), Barlow Condensed şrifti (OFL). Lisenziyalar `lib` qovluğundadır.
+three.js 0.170.0 (MIT), PeerJS 1.5.4 (MIT), Barlow Condensed və Sofia Sans Extra Condensed şriftləri (OFL). Lisenziyalar `lib` qovluğundadır.

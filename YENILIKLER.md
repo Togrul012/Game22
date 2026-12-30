@@ -1,6 +1,8 @@
-# 200 yenilik
+# 315 yenilik
 
-İkinci versiyada birinciyə əlavə olunanlar. Birinci versiyada olan şeylər sayılmayıb.
+1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada əlavə olunanlar.
+
+49-cu bənd (kadr həddi) üçüncü versiyada götürülüb, çünki oyun indi ekranın öz tezliyi ilə işləyir.
 
 ## Fizika
 
@@ -264,3 +266,157 @@
 198. Nitro ovçusu (500 nitro yastığı yığ)
 199. Bir saat (Meydanda 60 dəqiqə keçir)
 200. Tir! (Dirəyə 5 dəfə vur)
+
+## Telefonda sürət (üçüncü versiya)
+
+201. Kadr həddi götürülüb: oyun ekranın öz tezliyinə çatmağa çalışır (60, 90, 120, 144 Hz)
+202. Telefon üçün ayrıca yüngül qrafika yolu
+203. Meydanın işığı əvvəlcədən hesablanır, hər kadrda yox
+204. Yükləmə zamanı videokartın gücü ölçülür, pillə buna görə seçilir
+205. Kadr gecikəndə dəqiqlik ani və ilişmədən azalır, sonra özü qayıdır
+206. Bütün effektlər matçdan əvvəl hazırlanır: ilk qolda və ilk dönüşdə donma olmur
+207. Uzun matçda telefon qızanda hissəciklər və tribuna özü yüngülləşir
+208. Mini xəritə, səs və ad lövhələri telefonda daha az yük verir
+
+## Telefonda idarə
+
+209. Düymələr yenidən düzülüb: hamısı baş barmağın çatdığı yerdədir
+210. Ayrıca əyləc düyməsi
+211. Sükan çarxı ilə idarə
+212. Avtomatik qaz standart olaraq yandırılıb
+213. Düymələri barmaqla istədiyin yerə sürüşdürmək
+214. Hər düymənin ölçüsünü ayrıca dəyişmək
+215. Düymələrin toxunma sahəsi görünəndən böyükdür
+216. Seçilən ölçü ekrana sığmasa, düymələr özü yer tapır və bir-birinə dəymir
+217. Joystik barmağın arxasınca gəlir
+218. İlk matçda qısa öyrətmə
+
+## Dil və görünüş
+
+219. Rus dili
+220. İngilis dili
+221. Qara tema
+222. Ağ tema
+223. Temanın telefonun ayarına görə seçilməsi
+224. Stadionu şəkildən seçmək
+
+## Stadionlar
+
+225. Xəzər Sahili (dəniz kənarı, palmalar və buruqlar)
+226. Qobustan (qayalar arasında səhra meydanı)
+227. Neon Arena (qaranlıq zəmin, parlayan xətlər)
+228. Şahdağ (qarlı zirvələr və şam meşəsi)
+229. Məhəllə (binaların arasında həyət meydançası)
+
+## Meydan və matç
+
+230. 4×4 matç
+231. 5×5 matç (10 maşın)
+232. Kiçik meydan
+233. Böyük meydan
+234. Nəhəng meydan
+235. Meydanın ölçüsü oyunçu sayına görə özü seçilir
+236. Kubok: üç matç, hər dəfə daha güclü botlar və başqa stadion
+237. Sərbəst məşq: rəqib və vaxt yoxdur
+238. Məşqdə topu özünə çağırmaq
+239. 1 və 7 dəqiqəlik matç
+240. 1 və 10 qol limiti
+241. Bir otaqda 10 nəfərə qədər
+242. 4 yeni hazır mesaj
+243. Matçın sonunda topa sahiblik göstəricisi
+244. Botların 4×4 və 5×5 üçün yeni rolları
+
+## Fizika
+
+245. Nitro dərhal tam gücdə deyil: alışır, yığılır, sürət artdıqca zəifləyir
+246. Boş balonla nitro alışmır, bir az yığılmalıdır
+247. Tullanışın hündürlüyü maşının çəkisindən asılıdır
+248. Tullananda maşının burnu qalxır
+249. Yerə düşəndə təkərlər bir anlıq tutuşu itirir
+250. Öndəki maşının arxasında hava müqaviməti azalır
+251. Asqı yerə düşəndə sıxılıb açılır
+252. Yerindən qoparkən təkərlər yerində fırlanır və tüstü çıxır
+253. Nitro sönəndə borudan alov çırtması və səsi
+254. Nitronun alışma səsi
+255. Yerə düşmə səsi
+
+## Maşınlar
+
+256. Cəngəl (Yolsuzluq avtomobili)
+257. İldırım (Elektrik superkar)
+258. Nərgiz (Şəhər minisi)
+259. Zirvə (Qran turizmo)
+260. Polad (Zirehli yolsuzluq)
+261. Kometa (Trek bolidi)
+
+## Boyalar
+
+262. Nar
+263. Mərcan
+264. Nanə
+265. Buz mavisi
+266. Lavanda
+267. Zeytun
+268. Şampan
+269. Neon yaşıl
+
+## Naxış, disk, nitro izi və alt işıq
+
+270. Nöqtəli naxış
+271. İldırım naxışı
+272. Göy qurşağı naxışı
+273. Qrafik tor naxışı
+274. Altılıq disk
+275. Ulduz disk
+276. Qırmızı lazer izi
+277. Çəhrayı neon izi
+278. Firuzə plazma izi
+279. Ağ alov izi
+280. Firuzə alt işıq
+281. Sarı alt işıq
+282. Çəhrayı alt işıq
+
+## Qol effekti və siqnal
+
+283. İldırım effekti
+284. Vulkan effekti
+285. Qatar siqnalı
+286. Lazer siqnalı
+
+## Toplar
+
+287. Neon
+288. Buz
+289. Qarpız
+290. Ay
+
+## Hava və qaydalar
+
+291. Mavi saat
+292. Qum küləyi
+293. Kiçik top (top kiçik və cəlddir)
+294. Ağır cazibə (tullanış alçaq, top tez düşür)
+295. Buz meydanı (təkərlər çətinliklə tutur)
+296. Dəmir top (çox ağırdır və az sıçrayır)
+297. Uçan top (top havada uzun qalır, nitro sonsuzdur)
+298. Partlayış (zəif zərbə də rəqibi partladır)
+
+## Profil və nailiyyətlər
+
+299. Hər gün üç yeni tapşırıq
+300. Səviyyəyə görə rütbə
+301. Profildə kubok, yol, ən sürətli qol və oyun vaxtı
+302. Kubok sahibi (Bot kubokunu qazan)
+303. Kubok kolleksiyası (5 kubok qazan)
+304. Böyük meydan (5×5 matç oyna)
+305. Səyyah (Altı stadionun hamısında oyna)
+306. Tapşırıqçı (10 tapşırıq bitir)
+307. Uzaq yol (100 km sür)
+308. Qol maşını (250 qol vur)
+309. Yüz qələbə (100 matç qazan)
+310. Pilot (Havada 5 dəqiqə keçir)
+311. Nitro həvəskarı (10 dəqiqə nitro yandır)
+312. Het-trik ustası (5 dəfə het-trik et)
+313. Pasör (25 ötürmə ver)
+314. Veteran (100 matç oyna)
+315. Şəbəkə ulduzu (10 onlayn matç oyna)
