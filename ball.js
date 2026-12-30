@@ -14,6 +14,7 @@ const SKIN = [
   { a: [22, 26, 34], b: [240, 242, 244] }, { a: [240, 243, 247], b: [246, 248, 250], swirl: [[0, 150, 220], [240, 60, 40], [10, 160, 90]] },
   { a: [18, 26, 64], b: [226, 232, 246], star: 1 }, { a: [178, 120, 22], b: [240, 184, 60], metal: .9, rough: .24 },
   { a: [104, 62, 30], b: [128, 78, 38], rough: .7, coat: .1 }, { basket: 1, rough: .75, coat: 0 }, { beach: 1, rough: .3 }, { a: [16, 18, 22], b: [30, 33, 38], weave: 1, metal: .4, rough: .35, glow: [30, 120, 255] },
+  { a: [255, 40, 190], b: [18, 20, 46], weave: 1, rough: .3, glow: [20, 240, 255] }, { a: [120, 200, 240], b: [214, 240, 252], rough: .08, coat: 1 }, { melon: 1, rough: .35 }, { moon: 1, rough: .95, coat: 0 },
 ];
 
 function textures(skin, W) {
@@ -26,6 +27,10 @@ function textures(skin, W) {
       const e = Math.min(Math.abs(nx), Math.abs(ny), Math.abs(nz * nz * .55 + .12 - ny * ny), 1), s = sm(.012, .026, e); r = 206 * s + 20; g = 96 * s + 16; b = 34 * s + 14; hgt = 90 * s + 70 + (((x >> 2) + (y >> 2)) & 1 ? 26 : 0);
     } else if (S.beach) {
       const k = Math.floor((x / W) * 6) % 6, c = [[238, 40, 52], [250, 250, 250], [18, 104, 230], [250, 250, 250], [255, 196, 0], [250, 250, 250]][ny > .95 || ny < -.95 ? 1 : k]; [r, g, b] = c; hgt = 160;
+    } else if (S.melon) {
+      const k = Math.sin(ph * 10 + Math.sin(ny * 9) * .5 + Math.sin(ny * 23) * .3), d = k > .25 ? 1 : 0; r = d ? 24 : 96; g = d ? 78 : 170; b = d ? 30 : 62; hgt = 170;
+    } else if (S.moon) {
+      let v = 178 + 22 * Math.sin(nx * 4 + Math.sin(nz * 5)) * Math.sin(ny * 5); hgt = 150; for (let i = 0; i < 32; i++) { const d = 1 - (nx * cx[i] + ny * cy[i] + nz * cz[i]), rr = .006 + (i * 7 % 11) * .0028, e = d / rr; if (e < 1) { v *= .72; hgt = 60 + 60 * e; } else if (e < 1.5) { v += 30 * (1.5 - e); hgt = 240 - 180 * (e - 1); } } r = v; g = v * .99; b = v * .95;
     } else {
       let a = -9, q = -9, pent = 0, id = 0;
       for (let i = 0; i < 32; i++) { const d = nx * cx[i] + ny * cy[i] + nz * cz[i] - (i < 12 ? .0145 : 0); if (d > a) { q = a; a = d; pent = i < 12; id = i; } else if (d > q) q = d; } // beşbucaqlılar bir az kiçikdir
@@ -44,7 +49,7 @@ function textures(skin, W) {
 const TR = 26; // izin parça sayı
 export class BallView {
   constructor(skin, R, tier) {
-    const [map, bumpMap] = textures(skin, [256, 512, 1024][tier.car]), S = SKIN[skin]; this.R = R;
+    const [map, bumpMap] = textures(skin, tier.flat ? 256 : [256, 512, 1024][tier.car]), S = SKIN[skin]; this.R = R;
     const o = { map, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: S.weave ? .5 : .07 };
     this.mat = tier.mat === 'lam' ? new THREE.MeshLambertMaterial(o) : tier.mat === 'std' ? new THREE.MeshStandardMaterial({ ...o, bumpMap, bumpScale: 5, roughness: S.rough ?? .42, metalness: S.metal ?? 0 }) : new THREE.MeshPhysicalMaterial({ ...o, bumpMap, bumpScale: 5, roughness: S.rough ?? .42, metalness: S.metal ?? 0, clearcoat: S.coat ?? .4, clearcoatRoughness: .25 });
     const seg = [20, 36, 56][tier.car];
@@ -85,7 +90,7 @@ export class BallView {
     const sp = Math.hypot(v[0], v[1], v[2]), H = this.hist; if (dt > 0) { H.unshift([pos.x, pos.y, pos.z, Math.max(0, Math.min(1, (sp - 20) / 25))]); if (H.length > TR + 1) H.length = TR + 1; }
     this.trail.visible = vis && H.length > 2 && H.some(e => e[3] > 0); if (!this.trail.visible) return;
     for (let i = 0; i <= TR; i++) {
-      const e = H[Math.min(i, H.length - 1)], n = H[Math.min(i + 1, H.length - 1)], d = this._a.set(e[0] - n[0], e[1] - n[1], e[2] - n[2]), c = this._c.set(cam.x - e[0], cam.y - e[1], cam.z - e[2]).cross(d), q = c.length() || 1, r = R * .8 * (1 - i / TR) / q, o = i * 6;
+      const e = H[Math.min(i, H.length - 1)], n = H[Math.min(i + 1, H.length - 1)], d = this._a.set(e[0] - n[0], e[1] - n[1], e[2] - n[2]), c = this._c.set(cam.x - e[0], cam.y - e[1], cam.z - e[2]).cross(d), q = c.length() || 1, r = R * .8 * (1 - i / TR) * Math.min(1, Math.hypot(cam.x - e[0], cam.y - e[1], cam.z - e[2]) / 16) / q, o = i * 6;
       this.tp[o] = e[0] + c.x * r; this.tp[o + 1] = e[1] + c.y * r; this.tp[o + 2] = e[2] + c.z * r; this.tp[o + 3] = e[0] - c.x * r; this.tp[o + 4] = e[1] - c.y * r; this.tp[o + 5] = e[2] - c.z * r; this.ta[i * 2] = this.ta[i * 2 + 1] = e[3] * .35 * (1 - i / TR);
     }
     this.tg.attributes.position.needsUpdate = this.tg.attributes.a.needsUpdate = true;

@@ -1,4 +1,4 @@
-﻿# Oyunu qovluqsuz variantda yigir: butun kod, kitabxana ve sriftler bir index.html icinde. Netice: ..\masin-futbolu-github
+# Oyunu qovluqsuz variantda yigir: butun kod, kitabxana ve sriftler bir index.html icinde. Netice: ..\masin-futbolu-github
 $r = $PSScriptRoot; $out = Join-Path (Split-Path $r) 'masin-futbolu-github'; $enc = New-Object Text.UTF8Encoding $false
 function Read-Txt($p) { [IO.File]::ReadAllText((Join-Path $r $p)) }
 function Set-Part([string]$t, [string]$a, [string]$b) { if (-not $t.Contains($a)) { throw "Tapilmadi: $a" }; $t.Replace($a, $b) }
@@ -25,8 +25,8 @@ $h = Set-Part $h '<script type="module" src="js/main.js"></script>' ($tags.ToStr
 [IO.File]::WriteAllText("$out\index.html", $h, $enc)
 [IO.File]::WriteAllText("$out\manifest.webmanifest", (Set-Part (Read-Txt 'manifest.webmanifest') 'icons/' ''), $enc)
 $sw = [regex]::Replace((Read-Txt 'sw.js'), "(?m)^const FILES = .*$", "const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'maskable-512.png'];")
-$sw = Set-Part $sw "masin-futbolu-v2'" "masin-futbolu-v3'"
+$sw = Set-Part $sw "masin-futbolu-v3'" "masin-futbolu-v4'"
 [IO.File]::WriteAllText("$out\sw.js", $sw, $enc)
 Copy-Item (Join-Path $r 'icons\*.png') $out -Force
-[IO.File]::WriteAllText("$out\lisenziyalar.txt", "three.js`r`n" + (Read-Txt 'lib/THREE-LICENSE.txt') + "`r`n`r`nPeerJS`r`n" + (Read-Txt 'lib/PEERJS-LICENSE.txt') + "`r`n`r`nBarlow Condensed`r`n" + (Read-Txt 'lib/fonts/LICENSE.txt'), $enc)
+[IO.File]::WriteAllText("$out\lisenziyalar.txt", "three.js`r`n" + (Read-Txt 'lib/THREE-LICENSE.txt') + "`r`n`r`nPeerJS`r`n" + (Read-Txt 'lib/PEERJS-LICENSE.txt') + "`r`n`r`nBarlow Condensed, Sofia Sans Extra Condensed`r`n" + (Read-Txt 'lib/fonts/LICENSE.txt'), $enc)
 Get-ChildItem $out | Select-Object Name, Length

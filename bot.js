@@ -30,7 +30,8 @@ export class Bot {
         const side = (Math.abs(c.p[0] - bx) > 1.5 ? Math.sign(c.p[0] - bx) : -Math.sign(bx)) || 1;
         tx = Math.max(-W + 3, Math.min(W - 3, bx + side * (dist < 14 ? 9 : 7))); tz = Math.max(-L + 2, Math.min(L - 2, bz - dir * 13));
       }
-    } else if (rank === 1) { tx = b.p[0] * .5 + (this.i % 4 < 2 ? 10 : -10); tz = b.p[2] - dir * 24; } else { tx = b.p[0] * .25; tz = -dir * (L - 9); }
+    } else if (rank === 1) { tx = b.p[0] * .5 + (this.i % 4 < 2 ? 10 : -10); tz = b.p[2] - dir * 24; } else if (rank === (world.n >> 1) - 1) { tx = b.p[0] * .25; tz = -dir * (L - 9); } // sonuncu qapıçıdır
+    else if (rank === 2) { tx = -Math.sign(b.p[0] || 1) * W * .5; tz = b.p[2] - dir * 14; } else { tx = b.p[0] * .3 + (this.i % 4 < 2 ? 12 : -12); tz = b.p[2] - dir * 42; }
     if (!attack) {
       tz = Math.max(-L + 5, Math.min(L - 5, tz));
       if (c.boost < 40 && K.nitro) { // boş vaxtda yaxın nitro topla

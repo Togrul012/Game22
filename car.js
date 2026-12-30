@@ -189,6 +189,8 @@ function buildWheel(style, q) {
   if (style === 4) spoke(3, [-.2, 0, .2], .1, .15);
   if (style === 5) spoke(10, [0], .075, .14);
   if (style === 6) lean(7, .13, .35);
+  if (style === 8) spoke(6, [0], .13, .15);
+  if (style === 9) { spoke(5, [0], .16, .1); lean(5, .05, .62); lean(5, .05, -.62); }
   if (style === 7) { P.rim.push(cyl(.5, .62, .1, seg, .4, 0, 0, 0, PI / 2), new THREE.SphereGeometry(.3, 14, 8).scale(.35, 1, 1).translate(.44, 0, 0)); }
   if (q) for (let i = 0; i < 5; i++) { const a = i * PI * 2 / 5; P.disc.push(cyl(.02, .02, .05, 6, .48, Math.cos(a) * .085, Math.sin(a) * .085, 0, PI / 2)); }
   P.disc.push(cyl(.52, .52, .08, seg, .08, 0, 0, 0, PI / 2));
@@ -196,7 +198,7 @@ function buildWheel(style, q) {
 }
 
 const DECAL = /* glsl */`
-uniform vec3 uC[${KN}],uE[${KN}];uniform float uR[${KN}],uM[${KN}];uniform float uDecal,uFinish,uCoat;uniform vec3 uAcc;uniform sampler2D uTag;varying float vK;varying vec3 vP,vNo;varying vec2 vT;
+uniform vec3 uC[${KN}],uE[${KN}];uniform float uR[${KN}],uM[${KN}];uniform float uDecal,uFinish,uCoat;uniform vec3 uAcc,uSky;uniform sampler2D uTag;varying float vK;varying vec3 vP,vNo;varying vec2 vT;
 float hh(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float nn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}
 float ln(float d,float w){float a=fwidth(d);return 1.-smoothstep(w-a,w+a,d);}
@@ -211,6 +213,10 @@ vec3 decal(vec3 c,vec3 p,vec3 n){
   else if(d==7){vec2 q=(n.y>.55?p.xz:p.yz)*2.6;float a=nn(q)+.5*nn(q*2.3);c=mix(c,c*.35,step(.78,a));c=mix(c,uAcc*.8,step(.8,nn(q*1.3+9.)));}
   else if(d==8)c=mix(c,uAcc,ln(p.y-.62+.05*sin(p.z*1.4),0.));
   else if(d==9){vec2 q=vec2(.5-(p.z+.1)*sign(p.x)/.74,(p.y-.35)/.52);if(sd>.5&&q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){vec4 t=texture2D(uTag,vec2(q.x,q.y*.5));c=mix(c,t.rgb,t.a);}c=mix(c,uAcc,up*ln(ax,.13));}
+  else if(d==10){vec2 q=(n.y>.55?p.xz:p.yz)*6.;q.x+=mod(floor(q.y),2.)*.5;c=mix(c,uAcc,ln(length(fract(q)-.5),.3*smoothstep(1.6,-2.2,p.z)));}
+  else if(d==11){float y=p.y-.52-.16*abs(fract(p.z*1.15)-.5)*4.*step(.5,sd)+.16;c=mix(c,uAcc,sd*ln(abs(y),.045));c=mix(c,uAcc,up*ln(abs(ax-.12-.2*abs(fract(p.z*1.1)-.5)),.05));}
+  else if(d==12){float h=p.z*.23+.5+p.y*.2;c=mix(c,clamp(abs(fract(h+vec3(0.,.667,.333))*6.-3.)-1.,0.,1.),.85);}
+  else if(d==13){vec2 q=(n.y>.55?p.xz:p.yz)*4.5;vec2 g=abs(fract(q)-.5);c=mix(c,uAcc,max(ln(.5-g.x,.03),ln(.5-g.y,.03))*smoothstep(-2.2,1.8,p.z));}
   return c;}
 `;
 // Bir proqram bütün maşınlara çatır; fərqlər yalnız uniform-lardadır
@@ -228,7 +234,11 @@ function patchShader(s) {
       else if(kk==8)kc=texture2D(uTag,vec2(vT.x,.5+vT.y*.5)).rgb;
       diffuseColor.rgb=kc;`)
     .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=uR[kk];').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=uM[kk];')
-    .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance=uE[kk];')
+    .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance=uE[kk];
+      #ifdef GLOSS
+      {vec3 gn=normalize(vNormal),gv=normalize(vViewPosition);float gf=1.-abs(dot(gn,gv));gf*=gf;float sheen=smoothstep(.86,.98,no.y)*.1+smoothstep(.5,.9,no.y)*pow(gf,2.)*.5;float met=uM[kk];
+      totalEmissiveRadiance+=(kk==9||kk==7?.0:1.)*uSky*(gf*gf*(.25+.5*isP*uCoat)+sheen*(.5+uCoat*.5))+kc*uSky*met*(.35+.5*smoothstep(-.2,.9,no.y));}
+      #endif`)
     .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoat*=isP*uCoat;\n#endif');
 }
 
@@ -255,7 +265,7 @@ export class CarView {
     const C = Array.from({ length: KN }, () => new THREE.Color()), E = Array.from({ length: KN }, () => new THREE.Color(0)), R = new Float32Array(KN), M = new Float32Array(KN);
     const set = (k, c, m, r, e) => { C[K[k]].set(c); M[K[k]] = m; R[K[k]] = r; if (e) E[K[k]].copy(e); };
     set('paint', this.paint, fin[1], fin[2]); set('dark', 0x0b0c0e, .3, .5); set('accent', acc, .2, .35); set('chrome', 0xdde1e6, 1, .12); set('head', 0xffffff, 0, .2, new THREE.Color(1.5, 1.65, 1.9)); set('tail', 0x500000, 0, .3);
-    set('glass', 0x05070a, .9, .05); set('inside', 0x101216, .1, .8); set('plate', 0xffffff, 0, .5); set('tire', 0x0f1012, 0, .88); set('rim', [0xc4c9d0, 0xaab0b8, 0xd9b45a, 0x5a6068, 0xe8ebee, 0x30343a, 0xc4c9d0, 0xe4e7ea][look.r], .85, .24); set('disc', 0x6a6e74, .9, .4); set('brake', this.model.form.hot ? 0xd01010 : TEAM[team], .2, .4); set('helmet', TEAM[team], .1, .25);
+    set('glass', 0x05070a, .9, .05); set('inside', 0x101216, .1, .8); set('plate', 0xffffff, 0, .5); set('tire', 0x0f1012, 0, .88); set('rim', [0xc4c9d0, 0xaab0b8, 0xd9b45a, 0x5a6068, 0xe8ebee, 0x30343a, 0xc4c9d0, 0xe4e7ea, 0x1c1f24, 0xd8dce2][look.r], .85, .24); set('disc', 0x6a6e74, .9, .4); set('brake', this.model.form.hot ? 0xd01010 : TEAM[team], .2, .4); set('helmet', TEAM[team], .1, .25);
     if (tier.mat === 'lam') { C[K.chrome].multiplyScalar(.8); C[K.glass].set(0x141b26); }
     this.E = E;
     const tag = this.tag = tex(256, 256, (c, w) => { // yuxarı yarı: nömrə nişanı; aşağı yarı: yarış nömrəsi
@@ -263,10 +273,10 @@ export class CarView {
       c.fillStyle = '#f7f8fa'; c.fillRect(0, 0, w, 128); c.fillStyle = '#0a5fb4'; c.fillRect(0, 0, 26, 128); c.fillStyle = '#10151d'; c.font = `800 104px ${f}`; c.fillText('99 MF ' + String(look.n).padStart(3, '0'), w / 2 + 12, 70, 210);
       c.fillStyle = '#fff'; c.beginPath(); c.arc(w / 2, 192, 62, 0, 7); c.fill(); c.fillStyle = '#10151d'; c.font = `800 100px ${f}`; c.fillText(look.n, w / 2, 198, 96);
     });
-    this.u = { uC: { value: C }, uE: { value: E }, uR: { value: R }, uM: { value: M }, uDecal: { value: look.d }, uFinish: { value: look.f }, uCoat: { value: fin[3] }, uAcc: { value: acc }, uTag: { value: tag } };
+    this.u = { uC: { value: C }, uE: { value: E }, uR: { value: R }, uM: { value: M }, uDecal: { value: look.d }, uFinish: { value: look.f }, uCoat: { value: fin[3] }, uAcc: { value: acc }, uTag: { value: tag }, uSky: { value: tier.skyC || new THREE.Color(.3, .4, .6) } };
     const Mt = { phys: THREE.MeshPhysicalMaterial, std: THREE.MeshStandardMaterial, lam: THREE.MeshLambertMaterial }[tier.mat];
     const mat = this.mat = new Mt({ side: THREE.DoubleSide, ...(tier.mat === 'phys' ? { clearcoat: 1, clearcoatRoughness: .035 } : {}) }); if (tier.mat !== 'lam') mat.envMapIntensity = 1.2;
-    mat.userData.u = this.u; mat.onBeforeCompile = patchShader; mat.customProgramCacheKey = () => 'car';
+    mat.userData.u = this.u; mat.onBeforeCompile = patchShader; mat.customProgramCacheKey = () => 'car' + tier.mat; if (tier.mat === 'lam') mat.defines = { GLOSS: 1 };
     this.root = new THREE.Group(); this.body = new THREE.Group(); this.body.position.y = -CAR.rest; this.root.add(this.body);
     const hull = this.hull = new THREE.Mesh(B.geo, mat); hull.castShadow = tier.shadow; this.body.add(hull);
     this.own = [mat, tag];
@@ -292,7 +302,7 @@ export class CarView {
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
         }` })); this.flame.visible = false; this.body.add(this.flame); this.own.push(fg, this.flame.material);
-    this.spin = this.steer = this.lean = this.pitch = this.pv = this.lv = this.lastVf = this.fl = 0; this.shown = true; this._f = new THREE.Vector3();
+    this.spin = this.steer = this.lean = this.pitch = this.pv = this.lv = this.lastVf = this.fl = this.hy = this.hv = this.lastVy = 0; this.wasG = 1; this.shown = true; this._f = new THREE.Vector3();
     this.setWheels(0, 0, 0, 1);
   }
 
@@ -301,7 +311,7 @@ export class CarView {
 
   setWheels(steer, pitch, lean, g) {
     const o = this._o;
-    this.b.wheels.forEach(([x, y, z], i) => { const left = x < 0; o.position.set(x, y + (g ? z * pitch - x * lean : -.07), z); o.rotation.set(left ? -this.spin : this.spin, (z > 0 ? steer : 0) + (left ? Math.PI : 0), 0); o.updateMatrix(); this.wheels.setMatrixAt(i, o.matrix); });
+    this.b.wheels.forEach(([x, y, z], i) => { const left = x < 0; o.position.set(x, y + (g ? z * pitch - x * lean - this.hy : this.droop), z); o.rotation.set(left ? -this.spin : this.spin, (z > 0 ? steer : 0) + (left ? Math.PI : 0), 0); o.updateMatrix(); this.wheels.setMatrixAt(i, o.matrix); });
     this.wheels.instanceMatrix.needsUpdate = true;
   }
 
@@ -312,11 +322,14 @@ export class CarView {
     // Asqı: sürətlənmə və dönüşdə kuzov yayla yırğalanır
     const acc = dt > 0 ? Math.max(-60, Math.min(60, (vf - this.lastVf) / dt)) : 0; this.lastVf = vf;
     const g = car.ground ? 1 : 0, h = Math.min(dt, .033), soft = this.model.stat.mass;
-    this.pv += ((-acc * .0011 * soft * g - this.pitch) * 160 - this.pv * 15) * h; this.pitch += this.pv * h;
+    this.pv += ((-acc * .0014 * soft * g - this.pitch) * 160 - this.pv * 15) * h; this.pitch += this.pv * h;
     this.lv += ((car.w[1] * vf * .0009 * soft * g - this.lean) * 160 - this.lv * 15) * h; this.lean += this.lv * h;
-    this.pitch = Math.max(-.07, Math.min(.07, this.pitch)); this.lean = Math.max(-.09, Math.min(.09, this.lean));
+    // Şaquli yay: enişdə kuzov çökür və geri qalxır, tullanışda asqı açılır, yolda yüngül titrəyir
+    if (g && !this.wasG) { this.hv += Math.max(-2.4, Math.min(0, this.lastVy) * .16); this.pv += Math.min(0, this.lastVy) * -.012; } else if (!g && this.wasG && v[1] > 3) this.hv += .9; this.wasG = g; if (!g) this.lastVy = v[1]; else this.hv += (Math.random() - .5) * Math.min(1, Math.abs(vf) / 30) * .16;
+    this.hv += (-this.hy * 210 / soft - this.hv * 13) * h; this.hy = Math.max(-.17, Math.min(.09, this.hy + this.hv * h)); this.droop = (this.droop || 0) + ((g ? 0 : -.1) - (this.droop || 0)) * Math.min(1, 16 * h); this.body.position.y = -CAR.rest + this.hy;
+    this.pitch = Math.max(-.085, Math.min(.085, this.pitch)); this.lean = Math.max(-.09, Math.min(.09, this.lean));
     this.body.rotation.set(this.pitch, 0, this.lean);
-    this.spin = (this.spin + vf / this.b.R * h) % (Math.PI * 200);
+    this.spin = (this.spin + (vf + (g && Math.abs(vf) < 9 && (car.boosting || car.in.th > .9) && vf > .2 ? (9 - vf) * 1.6 : 0)) / this.b.R * h) % (Math.PI * 200);
     this.steer += (car.in.st * .45 / (1 + Math.abs(vf) * .02) - this.steer) * Math.min(1, 14 * h);
     this.setWheels(this.steer, this.pitch, this.lean, g);
     const brake = car.in.th < 0 && vf > 1, rev = car.in.th < 0 && vf < -.5; this.E[K.tail].setRGB(brake ? 9 : rev ? 3 : 1.5, rev ? 2.4 : .05, rev ? 2.2 : .03);

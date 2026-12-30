@@ -3,10 +3,10 @@
 <style>body{font:16px/1.5 system-ui;margin:32px;max-width:900px}li{margin:4px 0}.ok{color:#0a7a35}.bad{color:#c21}</style></head>
 <body><h1>Fizika və şəbəkə yoxlamaları</h1><ol id="out"></ol><p id="sum"></p>
 <script type="module">
-import { World, ARENA, BALL_R, CAR, PHASE, makeInput, wallDist } from './js/physics.js';
+import { World, ARENA, FIELDS, PADS, setArena, BALL_R, CAR, PHASE, makeInput, wallDist } from './js/physics.js';
 import { Bot } from './js/bot.js';
 import { InputQueue, packInputs, unpackInputs } from './js/net.js';
-import { MODELS, MUTATORS, WEATHERS, BOTS, cleanLook, cleanCfg, cleanName, worldOptions } from './js/data.js';
+import { MODELS, MUTATORS, WEATHERS, BOTS, SIZES, STADIUMS, FIELD_NAMES, fieldOf, cleanLook, cleanCfg, cleanName, worldOptions } from './js/data.js';
 const out = document.getElementById('out'); let bad = 0, n = 0, idx = 0;
 // test.html?part=0/3 yalniz testlerin ucde birini isledir (paralel yoxlama ucun)
 const [part, parts] = (new URLSearchParams(location.search).get('part') || '0/1').split('/').map(Number);
@@ -19,7 +19,7 @@ function t(name, f) {
   li.textContent = (ok ? '✓ ' : '✗ ') + name + (ok ? '' : ' → ' + r) + ` (${Math.round(performance.now() - t0)} ms)`; out.append(li);
 }
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const none = makeInput(), { W, L, H, GW, GH, GD } = ARENA;
+const none = makeInput(); let { W, L, H, GW, GH, GD } = ARENA; const field = id => { setArena(id); ({ W, L, H, GW, GH, GD } = ARENA); };
 const play = o => { const w = new World(true, o); w.startMatch(); w.phase = PHASE.PLAY; return w; };
 const far = w => w.cars.forEach((c, i) => { c.p[0] = (i & 1 ? 1 : -1) * (W - 4 - i); c.p[2] = 0; });
 const run = (w, i, n) => { for (let k = 0; k < n; k++) w.step([i, none]); return w; };
@@ -75,8 +75,8 @@ t('Tullanma və irəli salto: maşın təkər üstünə düşür', () => {
   return top > 2 && w.cars[0].ground === 1 || `hündürlük ${top}, yerdə ${w.cars[0].ground}`;
 });
 t('Çevrilmiş maşın özü düzəlir', () => { const w = play(), c = w.cars[0]; c.p[1] = 4; c.q = [0, 0, 1, 0]; c.ground = 0; run(w, none, 240); return c.ground === 1 || 'yerdə deyil'; });
-for (const n of [2, 4, 6]) t(`Təsadüfi idarə ilə ${n} maşın arenada qalır`, () => {
-  for (let m = 0; m < 14; m++) { const w = play({ n }), I = Array.from({ length: n }, makeInput); w.time = 1e9;
+for (const n of [2, 4, 6, 8, 10]) t(`Təsadüfi idarə ilə ${n} maşın arenada qalır`, () => {
+  for (let m = 0; m < (n > 6 ? 7 : 14); m++) { const w = play({ n }), I = Array.from({ length: n }, makeInput); w.time = 1e9;
     for (let k = 0; k < 1500; k++) {
       if (k % 20 === 0) for (const i of I) { i.th = rnd() > .2 ? 1 : -1; i.st = Math.round(rnd() * 2 - 1); i.jump = rnd() > .7 ? 1 : 0; i.boost = rnd() > .4 ? 1 : 0; i.drift = rnd() > .8 ? 1 : 0; }
       w.step(I); const e = ballOk(w); if (e) return 'top ' + e;
@@ -96,7 +96,7 @@ t('3×3 bot matçı qollarla davam edir', () => { const w = play({ n: 6, time: 2
 t('Bərabərlikdə qızıl qol, sonra matç bitir', () => { const w = play(); far(w); w.time = .01; run(w, none, 2); if (!w.golden) return 'qızıl qol başlamadı'; w.ball.p = [0, BALL_R, L - 4]; w.ball.v = [0, 0, 25]; run(w, none, 400); return w.phase === PHASE.END || 'faza ' + w.phase; });
 t('Qol limiti matçı bitirir', () => { const w = play({ cap: 1 }); far(w); w.ball.p = [0, BALL_R, L - 4]; w.ball.v = [0, 0, 25]; run(w, none, 400); return w.phase === PHASE.END || 'faza ' + w.phase; });
 t('Yaş və qarlı havada tutuş azalır', () => { const f = grip => { const w = play({ grip }), i = makeInput(); w.ball.p = [30, 2, 0]; i.th = 1; run(w, i, 90); i.st = 1; run(w, i, 60); return w.cars[0].p[0]; }; const a = f(1), b = f(.74); return a > b || `${a} ${b}`; });
-for (const n of [2, 6]) t(`Vəziyyət (${n} maşın) yazılıb oxunanda eyni davam edir`, () => {
+for (const n of [2, 6, 10]) t(`Vəziyyət (${n} maşın) yazılıb oxunanda eyni davam edir`, () => {
   const w = play({ n }), i = makeInput(); i.th = i.boost = 1; run(w, i, 70); const s = new Float32Array(w.size); if (w.write(s) !== w.size) return 'ölçü ' + w.write(s) + ' ' + w.size;
   const g = new World(false, { n }); if (g.read(s) !== w.size) return 'oxuma'; run(w, i, 30); run(g, i, 30);
   const d = Math.hypot(...w.ball.p.map((v, j) => v - g.ball.p[j])); return d < .05 || 'fərq ' + d;
@@ -117,5 +117,17 @@ t('Bütün maşın, hava və qayda birləşmələri işləyir', () => { for (let
 t('Sürət: 6 maşınlı 1 saniyəlik fizika 12 ms-dən az çəkir', () => {
   const w = play({ n: 6, time: 1e6 }), b = w.cars.map((_, i) => new Bot(i)), s = performance.now(); for (let k = 0; k < 6000; k++) w.step(b.map(x => x.think(w))); const ms = (performance.now() - s) / 100; return ms < 12 || ms.toFixed(2) + ' ms';
 });
+for (const f of [1, 2, 3]) t(`Meydan "${FIELD_NAMES[f + 1]}": top və maşınlar içəridə qalır, qol sayılır, nitro yerləri meydandadır`, () => {
+  try {
+    field(f); for (const [x, z] of PADS) if (wallDist(x, z).d > -1) return 'yastıq kənardadır ' + x + ',' + z;
+    for (let k = 0; k < 400; k++) { const w = play({ field: f }); far(w); w.auth = false; w.ball.p = [rnd() * 40 - 20, 3 + rnd() * 16, rnd() * 60 - 30]; w.ball.v = [rnd() * 124 - 62, rnd() * 60 - 30, rnd() * 124 - 62]; for (let i = 0; i < 90; i++) { w.step([none, none]); const e = ballOk(w); if (e) return e; } }
+    const w = play({ n: 10, field: f, time: 1e6 }), b = w.cars.map((_, i) => new Bot(i, BOTS[2][1])); for (const c of w.cars) if (wallDist(c.p[0], c.p[2]).d > -2) return 'başlanğıc yeri kənardadır'; for (let k = 0; k < 3600; k++) { w.step(b.map(x => x.think(w))); for (const c of w.cars) if (!c.p.every(Number.isFinite) || Math.abs(c.p[0]) > W || Math.abs(c.p[2]) > L + GD) return 'mövqe ' + c.p; }
+    const g = play({ field: f }); far(g); g.ball.p = [0, BALL_R, L - 4]; g.ball.v = [0, 0, 25]; run(g, none, 40); return g.score[0] === 1 || 'qol yoxdur';
+  } finally { field(0); }
+});
+t('5×5: on maşın başlanğıcda bir-birinə dəymir', () => { const w = play({ n: 10 }); for (let i = 0; i < 10; i++) for (let j = 0; j < i; j++) if (Math.hypot(w.cars[i].p[0] - w.cars[j].p[0], w.cars[i].p[2] - w.cars[j].p[2]) < 5) return i + ' ' + j; return true; });
+t('Öndəki maşının arxasında hava müqaviməti azalır', () => { const f = lead => { const w = play(), [a, b] = w.cars, i = makeInput(); i.th = 1; w.ball.p = [-35, 2, 0]; a.p = [20, CAR.rest, -40]; a.q = [0, 0, 0, 1]; b.q = [0, 0, 0, 1]; a.v = [0, 0, 30]; for (let k = 0; k < 90; k++) { b.p = lead ? [20, CAR.rest, a.p[2] + 9] : [-20, CAR.rest, 0]; b.v = lead ? [...a.v] : [0, 0, 0]; w.step([i, none]); } return a.v[2]; }; const a = f(1), b = f(0); return a > b + .2 || `${a} ${b}`; });
+t('Ağır maşın alçaq tullanır, nitro yerdə yumşaq başlayır', () => { const f = mass => { const w = play({ stats: [{ mass }] }), i = makeInput(); w.ball.p = [30, 2, 40]; let top = 0; for (let k = 0; k < 90; k++) { i.jump = k < 8 ? 1 : 0; w.step([i, none]); top = Math.max(top, w.cars[0].p[1]); } return top; }; const a = f(.8), b = f(1.5); return a > b + .1 && b > 1.2 || `${a} ${b}`; });
+t('Bütün ölçü və stadion seçimləri düzgün qurulur', () => { for (let s = 0; s < SIZES.length; s++) for (let f = 0; f < FIELD_NAMES.length; f++) { const c = cleanCfg({ size: s, field: f, arena: s % STADIUMS.length }), id = fieldOf(c), n = SIZES[s][1] * 2, w = play({ ...worldOptions(c, Array(n).fill(cleanLook({}))) }); if (!FIELDS[id] || w.n !== n || ARENA.id !== id) { field(0); return [s, f, id, w.n].join(); } } field(0); return true; });
 document.getElementById('sum').textContent = document.title = bad ? `${bad}/${n} uğursuz` : `Hamısı keçdi (${n})`;
 </script></body></html>

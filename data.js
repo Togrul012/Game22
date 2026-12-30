@@ -61,16 +61,23 @@ export const MODELS = [
       w: [[-2.12, .78], [-2.05, .82], [0, .84], [2, .82], [2.08, .79], [2.12, .74]], sill: [[-2.12, .36], [-2, .27], [2, .25], [2.12, .3]],
       roof: [[-1.42, .98], [-1.28, 1.2], [-1.02, 1.4], [-.4, 1.44], [0, 1.43], [.26, 1.32], [.62, .98]], cw: [[-1.42, .66], [-.8, .7], [0, .72], [.62, .68]], rp: [-1.06, .04], tum: .26, zf: 1.3, zr: -1.2, R: .335, square: 1, bumper: 1, ex: 1, four: 1, bright: 1 } },
 ];
+{ const F = i => MODELS[i].form; MODELS.push(
+  { name: 'Cəngəl', kind: 'Yolsuzluq avtomobili', stat: { top: .93, acc: 1.03, grip: 1.1, mass: 1.22, tank: 1.2 }, form: { ...F(3), lift: .14, R: .52, tw: .38, roof: [[-2.1, 1.12], [-2.04, 1.5], [-1.85, 1.7], [-.8, 1.74], [.1, 1.72], [.4, 1.62], [.7, 1.35], [.92, 1.08]], tum: .14, square: 1, bright: 0, bar: 1, pod: 1, spoil: 0 } },
+  { name: 'İldırım', kind: 'Elektrik superkar', stat: { top: 1.05, acc: 1.1, grip: 1.04, mass: 1.06, tank: .85 }, form: { ...F(1), wing: 'lip', fin: 1, scoop: 0, R: .4 } },
+  { name: 'Nərgiz', kind: 'Şəhər minisi', stat: { top: .92, acc: 1.05, grip: 1.05, mass: .8, tank: 1 }, form: { ...F(5), round: 1, bumper: 1, hot: 0, bright: 1, spoil: 0, R: .345 } },
+  { name: 'Zirvə', kind: 'Qran turizmo', stat: { top: 1.05, acc: 1, grip: 1.04, mass: 1.04, tank: 1.1 }, form: { ...F(0), wing: '', scoop: 0, spoil: 1, bright: 1, R: .4, roof: [[-1.85, .95], [-1.3, 1.14], [-.75, 1.27], [-.25, 1.3], [.15, 1.23], [.62, 1.02], [1, .82]], cw: [[-1.85, .5], [-1.1, .68], [-.3, .75], [.35, .75], [1, .67]], rp: [-1.05, .1] } },
+  { name: 'Polad', kind: 'Zirehli yolsuzluq', stat: { top: .9, acc: .98, grip: 1.02, mass: 1.45, tank: 1.4 }, form: { ...F(4), lift: .1, R: .54, tw: .42, pod: 1, square: 1, bright: 0 } },
+  { name: 'Kometa', kind: 'Trek bolidi', stat: { top: 1.03, acc: 1.07, grip: 1.12, mass: .86, tank: .9 }, form: { ...F(8), wing: 'lm', fin: 1, hood: 1, pod: 0, roofscoop: 0, ex: 4 } }); }
 
-export const PAINTS = [['Komanda rəngi', -1], ['Gecə qarası', 0x0b0d11], ['Sədəf ağı', 0xf1f3f5], ['Qan qırmızısı', 0xb00712], ['Alov narıncısı', 0xff5a08], ['Günəş sarısı', 0xffc400], ['Turş yaşıl', 0x7fd000], ['Zümrüd', 0x00703c], ['Firuzə', 0x00a9a5], ['Xəzər mavisi', 0x0072ce], ['Tünd göy', 0x0b1f66], ['Bənövşəyi', 0x5b1fa6], ['Çəhrayı', 0xf0459a], ['Bürünc', 0x8a5a2b], ['Gümüşü', 0xb9bfc7], ['Qrafit', 0x3a3f47]];
+export const PAINTS = [['Komanda rəngi', -1], ['Gecə qarası', 0x0b0d11], ['Sədəf ağı', 0xf1f3f5], ['Qan qırmızısı', 0xb00712], ['Alov narıncısı', 0xff5a08], ['Günəş sarısı', 0xffc400], ['Turş yaşıl', 0x7fd000], ['Zümrüd', 0x00703c], ['Firuzə', 0x00a9a5], ['Xəzər mavisi', 0x0072ce], ['Tünd göy', 0x0b1f66], ['Bənövşəyi', 0x5b1fa6], ['Çəhrayı', 0xf0459a], ['Bürünc', 0x8a5a2b], ['Gümüşü', 0xb9bfc7], ['Qrafit', 0x3a3f47], ['Nar', 0x7a0626], ['Mərcan', 0xff6f61], ['Nanə', 0x8fe3c0], ['Buz mavisi', 0x9ad7ff], ['Lavanda', 0xa99af0], ['Zeytun', 0x5c6628], ['Şampan', 0xd8c49a], ['Neon yaşıl', 0x39ff14]];
 export const FINISHES = [['Metallik', .55, .32, 1], ['Parlaq', .05, .3, 1], ['Mat', .15, .72, 0], ['Sədəfli', .45, .28, 1], ['Xrom', 1, .06, 0], ['Karbon', .3, .4, 1]];
-export const DECALS = ['Yoxdur', 'Qoşa zolaq', 'Yan zolaq', 'Alov', 'Altıbucaqlı', 'Damalı', 'Üçrəngli', 'Kamuflyaj', 'İki tonlu', 'Yarış nömrəsi'];
-export const RIMS = ['Qoşa beşlik', 'Klassik beşlik', 'Torlu', 'Turbo disk', 'Üçbucaq', 'Onluq', 'Bıçaq', 'Retro qapaq'];
-export const TRAILS = [['Komanda', -1], ['Mavi alov', 0x3f8bff], ['Narıncı alov', 0xff7a1a], ['Yaşıl plazma', 0x39ff5a], ['Bənövşəyi', 0xa64dff], ['Qızıl', 0xffc83a], ['Buz', 0xbfeaff], ['Göy qurşağı', -2]];
-export const GLOWS = [['Komanda', -1], ['Sönülü', 0], ['Ağ', 0xffffff], ['Mavi', 0x2f74ff], ['Qırmızı', 0xff2020], ['Yaşıl', 0x2dff5a], ['Bənövşəyi', 0xa63dff], ['Göy qurşağı', -2]];
-export const BOOMS = ['Klassik partlayış', 'Fişəng', 'Buz fırtınası', 'Qızıl yağışı', 'Qara dəlik', 'Göy qurşağı'];
-export const HORNS = ['Klassik', 'Yük maşını', 'Qoşa ton', 'Retro', 'Melodiya', 'Sirena'];
-export const BALLS = ['Klassik', 'Müasir', 'Final gecəsi', 'Qızıl', 'Retro dəri', 'Basketbol', 'Çimərlik', 'Karbon'];
+export const DECALS = ['Yoxdur', 'Qoşa zolaq', 'Yan zolaq', 'Alov', 'Altıbucaqlı', 'Damalı', 'Üçrəngli', 'Kamuflyaj', 'İki tonlu', 'Yarış nömrəsi', 'Nöqtəli', 'İldırım', 'Göy qurşağı', 'Qrafik tor'];
+export const RIMS = ['Qoşa beşlik', 'Klassik beşlik', 'Torlu', 'Turbo disk', 'Üçbucaq', 'Onluq', 'Bıçaq', 'Retro qapaq', 'Altılıq', 'Ulduz'];
+export const TRAILS = [['Komanda', -1], ['Mavi alov', 0x3f8bff], ['Narıncı alov', 0xff7a1a], ['Yaşıl plazma', 0x39ff5a], ['Bənövşəyi', 0xa64dff], ['Qızıl', 0xffc83a], ['Buz', 0xbfeaff], ['Göy qurşağı', -2], ['Qırmızı lazer', 0xff1a3c], ['Çəhrayı neon', 0xff4fd0], ['Firuzə plazma', 0x18f0e0], ['Ağ alov', 0xffffff]];
+export const GLOWS = [['Komanda', -1], ['Sönülü', 0], ['Ağ', 0xffffff], ['Mavi', 0x2f74ff], ['Qırmızı', 0xff2020], ['Yaşıl', 0x2dff5a], ['Bənövşəyi', 0xa63dff], ['Göy qurşağı', -2], ['Firuzə', 0x18f0e0], ['Sarı', 0xffd23c], ['Çəhrayı', 0xff4fd0]];
+export const BOOMS = ['Klassik partlayış', 'Fişəng', 'Buz fırtınası', 'Qızıl yağışı', 'Qara dəlik', 'Göy qurşağı', 'İldırım', 'Vulkan'];
+export const HORNS = ['Klassik', 'Yük maşını', 'Qoşa ton', 'Retro', 'Melodiya', 'Sirena', 'Qatar', 'Lazer'];
+export const BALLS = ['Klassik', 'Müasir', 'Final gecəsi', 'Qızıl', 'Retro dəri', 'Basketbol', 'Çimərlik', 'Karbon', 'Neon', 'Buz', 'Qarpız', 'Ay'];
 
 // Hava: işıq, səma və sürtünmə bir yerdə
 export const WEATHERS = [
@@ -82,10 +89,24 @@ export const WEATHERS = [
   { name: 'Tufan', key: [0xcfdcff, 2.1], pos: [18, 60, -18], fill: [0x8ea6e6, .9], hemi: [0x7f95c4, 0x17261c, .55], top: 0x04060c, hor: 0x202b40, star: 0, cloud: 1, fog: [0x141d2d, .0042], exp: 1.12, crowd: [.75, .8, 1], lamp: 1, env: .95, rain: 1.7, wet: 1, storm: 1, grip: .8 },
   { name: 'Dumanlı səhər', key: [0xffe9cf, 2.6], pos: [-46, 40, 30], fill: [0xc2d4ee, 1.1], hemi: [0xd6e2ee, 0x55663c, 1.2], top: 0x7d9cbf, hor: 0xd9dfe2, star: 0, cloud: .7, fog: [0xc4cfd8, .0085], exp: .92, crowd: [1.3, 1.3, 1.3], lamp: .4, env: 1, grip: .94 },
   { name: 'Şimal işığı', key: [0xd6fff0, 2.6], pos: [24, 60, 22], fill: [0x9fd8ff, 1], hemi: [0x9ae6d0, 0x24404a, .65], top: 0x01060c, hor: 0x06232c, star: 1.2, cloud: 0, aurora: 1, fog: [0x061a20, .0012], exp: 1.08, crowd: [.9, 1.05, 1.05], lamp: 1, env: .95, grip: .97 },
+  { name: 'Mavi saat', key: [0xe8eeff, 2.9], pos: [22, 60, 26], fill: [0x9db8ff, 1.4], hemi: [0x9fb6ff, 0x33513a, .95], top: 0x0a1a4a, hor: 0x4a6bb8, star: .5, cloud: .35, fog: [0x2c4274, .0014], exp: 1.05, crowd: [1.05, 1.1, 1.25], lamp: 1, env: 1, grip: 1 },
+  { name: 'Qum küləyi', key: [0xffd9a0, 2.9], pos: [40, 48, -20], fill: [0xe0b98a, 1.1], hemi: [0xe8c79a, 0x7a6238, 1.3], top: 0x9a7a50, hor: 0xd9b27c, star: 0, cloud: .6, fog: [0xcfa670, .0072], exp: .92, crowd: [1.4, 1.25, 1], lamp: .4, env: 1, grip: .9 },
 ];
 
-export const SIZES = [['1 × 1', 1], ['2 × 2', 2], ['3 × 3', 3]];
-export const TIMES = [['2 dəqiqə', 120], ['3 dəqiqə', 180], ['5 dəqiqə', 300], ['10 dəqiqə', 600]];
+// Stadionlar. n: tribuna mərtəbələri, roof: dam, bg: mənzərə, surf: örtük, a/b: zolaq rəngləri, sign: divardakı ad
+export const STADIUMS = [
+  { name: 'Bakı Arena', info: 'Üç mərtəbə, dam və alov qüllələr', n: 3, roof: 1, bg: 'city', surf: 'grass', a: '#2a6121', b: '#3d7a2d', edge: '#23262b', line: 'rgba(246,250,244,.94)', conc: 0x5b636e, sign: 'BAKI ARENA' },
+  { name: 'Xəzər Sahili', info: 'Dəniz kənarı, palmalar və buruqlar', n: 2, roof: 0, bg: 'sea', surf: 'grass', a: '#1f6a3c', b: '#2f8450', edge: '#c9b48a', line: 'rgba(255,255,255,.95)', conc: 0x8d9aa6, sign: 'XƏZƏR SAHİLİ', ground: 0xb8a273 },
+  { name: 'Qobustan', info: 'Qayalar arasında səhra meydanı', n: 1, roof: 0, bg: 'desert', surf: 'grass', a: '#6b7a2c', b: '#82903a', edge: '#a5835a', line: 'rgba(255,248,232,.95)', conc: 0xa08460, sign: 'QOBUSTAN', ground: 0xa07c50 },
+  { name: 'Neon Arena', info: 'Qaranlıq zəmin, parlayan xətlər', n: 3, roof: 1, bg: 'neon', surf: 'neon', a: '#0d1230', b: '#141b42', edge: '#070a18', line: '#36e6ff', conc: 0x2a2f55, sign: 'NEON ARENA', ground: 0x080a16 },
+  { name: 'Şahdağ', info: 'Qarlı zirvələr və şam meşəsi', n: 2, roof: 0, bg: 'mount', surf: 'grass', a: '#256b34', b: '#338244', edge: '#d9e2ea', line: 'rgba(255,255,255,.95)', conc: 0x6a5a4a, sign: 'ŞAHDAĞ', ground: 0xcfd9e2 },
+  { name: 'Məhəllə', info: 'Binaların arasında həyət meydançası', n: 1, roof: 0, rows: 7, bg: 'blocks', surf: 'court', a: '#2b5f8f', b: '#2b5f8f', edge: '#8c3b2e', line: 'rgba(255,255,255,.95)', conc: 0x7c7f84, sign: 'MƏHƏLLƏ', ground: 0x4a4d50 },
+];
+export const FIELD_NAMES = ['Avtomatik', 'Kiçik', 'Standart', 'Böyük', 'Nəhəng']; const FIELD_ID = [-1, 1, 0, 2, 3];
+export const fieldOf = c => (c.field ? FIELD_ID[c.field] : [0, 0, 0, 2, 3][c.size]); // çox maşın üçün meydan özü böyüyür
+
+export const SIZES = [['1 × 1', 1], ['2 × 2', 2], ['3 × 3', 3], ['4 × 4', 4], ['5 × 5', 5]];
+export const TIMES = [['2 dəqiqə', 120], ['3 dəqiqə', 180], ['5 dəqiqə', 300], ['10 dəqiqə', 600], ['1 dəqiqə', 60], ['7 dəqiqə', 420]];
 export const MUTATORS = [
   { name: 'Klassik', info: 'Adi qaydalar', mod: {} },
   { name: 'Nəhəng top', info: 'Top iki dəfə böyükdür', mod: { ballR: 2.7, ballMass: 1.5 } },
@@ -96,23 +117,29 @@ export const MUTATORS = [
   { name: 'Çimərlik topu', info: 'Yüngül və yavaş düşən top', mod: { ballMass: .35, ballGrav: .4, ballDrag: 4, ballR: 2.3 } },
   { name: 'Ağır top', info: 'Topu yerindən tərpətmək çətindir', mod: { ballMass: 3, ballE: .45 } },
   { name: 'Turbo top', info: 'Hər sıçrayışda daha sürətli', mod: { ballE: 1.02, ballMass: .8 } },
+  { name: 'Kiçik top', info: 'Top kiçik və cəlddir', mod: { ballR: 1.05, ballMass: .7 } },
+  { name: 'Ağır cazibə', info: 'Tullanış alçaq, top tez düşür', mod: { grav: 1.6, ballGrav: 1.7 } },
+  { name: 'Buz meydanı', info: 'Təkərlər çətinliklə tutur', mod: { grip: .45, ballRoll: .3 } },
+  { name: 'Dəmir top', info: 'Çox ağırdır və az sıçrayır', mod: { ballMass: 5, ballE: .2, ballR: 1.4 } },
+  { name: 'Uçan top', info: 'Top havada uzun qalır, nitro sonsuzdur', mod: { ballGrav: .3, nitro: 1 } },
+  { name: 'Partlayış', info: 'Zəif zərbə də rəqibi partladır', mod: { fast: 24, nitro: 1 } },
 ];
 export const BOTS = [['Asan', { sp: .62, aim: .35, nitro: 0, air: 0 }], ['Orta', { sp: .85, aim: .16, nitro: .5, air: .4 }], ['Çətin', { sp: 1, aim: .06, nitro: .85, air: .8 }], ['Əfsanə', { sp: 1, aim: 0, nitro: 1, air: 1 }]];
-export const CHATS = ['Əla qol!', 'Qapıya qayıt!', 'Topu mənə ver!', 'Bağışla!', 'Az qala!', 'Əla qurtarış!', 'Vay!', 'Yaxşı oyun!'];
-export const BOTNAMES = ['Rüzgar', 'Elçin', 'Nihad', 'Aysel', 'Tural', 'Günel', 'Samir', 'Ləman'];
+export const CHATS = ['Əla qol!', 'Qapıya qayıt!', 'Topu mənə ver!', 'Bağışla!', 'Az qala!', 'Əla qurtarış!', 'Vay!', 'Yaxşı oyun!', 'Mən hücumdayam!', 'Müdafiədəyəm!', 'Nitro lazımdır!', 'Hazıram!'];
+export const BOTNAMES = ['Rüzgar', 'Elçin', 'Nihad', 'Aysel', 'Tural', 'Günel', 'Samir', 'Ləman', 'Orxan', 'Nigar'];
 
 export const DEFAULT_LOOK = { m: 0, p: 0, f: 0, d: 1, r: 0, t: 0, g: 0, b: 0, h: 0, n: 10 };
 const LIM = { m: MODELS, p: PAINTS, f: FINISHES, d: DECALS, r: RIMS, t: TRAILS, g: GLOWS, b: BOOMS, h: HORNS };
 const int = (v, n, d = 0) => (Number.isInteger(v) && v >= 0 && v < n ? v : d);
 // Başqa oyunçudan gələn hər dəyər yoxlanır
 export function cleanLook(l) { const o = {}; for (const k in LIM) o[k] = int(l?.[k], LIM[k].length, DEFAULT_LOOK[k]); o.n = int(l?.n, 100, 10); return o; }
-export const DEFAULT_CFG = { size: 0, time: 2, mut: 0, weather: 0, ball: 0, bot: 1, cap: 0, replay: 1, demo: 1 };
-export const CAPS = [['Limitsiz', 0], ['3 qol', 3], ['5 qol', 5], ['7 qol', 7]];
+export const DEFAULT_CFG = { size: 0, time: 2, mut: 0, weather: 0, ball: 0, bot: 1, cap: 0, replay: 1, demo: 1, arena: 0, field: 0 };
+export const CAPS = [['Limitsiz', 0], ['3 qol', 3], ['5 qol', 5], ['7 qol', 7], ['10 qol', 10], ['1 qol', 1]];
 export function cleanCfg(c) {
-  return { size: int(c?.size, 3), time: int(c?.time, 4, 2), mut: int(c?.mut, MUTATORS.length), weather: int(c?.weather, WEATHERS.length), ball: int(c?.ball, BALLS.length), bot: int(c?.bot, 4, 1), cap: int(c?.cap, 4), replay: int(c?.replay, 2, 1), demo: int(c?.demo, 2, 1) };
+  return { size: int(c?.size, SIZES.length), time: int(c?.time, TIMES.length, 2), mut: int(c?.mut, MUTATORS.length), weather: int(c?.weather, WEATHERS.length), ball: int(c?.ball, BALLS.length), bot: int(c?.bot, 4, 1), cap: int(c?.cap, CAPS.length), arena: int(c?.arena, STADIUMS.length), field: int(c?.field, 5), replay: int(c?.replay, 2, 1), demo: int(c?.demo, 2, 1) };
 }
 export function worldOptions(cfg, looks) {
   const w = WEATHERS[cfg.weather], m = MUTATORS[cfg.mut].mod;
-  return { n: SIZES[cfg.size][1] * 2, time: TIMES[cfg.time][1], cap: CAPS[cfg.cap][1], replay: cfg.replay, demo: cfg.demo, wet: w.wet ? 1 : 0, ...m, grip: w.grip * (m.grip || 1), stats: looks.map(l => MODELS[l.m].stat) };
+  return { n: SIZES[cfg.size][1] * 2, field: fieldOf(cfg), time: TIMES[cfg.time][1], cap: CAPS[cfg.cap][1], replay: cfg.replay, demo: cfg.demo, wet: w.wet ? 1 : 0, ...m, grip: w.grip * (m.grip || 1), stats: looks.map(l => MODELS[l.m].stat) };
 }
 export const cleanName = s => (typeof s === 'string' ? s.replace(/\s+/g, ' ').trim().slice(0, 14) : '');

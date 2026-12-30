@@ -1,10 +1,10 @@
 // Bütün səslər Web Audio ilə yaradılır, səs faylı yoxdur.
 import { GEARS } from './physics.js';
 // Mühərrik xarakteri: [əsas ton, sərtlik, dərinlik]
-const ENG = [[1.12, 1.1, .8], [1.3, 1.2, .7], [.95, .8, .9], [.82, .8, 1.1], [.76, .9, 1.2], [1.1, 1, .8], [.7, 1.25, 1.4], [.98, 1, 1], [1.15, 1.2, .9], [1.4, 1.2, .7], [.72, .7, 1.1], [.6, 1.3, 1.5], [1.75, 1.3, .5], [.92, .9, .9]];
+const ENG = [[1.12, 1.1, .8], [1.3, 1.2, .7], [.95, .8, .9], [.82, .8, 1.1], [.76, .9, 1.2], [1.1, 1, .8], [.7, 1.25, 1.4], [.98, 1, 1], [1.15, 1.2, .9], [1.4, 1.2, .7], [.72, .7, 1.1], [.6, 1.3, 1.5], [1.75, 1.3, .5], [.92, .9, .9], [.72, 1, 1.3], [1.9, .5, .4], [1.2, .85, .7], [1.02, 1.05, .9], [.66, 1.2, 1.4], [1.35, 1.35, .8]];
 
 export class Sound {
-  constructor() { this.ctx = null; this.vol = .7; this.crowdV = 1; this.cars = []; this.max = 6; this.nextDrum = 8; }
+  constructor() { this.ctx = null; this.vol = .7; this.crowdV = 1; this.cars = []; this.max = 6; this.step = 0; this.nextDrum = 8; }
   start() { // yalnız istifadəçinin toxunuşundan sonra
     if (this.ctx) { this.ctx.resume(); return; } const C = window.AudioContext || window.webkitAudioContext; if (!C) return; const c = this.ctx = new C();
     this.master = c.createGain(); this.master.gain.value = this.vol; this.master.connect(c.createDynamicsCompressor()).connect(c.destination);
@@ -28,7 +28,7 @@ export class Sound {
   setRain(v) { this.rainV = v; if (this.ctx) this.rain.gain.setTargetAtTime(v * .05, this.ctx.currentTime, .5); }
 
   engine(i, car, model, dist, side, on, mine, dt) {
-    const e = this.cars[i]; if (!e) return; const t = this.ctx.currentTime, sp = Math.hypot(car.v[0], car.v[1], car.v[2]), near = on && !(car.dead > 0) ? 1 / (1 + dist * dist * .008) : 0, [tone, bite, deep] = ENG[model] || ENG[0], th = Math.abs(car.in.th);
+    const e = this.cars[i]; if (!e) return; e.w = (e.w || 0) + dt; if (e.w < this.step) return; dt = e.w; e.w = 0; const t = this.ctx.currentTime, sp = Math.hypot(car.v[0], car.v[1], car.v[2]), near = on && !(car.dead > 0) ? 1 / (1 + dist * dist * .008) : 0, [tone, bite, deep] = ENG[model] || ENG[0], th = Math.abs(car.in.th);
     // Dövrlər fizikadakı real ötürücüdən gəlir
     const lo = car.gear ? GEARS[car.gear - 1] * .72 : 0, hi = Math.min(GEARS[car.gear], 56), rev = Math.max(0, Math.min(1.15, (sp - lo) / (hi - lo)));
     const want = (46 + (sp < .5 ? th * 18 : 26 + rev * 74 + car.gear * 5) + (car.ground ? 0 : 24)) * tone * (car.shiftT > 0 ? .8 : 1); e.rpm += (want - e.rpm) * Math.min(1, dt * 11);
@@ -60,6 +60,9 @@ export class Sound {
   pad(big) { this.tone(big ? 420 : 620, big ? 1250 : 990, .13, big ? .3 : .12, 'triangle'); }
   jump(k) { this.burst(500, .8, .22 * k, .16, 'bandpass', 1500); }
   shift(k) { this.burst(1900, 1.4, .1 * k, .09, 'bandpass', 700); }
+  backfire(k) { this.burst(260, .7, .4 * k, .12, 'lowpass', 70); this.burst(1700, .8, .16 * k, .07); }
+  ignite(k) { this.burst(900, .6, .26 * k, .3, 'bandpass', 3200); this.tone(70, 130, .22 * k, .22); }
+  land(p, k) { const v = Math.min(1, p / 16) * k; this.tone(74, 36, .5 * v, .2); this.burst(420, .7, .24 * v, .12, 'lowpass', 120); this.burst(3400, 2, .05 * v, .1); }
   empty() { this.burst(3000, 1, .1, .25, 'highpass', 6000); }
   beep(last) { this.tone(last ? 1050 : 620, last ? 1050 : 620, .25, last ? .55 : .2, 'square'); }
   chat() { this.tone(740, 740, .08, .08, 'triangle'); this.tone(990, 990, .08, .1, 'triangle', .08); }
@@ -68,7 +71,7 @@ export class Sound {
   pop() { this.burst(420, .5, .16, .4, 'lowpass', 70); this.burst(2600, .7, .05, .5, 'highpass', 5000, .1); }
   whistle(n = 1) { for (let k = 0; k < n; k++) for (const d of [0, .22]) { const l = k === n - 1 && d ? .75 : .16; this.tone(2350, 2280, .12, l, 'triangle', d + k * .5); this.tone(2480, 2420, .08, l, 'sine', d + k * .5); } }
   horn(kind, k) {
-    const n = [[[440, .35, 0], [554, .35, 0]], [[155, .7, 0], [196, .7, 0], [233, .7, 0]], [[392, .16, 0], [523, .3, .18]], [[330, .22, 0], [262, .4, .2]], [[523, .12, 0], [659, .12, .13], [784, .12, .26], [1047, .3, .39]], []][kind] || [];
+    const n = [[[440, .35, 0], [554, .35, 0]], [[155, .7, 0], [196, .7, 0], [233, .7, 0]], [[392, .16, 0], [523, .3, .18]], [[330, .22, 0], [262, .4, .2]], [[523, .12, 0], [659, .12, .13], [784, .12, .26], [1047, .3, .39]], [], [[277, .9, 0], [330, .9, 0], [370, .9, 0], [440, .9, 0]], [[1760, .08, 0], [1320, .08, .09], [990, .08, .18], [740, .14, .27]]][kind] || [];
     for (const [f, d, t] of n) this.tone(f, f * .995, .13 * k, d, 'sawtooth', t); if (kind === 5) for (let i = 0; i < 3; i++) { this.tone(520, 980, .12 * k, .22, 'triangle', i * .44); this.tone(980, 520, .12 * k, .22, 'triangle', i * .44 + .22); }
   }
   cheer(g, dur) { if (!this.ctx) return; const p = this.crowd.gain, t = this.ctx.currentTime; p.cancelScheduledValues(t); p.setTargetAtTime(g, t, .12); p.setTargetAtTime(.05, t + dur, 1.3); }

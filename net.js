@@ -1,8 +1,9 @@
 // Brauzerlər arasında birbaşa əlaqə (WebRTC). PeerJS yalnız kodla bir-birini tapmaq üçündür.
-// Ulduz quruluşu: otağı açan hamıya bağlıdır, hesablamanı o aparır. Bir otaqda 6 nəfərə qədər.
+// Ulduz quruluşu: otağı açan hamıya bağlıdır, hesablamanı o aparır. Bir otaqda 10 nəfərə qədər.
 import { makeInput } from './physics.js';
+import { t } from './i18n.js';
 
-const PREFIX = 'masin-futbolu-v2-';
+const PREFIX = 'masin-futbolu-v3-';
 const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // oxşar simvollar (0/O, 1/I/L) yoxdur
 export const CODE_LEN = 6;
 const REDUNDANT = 16; // hər paket son 16 girişi daşıyır, itki hiss olunmur
@@ -67,12 +68,12 @@ class Link {
       let m; try { m = JSON.parse(typeof d === 'string' ? d : new TextDecoder().decode(d)); } catch { return; }
       if (!m || typeof m !== 'object' || this.dead) return;
       this.lastRx = now();
-      if (m.t === 'full') net.fail('Bu otaq doludur.');
-      else if (m.t === 'bye') this.drop('Rəqib oyundan çıxdı.');
+      if (m.t === 'full') net.fail(t('Bu otaq doludur.'));
+      else if (m.t === 'bye') this.drop(t('Rəqib oyundan çıxdı.'));
       else net.on.msg(this, m);
     });
-    conn.on('close', () => this.drop(this.up ? 'Rəqiblə əlaqə kəsildi.' : errText('timeout')));
-    conn.on('error', () => this.drop(this.up ? 'Rəqiblə əlaqə kəsildi.' : errText('timeout')));
+    conn.on('close', () => this.drop(this.up ? t('Rəqiblə əlaqə kəsildi.') : errText('timeout')));
+    conn.on('error', () => this.drop(this.up ? t('Rəqiblə əlaqə kəsildi.') : errText('timeout')));
   }
   receive(buf) {
     if (this.dead || !(buf instanceof ArrayBuffer) || !buf.byteLength) return;
@@ -133,7 +134,7 @@ export class Net {
   send(o, except) { for (const l of this.links) if (l !== except && l.up) l.send(o); }
   pulse() { // saniyədə bir: gecikmə ölçüsü və səssiz qırılmanın tutulması
     const f = new Float64Array(2); new Uint8Array(f.buffer)[0] = 3; f[1] = now();
-    for (const l of [...this.links]) { l.raw(f.buffer); if (l.up && now() - l.lastRx > 7000) l.drop('Rəqiblə əlaqə kəsildi.'); }
+    for (const l of [...this.links]) { l.raw(f.buffer); if (l.up && now() - l.lastRx > 7000) l.drop(t('Rəqiblə əlaqə kəsildi.')); }
   }
   fail(reason) { if (this.dead) return; this.close(); this.on.close(reason); }
   close() {
@@ -144,9 +145,9 @@ export class Net {
 
 function errText(type) {
   switch (type) {
-    case 'peer-unavailable': return 'Belə otaq tapılmadı. Kodu yoxla və otağın hələ açıq olduğuna bax.';
-    case 'browser-incompatible': return 'Bu brauzer birbaşa əlaqəni dəstəkləmir. Chrome, Edge və ya Safari ilə aç.';
-    case 'timeout': case 'webrtc': return 'Birbaşa əlaqə qurulmadı. Şəbəkə bunu bloklaya bilər: başqa internetlə (məsələn, evdəki Wi-Fi) yoxla.';
-    default: return 'Qoşulma xidmətinə çatmaq olmadı. İnterneti yoxla və yenidən cəhd et.';
+    case 'peer-unavailable': return t('Belə otaq tapılmadı. Kodu yoxla və otağın hələ açıq olduğuna bax.');
+    case 'browser-incompatible': return t('Bu brauzer birbaşa əlaqəni dəstəkləmir. Chrome, Edge və ya Safari ilə aç.');
+    case 'timeout': case 'webrtc': return t('Birbaşa əlaqə qurulmadı. Şəbəkə bunu bloklaya bilər: başqa internetlə (məsələn, evdəki Wi-Fi) yoxla.');
+    default: return t('Qoşulma xidmətinə çatmaq olmadı. İnterneti yoxla və yenidən cəhd et.');
   }
 }

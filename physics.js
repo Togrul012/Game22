@@ -1,7 +1,9 @@
 // Oyunun fizikası. Qrafikadan asılı deyil: eyni kod ev sahibində, qonaqda və testdə işləyir.
 // Oxlar: x = eninə, y = yuxarı, z = uzununa (qapılar ±z tərəfdədir). Maşının burnu lokal +z-dir. Vahidlər: metr, saniyə.
 
-export const ARENA = { W: 44, L: 66, H: 28, R: 16, GW: 9, GH: 6.6, GD: 6.5 };
+// Meydan ölçüləri: 0 standart, 1 kiçik, 2 böyük, 3 nəhəng (5×5 üçün)
+export const FIELDS = [{ W: 44, L: 66, H: 28, R: 16, GW: 9, GH: 6.6, GD: 6.5 }, { W: 36, L: 52, H: 25, R: 14, GW: 8.2, GH: 6.2, GD: 6 }, { W: 49, L: 73, H: 30, R: 17.5, GW: 9.6, GH: 6.8, GD: 6.8 }, { W: 54, L: 80, H: 32, R: 19, GW: 10.4, GH: 7.1, GD: 7 }];
+export const ARENA = { ...FIELDS[0], id: 0 };
 export const BALL_R = 1.6;
 export const CAR = { hx: 1.0, hy: 0.5, hz: 2.2, rest: 0.6, clear: 0.1 };
 export const TICK = 1 / 60;
@@ -15,10 +17,16 @@ const PULL = 13, POWER = 298, DRAG = 0.0076, NOS = 15, NOS_USE = 21;
 // Ötürücülərin son sürətləri (m/s)
 export const GEARS = [9, 16, 23, 30, 38, 99];
 
-export const PADS = [];
-for (const [x, z] of [[36, 0], [-36, 0], [33, 50], [-33, 50], [33, -50], [-33, -50]]) PADS.push([x, z, 1]);
-for (const [x, z] of [[18, 0], [-18, 0]]) PADS.push([x, z, 0]);
-for (const [x, z] of [[0, 15], [16, 26], [-16, 26], [0, 34], [37, 25], [-37, 25], [11, 45], [-11, 45], [0, 58], [20, 58], [-20, 58], [26, 13], [-26, 13]]) PADS.push([x, z, 0], [x, -z, 0]);
+export const PADS = []; const PAD0 = [];
+for (const [x, z] of [[36, 0], [-36, 0], [33, 50], [-33, 50], [33, -50], [-33, -50]]) PAD0.push([x, z, 1]);
+for (const [x, z] of [[18, 0], [-18, 0]]) PAD0.push([x, z, 0]);
+for (const [x, z] of [[0, 15], [16, 26], [-16, 26], [0, 34], [37, 25], [-37, 25], [11, 45], [-11, 45], [0, 58], [20, 58], [-20, 58], [26, 13], [-26, 13]]) PAD0.push([x, z, 0], [x, -z, 0]);
+for (const p of PAD0) PADS.push([...p]);
+// Meydanı dəyişir: ölçülər və yastıqlar yerindəcə yenilənir, hamı eyni obyekti görür
+export function setArena(id) {
+  if (ARENA.id === id || !FIELDS[id]) return; Object.assign(ARENA, FIELDS[id], { id });
+  PAD0.forEach(([x, z], i) => { PADS[i][0] = x * ARENA.W / 44; PADS[i][1] = z * ARENA.L / 66; });
+}
 
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 export const makeInput = () => ({ th: 0, st: 0, roll: 0, jump: 0, boost: 0, drift: 0, reset: 0 });
@@ -71,14 +79,14 @@ export function wallDist(x, z) {
   return wall;
 }
 
-const SPOT = [[0, 42], [-15, 48], [15, 48]]; // başlanğıc yerləri (komandadaxili)
+const SPOT = [[0, 42], [-15, 48], [15, 48], [-29, 40], [29, 40]]; // başlanğıc yerləri (komandadaxili)
 
 export class World {
   // opt: n (maşın sayı), time, cap, replay, demo, grav, ballGrav, ballR, ballMass, ballE, ballDrag, ballRoll, nitro, grip, wet, stats
   constructor(auth = true, opt = {}) {
     this.auth = auth;
-    this.opt = { n: 2, time: 300, cap: 0, replay: 0, demo: 1, grav: 1, ballGrav: 1, ballR: BALL_R, ballMass: 1, ballE: 0.66, ballDrag: 1, ballRoll: 1, nitro: 0, grip: 1, wet: 0, stats: [], ...opt };
-    this.R = this.opt.ballR; this.n = this.opt.n;
+    this.opt = { n: 2, field: 0, time: 300, cap: 0, replay: 0, demo: 1, grav: 1, ballGrav: 1, ballR: BALL_R, ballMass: 1, ballE: 0.66, ballDrag: 1, ballRoll: 1, nitro: 0, fast: FAST, grip: 1, wet: 0, stats: [], ...opt };
+    setArena(this.opt.field); this.R = this.opt.ballR; this.n = this.opt.n;
     this.cars = Array.from({ length: this.n }, (_, i) => makeCar(this.opt.stats[i]));
     this.ball = { p: [0, this.R, 0], v: [0, 0, 0], w: [0, 0, 0] };
     this.pads = new Float32Array(PADS.length);
@@ -106,8 +114,8 @@ export class World {
   }
 
   placeCar(i, boost, home) {
-    const c = this.cars[i], o = i & 1, s = o ? 1 : -1, [x, z] = SPOT[(i >> 1) % 3];
-    c.p = [x * s, CAR.rest, s * (home ? 58 : z)]; c.v = [0, 0, 0]; c.w = [0, 0, 0];
+    const c = this.cars[i], o = i & 1, s = o ? 1 : -1, [x, z] = SPOT[(i >> 1) % 5], kx = ARENA.W / 44, kz = ARENA.L / 66;
+    c.p = [x * s * kx, CAR.rest, s * (home ? ARENA.L - 8 : z * kz)]; c.v = [0, 0, 0]; c.w = [0, 0, 0];
     // Yan maşınlar mərkəzə baxır
     const yaw = Math.atan2(-c.p[0], -c.p[2]); c.q = [0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)];
     c.boost = this.opt.nitro === 1 ? 100 : this.opt.nitro === 2 ? 0 : boost;
@@ -184,17 +192,17 @@ export class World {
     if (n.reset && this.phase === PHASE.PLAY && Math.hypot(v[0], v[1], v[2]) < 4) { this.placeCar(i, 0, true); return; }
 
     // Nitro: klapan açılanda təzyiq 0.25 saniyəyə yığılır, balon boşaldıqca təzyiq və dartı düşür
-    const valve = !frozen && n.boost && c.boost > 0;
+    const valve = !frozen && n.boost && c.boost > (c.spool > 0 ? 0 : 1.5), s3 = Math.hypot(v[0], v[1], v[2]); // boşalmış balon yenidən alışmır
     c.boosting = valve ? 1 : 0;
     c.spool = valve ? Math.min(1, c.spool + dt / 0.25) : Math.max(0, c.spool - dt / 0.12);
     if (valve && o.nitro !== 1) c.boost = Math.max(0, c.boost - NOS_USE / S.tank * (0.55 + 0.45 * c.spool) * dt);
-    const jet = c.spool > 0 ? NOS * c.spool * (0.72 + 0.28 * Math.min(1, c.boost / 40)) / Math.sqrt(S.mass) : 0;
+    const jet = c.spool > 0 ? NOS * c.spool * (0.72 + 0.28 * Math.min(1, c.boost / 40)) / Math.sqrt(S.mass) * (1.1 - 0.16 * Math.min(1, s3 / 50)) * (c.ground && s3 < 9 ? 0.62 + 0.38 * s3 / 9 : 1) : 0; // yerindən qalxanda təkərlər boşuna fırlanır
 
     if (c.ground) {
       const yl = 1 / (Math.hypot(fx, fz) || 1), gx = fx * yl, gz = fz * yl, lx = gz, lz = -gx;
       let vf = v[0] * gx + v[2] * gz, vl = v[0] * lx + v[2] * lz;
-      const sp = Math.abs(vf), drift = !frozen && n.drift, grip = S.grip * o.grip * (1 + 0.00012 * sp * sp); // sürətdə aşağı basma qüvvəsi
-      let a = 0, used = 0;
+      const sp = Math.abs(vf), drift = !frozen && n.drift, load = c.airT < 0 ? 0.55 : 1, grip = S.grip * o.grip * load * (1 + 0.00012 * sp * sp); // sürətdə aşağı basma qüvvəsi
+      let a = 0, used = 0; if (c.airT < 0) c.airT = Math.min(0, c.airT + dt); // ağır enişdən sonra təkərlər bir an tutmur
       const gas = valve && th >= 0 ? 1 : th;
       if (gas !== 0 && vf * gas < -0.5) { a = Math.sign(gas) * 40 * grip * Math.abs(gas); used = 0.5; } // əyləc
       else if (gas > 0) {
@@ -206,7 +214,7 @@ export class World {
       else a = -Math.sign(vf) * Math.min(sp / dt, frozen ? 30 : 3.4); // mühərriklə əyləc və yuvarlanma
       while (c.gear > 0 && sp < GEARS[c.gear - 1] * S.top * 0.78) c.gear--;
       if (c.shiftT > 0) c.shiftT -= dt;
-      a += jet - Math.sign(vf) * DRAG / (S.top * S.top) * vf * vf;
+      a += jet - Math.sign(vf) * DRAG * this.draft(c, i, gx, gz, sp) / (S.top * S.top) * vf * vf;
       vf += a * dt;
       // Yan sürüşmə: təkərin tutuşu məhduddur, həddi keçəndə maşın sürüşür
       const lim = (drift ? 11 : 40 * (1 - used * 0.35)) * grip;
@@ -220,7 +228,8 @@ export class World {
       v[0] = gx * vf + lx * vl; v[2] = gz * vf + lz * vl;
       spin(c.q, 0, c.w[1], 0, dt);
       upright(c.q, 1 - Math.exp(-14 * dt));
-      if (press) { v[1] = 8.4; c.ground = 0; c.jumpT = 0.2; c.canFlip = 1; c.airT = 0; this.emit('jump', c.p[0], c.p[1], c.p[2], 1, i); }
+      if (press) { // hidravlik asqı: ağır maşın bir az alçaq qalxır, fırlanma və qazın burnu qaldırması havada davam edir
+        v[1] = 8.4 / Math.sqrt(Math.sqrt(S.mass)); const up = -0.3 * Math.max(0, gas) - (valve ? 0.25 : 0); c.w[0] = lx * up; c.w[2] = lz * up; c.ground = 0; c.jumpT = 0.2; c.canFlip = 1; c.airT = 0; this.emit('jump', c.p[0], c.p[1], c.p[2], 1, i); }
     } else {
       c.airT += dt; c.slip = 0;
       if (c.jumpT > 0) { c.jumpT -= dt; if (jump) v[1] += 14 * dt; else c.jumpT = 0; }
@@ -239,7 +248,7 @@ export class World {
         this.emit('jump', c.p[0], c.p[1], c.p[2], 1.4, i);
       } else {
         const roll = clamp((n.roll || 0) + (n.drift ? st : 0), -1, 1), yaw = n.drift ? 0 : st;
-        const k = 1 - Math.exp(-7 * dt), a = th * 2.7, b = yaw * 2.4, d = -roll * 4;
+        const k = 1 - Math.exp(-(th || st || roll ? 6.5 : 1.8) * dt), a = th * 2.7, b = yaw * 2.4, d = -roll * 4;
         for (let j = 0; j < 3; j++) c.w[j] += (M[j] * a + M[3 + j] * b + M[6 + j] * d - c.w[j]) * k;
       }
       spin(c.q, c.w[0], c.w[1], c.w[2], dt);
@@ -257,7 +266,7 @@ export class World {
       if (!c.ground && v[1] < -4) this.emit('land', c.p[0], 0, c.p[2], -v[1], i);
       if (low < 0) c.p[1] -= low;
       if (M[4] > 0.9 && c.p[1] < CAR.rest + 0.38) {
-        if (!c.ground) { c.ground = 1; c.flipT = 0; c.canFlip = 0; }
+        if (!c.ground) { c.ground = 1; c.flipT = 0; c.canFlip = 0; c.airT = 0; if (v[1] < -7) { const f = 1 - Math.min(0.09, (-v[1] - 7) * 0.008); v[0] *= f; v[2] *= f; c.airT = -Math.min(0.28, (-v[1] - 7) * 0.025); } }
         v[1] = 0;
       } else {
         v[1] = Math.max(v[1], v[1] < -3 ? -v[1] * 0.2 : 0); c.flipT = 0;
@@ -266,6 +275,13 @@ export class World {
       }
     }
     if (c.ground) { c.p[1] += (CAR.rest - c.p[1]) * Math.min(1, 20 * dt); if (c.p[1] > CAR.rest + 0.4) c.ground = 0; }
+  }
+
+  // Qabaqdakı maşının arxasında hava müqaviməti azalır
+  draft(c, i, gx, gz, sp) {
+    if (sp < 18) return 1;
+    for (let j = 0; j < this.n; j++) { if (j === i) continue; const o = this.cars[j], dx = o.p[0] - c.p[0], dz = o.p[2] - c.p[2], f = dx * gx + dz * gz; if (f > 3 && f < 17 && Math.abs(dx * gz - dz * gx) < 2 && o.v[0] * gx + o.v[2] * gz > 14) return 0.55; }
+    return 1;
   }
 
   // Maşının 4 küncü divarlara və qapıya qarşı
@@ -321,9 +337,9 @@ export class World {
     const vn = (a.v[0] - b.v[0]) * nx + (a.v[1] - b.v[1]) * ny + (a.v[2] - b.v[2]) * nz;
     if (vn <= 0) return;
     // Səsdən sürətli zərbə: rəqib partlayır
-    if (this.opt.demo && (ia & 1) !== (ib & 1) && this.phase === PHASE.PLAY && vn > 24) {
+    if (this.opt.demo && (ia & 1) !== (ib & 1) && this.phase === PHASE.PLAY && vn > Math.min(24, this.opt.fast * .55)) {
       const va = Math.hypot(a.v[0], a.v[1], a.v[2]), vb = Math.hypot(b.v[0], b.v[1], b.v[2]);
-      if (Math.max(va, vb) > FAST) { const w = va > vb; this.blow(w ? b : a, w ? ib : ia, w ? ia : ib); return; }
+      if (Math.max(va, vb) > this.opt.fast) { const w = va > vb; this.blow(w ? b : a, w ? ib : ia, w ? ia : ib); return; }
     }
     const J = vn * 1.35, I = 1.6;
     a.v[0] -= nx * J * ka; a.v[1] -= ny * J * ka; a.v[2] -= nz * J * ka;

@@ -4,13 +4,13 @@ import { TEAM, TRAILS } from './data.js';
 import { rainbow } from './car.js';
 
 class Points {
-  constructor(scene, additive, N) {
+  constructor(scene, additive, N, cap = 260) {
     this.i = 0; this.n = N; this.p = new Float32Array(N * 3); this.c = new Float32Array(N * 4); this.s = new Float32Array(N * 2); this.v = new Float32Array(N * 3); this.life = new Float32Array(N); this.max = new Float32Array(N).fill(1);
     this.a0 = new Float32Array(N); this.g = new Float32Array(N); this.drag = new Float32Array(N); this.grow = new Float32Array(N); const g = this.geo = new THREE.BufferGeometry();
     const at = (n, a, k) => { const b = new THREE.BufferAttribute(a, k); b.setUsage(THREE.DynamicDrawUsage); g.setAttribute(n, b); }; at('position', this.p, 3); at('aC', this.c, 4); at('aS', this.s, 2); this.scale = { value: 800 };
     this.mesh = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: { k: this.scale }, transparent: true, depthWrite: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
       vertexShader: `attribute vec4 aC;attribute vec2 aS;uniform float k;varying vec4 c;varying float r;
-        void main(){c=aC;r=aS.y;vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=aC.a>0.?min(aS.x*k/-p.z,260.):0.;}`,
+        void main(){c=aC;r=aS.y;vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=aC.a>0.?min(aS.x*k/-p.z,${cap.toFixed(1)}):0.;}`,
       fragmentShader: `varying vec4 c;varying float r;void main(){vec2 u=gl_PointCoord-.5;float a;
         if(r>0.){float s=sin(r),q=cos(r);u=vec2(u.x*q-u.y*s,u.x*s+u.y*q);u.y/=max(.15,abs(cos(r*1.7)));a=step(abs(u.x),.3)*step(abs(u.y),.2);} else {float d=length(u)*2.;a=smoothstep(1.,0.,d);a*=a;}
         if(a*c.a<.004)discard;gl_FragColor=vec4(c.rgb,a*c.a);
@@ -60,13 +60,13 @@ const r = (a = 1) => (Math.random() * 2 - 1) * a, R = Math.random, COL = TEAM.ma
 
 export class Effects {
   constructor(scene, tier, weather) {
-    this.scene = scene; this.glow = new Points(scene, true, tier.parts); this.soft = new Points(scene, false, tier.parts); this.skids = new Skids(scene, tier.parts / 2 | 0); this.wet = weather.wet; this.snow = weather.snow;
-    this.shock = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), new THREE.ShaderMaterial({ uniforms: { c: { value: new THREE.Color() }, a: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    this.scene = scene; this.glow = new Points(scene, true, tier.parts, tier.cap); this.soft = new Points(scene, false, tier.parts, tier.cap); this.skids = new Skids(scene, tier.parts / 2 | 0); this.wet = weather.wet; this.snow = weather.snow;
+    this.shock = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), new THREE.ShaderMaterial({ uniforms: { c: { value: new THREE.Color() }, a: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: tier.flat ? THREE.FrontSide : THREE.DoubleSide,
       vertexShader: 'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}', fragmentShader: 'uniform vec3 c;uniform float a;varying vec3 n,v;void main(){float f=pow(clamp(1.-abs(dot(normalize(n),normalize(v))),0.,1.),3.);gl_FragColor=vec4(c*f*a*3.,1.);}' }));
-    this.shock.visible = false; this.shock.renderOrder = 9; scene.add(this.shock); this.shockT = 1; this.shockR = 46; this.density = 1; this.shake = 0; this.acc = new Float32Array(8); this.jobs = []; this.confetti = 0;
+    this.shock.visible = false; this.shock.renderOrder = 9; scene.add(this.shock); this.shockT = 1; this.shockR = 46; this.density = this.base = tier.dens || 1; this.shake = 0; this.acc = new Float32Array(10); this.spool = new Float32Array(10); this.gear = new Uint8Array(10); this.air = new Float32Array(10); this.jobs = []; this.confetti = 0;
   }
   dispose() { for (const m of [this.glow.mesh, this.soft.mesh, this.skids.mesh, this.shock]) { this.scene.remove(m); m.geometry.dispose(); m.material.dispose(); } }
-  clear() { this.skids.clear(); this.glow.clear(); this.soft.clear(); this.jobs.length = 0; this.confetti = 0; }
+  clear() { this.spool.fill(0); this.skids.clear(); this.glow.clear(); this.soft.clear(); this.jobs.length = 0; this.confetti = 0; this.shockT = 1; this.shock.visible = false; }
   setSize(h, fov) { this.glow.scale.value = this.soft.scale.value = h / (2 * Math.tan(fov * Math.PI / 360)); }
 
   hit(x, y, z, p, near = 1) {
@@ -88,15 +88,24 @@ export class Effects {
     if (style === 2) { sh.set(.5, .8, 1); this.ball(x, y, z, 300 * d, 10, 22, new THREE.Color(.35, .7, 1), .4, 1.7, 5); for (let i = 0; i < 120 * d; i++) this.soft.add(x, y, z, r(16), R() * 14, r(16), .6, 2, .8, .93, 1, .95, 9, 1, 0, .1 + R() * 6); }
     if (style === 3) { sh.set(1, .7, .1); this.ball(x, y, z, 160 * d, 6, 16, new THREE.Color(1, .6, .06), .4, 1.2, 6); this.jobs.push({ t: 0, until: 2.4, f: dt => { for (let i = 0; i < dt * 170 * d; i++) this.glow.add(x + r(16), 16 + R() * 5, z - Math.sign(z) * R() * 20, r(1), -2, r(1), .3, 2.4, 3.4, 2, .3, 1, 9, .4); } }); }
     if (style === 4) { this.jobs.push({ t: 0, until: .75, f: dt => { for (let i = 0; i < dt * 420 * d; i++) { const a = R() * 6.28, e = r(1), q = 9 + R() * 5; this.glow.add(x + Math.cos(a) * q, y + Math.abs(e) * 7, z + Math.sin(a) * q, -Math.cos(a) * q * 2.2 - Math.sin(a) * 9, -Math.abs(e) * 14, -Math.sin(a) * q * 2.2 + Math.cos(a) * 9, .35, .42, 1.6, .5, 3.4, 1, 0, 0); } this.shockT = 1; } }); this.jobs.push({ t: .8, f: () => { this.shockT = 0; this.shockR = 70; sh.set(.7, .25, 1.4); this.shake = 1.5; this.ball(x, y, z, 420 * d, 14, 34, new THREE.Color(.45, .1, 1), .5, 1.2, 4); } }); }
+    if (style === 6) { sh.set(.4, .6, 1.6); for (let k = 0; k < 7; k++) this.jobs.push({ t: k * .16, f: () => { let px = x + r(14), pz = z - Math.sign(z) * R() * 18; for (let h = 26; h > 0; h -= 1.1) { px += r(1.1); pz += r(1.1); this.glow.add(px, h, pz, 0, 0, 0, 1.5, .3, 1.6, 2.2, 4, 1, 0, 0, -2); } this.glow.add(px, .6, pz, 0, 0, 0, 9, .2, 2, 2.4, 3.4, 1, 0, 0, 20); this.onBoom?.(); } }); }
+    if (style === 7) { sh.set(1.2, .3, .05); this.jobs.push({ t: 0, until: 1.6, f: dt => { for (let i = 0; i < dt * 260 * d; i++) { const a = R() * 6.28, q = 2 + R() * 7; this.glow.add(x, .5, z, Math.cos(a) * q, 16 + R() * 14, Math.sin(a) * q, .55, 1.9, 3.6, .7 + R(), .08, 1, 17, .2); } for (let i = 0; i < dt * 30 * d; i++) this.soft.add(x + r(1.5), 1, z + r(1.5), r(3), 7 + R() * 6, r(3), 1.5, 2, .1, .08, .08, .5, -1, .7, 3); } }); }
     if (style !== 4) for (let i = 0; i < 70 * d; i++) this.soft.add(x, y, z, r(12), R() * 10, r(12), 1.6, 1.2 + R(), .3 + c.r * .4, .3 + c.g * .4, .3 + c.b * .4, .28, -1, 1.6, 4);
     this.glow.add(x, y, z, 0, 0, 0, 16, .35, 2.5, 2.5, 2.8, 1, 0, 0, 60); this.confetti = 2.6; this.confWho = who; this.confZ = z;
   }
   firework(x, y, z, c) { this.ball(x, y, z, 110 * this.density, 11, 6, c === 1 ? new THREE.Color().setHSL(R(), 1, .5) : c, .45, 1.5, 5); this.glow.add(x, y, z, 0, 0, 0, 7, .2, 2, 2, 2, 1, 0, 0, 20); this.onBoom?.(); }
   party(who) { for (let i = 0; i < 16; i++) this.jobs.push({ t: i * .45, f: () => this.firework(r(38), 18 + R() * 12, r(50), R() < .6 ? COL[who] : 1) }); }
 
-  trail(i, view, car, q, dt, t) { // nitro qığılcımı, toz, su sıçrantısı, təkər izi
+  // Nitro klapanı bağlananda egzozdan qısa partlayış; startdan əvvəl təzyiqin havaya buraxılması
+  pop(P, fx, fy, fz) { for (let k = 0; k < 7 * this.density + 1; k++) this.glow.add(P[0] - fx * 2.5, P[1] - fy * 2.4 - .3, P[2] - fz * 2.5, -fx * 9 + r(2), r(1.5), -fz * 9 + r(2), .5, .16 + R() * .1, 3.4, 1.7, .5, 1, 0, 2, -1.4); }
+  purge(P, fx, fz) { if (R() < .75) for (const s of [-1, 1]) this.soft.add(P[0] + fx * 1.2 + fz * s * .5, P[1] + .3, P[2] + fz * 1.2 - fx * s * .5, fz * s * 5 + r(.8), 6 + R() * 2, -fx * s * 5 + r(.8), .35, .5, .92, .96, 1, .5, 2, 1.6, 2.6); }
+
+  trail(i, view, car, q, dt, t, ready) { // nitro qığılcımı, toz, su sıçrantısı, təkər izi
     if (car.dead > 0) return;
     const sp = Math.hypot(car.v[0], car.v[2]), fx = 2 * (q.x * q.z + q.w * q.y), fy = 2 * (q.y * q.z - q.w * q.x), fz = 1 - 2 * (q.x * q.x + q.y * q.y), b = view.b, P = car.p;
+    const was = this.spool[i], now = car.spool || 0; this.spool[i] = now; if (was > .55 && now < was && was >= .99) { this.pop(P, fx, fy, fz); this.onPop?.(i); } else if (was < .05 && now > was) this.onIgnite?.(i);
+    if (ready && car.in.boost) this.purge(P, fx, fz);
+    if (car.ground && sp < 9 && !this.wet && (car.boosting || car.in.th > .9) && sp > .3 && R() < dt * (car.boosting ? 60 : 24) * this.density) { const [x, , z] = b.wheels[2 + (R() * 2 | 0)]; this.soft.add(P[0] + fz * x + fx * z, .2, P[2] - fx * x + fz * z, -fx * 3 + r(1), .8 + R(), -fz * 3 + r(1), .6, .9, .78, .8, .8, .3, -.4, 1.2, 2.2); } // yerindən qalxanda təkər tüstüsü
     if (car.boosting) { const tr = TRAILS[view.look.t][1]; this.acc[i] += dt * 120 * this.density;
       while (this.acc[i] > 1) { this.acc[i]--; const e = b.ex[R() * b.ex.length | 0], c = tr === -2 ? rainbow(t + R() * .4, T) : view.trail, u = R() * dt; this.glow.add(P[0] - car.v[0] * u - fx * 2.9 + fz * e[0], P[1] - car.v[1] * u - fy * 2.6 - .6 + e[1], P[2] - car.v[2] * u - fz * 2.9 - fx * e[0], car.v[0] * .35 - fx * 9 + r(1.2), car.v[1] * .3 - fy * 9 + r(1.2), car.v[2] * .35 - fz * 9 + r(1.2), .42, .32 + R() * .25, .4 + c.r * 2.6, .4 + c.g * 2.3, .4 + c.b * 2.6, .75, 0, 2, -.6); } }
     const slide = car.ground ? Math.abs(car.slip) : 0, a = slide > 3 ? Math.min(.5, slide * .05) : 0;
