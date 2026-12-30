@@ -1,6 +1,6 @@
-# 407 yenilik
+# 480 yenilik
 
-1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci versiyada əlavə olunanlar.
+1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu versiyada əlavə olunanlar.
 
 49-cu bənd (kadr həddi) üçüncü versiyada götürülüb, çünki oyun indi ekranın öz tezliyi ilə işləyir.
 
@@ -557,3 +557,53 @@
 428. Təkrar düymə ilə və ya ekrana toxunmaqla keçilir, onlaynda hamı basanda keçir
 429. Döngədə maşın yana sürüşüb getmir, divara dəyəndə yapışmır
 430. 9 yeni nailiyyət
+431. Yeni ad: Nitro Fırtınası | Nitro Storm | Нитро Шторм
+432. 9 açıq xəritə: Gecə Şəhəri, Səhra Kanyonu, Konteyner Limanı, Aeroport, Qar Aşırımı, Sahil Yolu, Böyük Avtodrom, Payız Kəndi, Duz Gölü
+433. Yarışlar və missiyaların çoxu bu xəritələrdə keçir, stadionlar futbol üçün qalıb
+434. Hər açıq xəritənin öz havası, yolu, binaları, tramplinləri və mini xəritəsi
+435. 14 yeni mini oyun, cəmi 30: Küçə yarışı, Ralli, Taksi, Sürət radarı, Qızıl yol və digərləri
+436. Yarışlar rəqiblərlə: yer, dövrə və vaxt yuxarıda yazılır
+437. Mini oyunun xəritəsini siyahıdaca dəyişmək olur
+438. 60 missiya, fəsillərə bölünüb
+439. Açıq xəritələrdə sərbəst sürüş: vaxt yoxdur, qəpik yığ, tramplindən uç
+440. Sərbəst sürüşdə o gedişin ən yüksək sürəti yazılır
+441. Launch control: 3-2-1 sayılanda qazı düzgün anda bas, güclü başla
+442. Tez basanda təkərlər boşa fırlanır
+443. Hər maşının ötürücüsü: FWD, RWD və ya AWD
+444. Ötürücü qarajda maşının xarakteristikasında görünür
+445. FWD, RWD və AWD fərqli sürülür
+446. Tuning 4 hissədən 12 hissəyə çıxdı, hər biri 3 mərhələ
+447. Yeni hissələr: əyləclər, sürətlər qutusu, asqı, yüngül kuzov, nitro təzyiqi, aerodinamika, nitro doldurucu, egzoz
+448. Maşın alanda təsdiq soruşulur
+449. Qarajdakı hər bəzək qəpiklədir
+450. Bəzəyi almadan maşının üstündə sınamaq olur
+451. "Al" və "Hamısını al" düymələri, ümumi məbləğ göstərilir
+452. 18 disk, 8-i yeni
+453. 12 spoyler, giqant və üçqat qanad daxil
+454. 12 dam bəzəyi: tac, bayraq, buynuz, raket mühərriki, qılınc və digərləri
+455. 24 naxış, 10-u yeni
+456. 10 boya növü, 4-ü yeni
+457. Rəngli təkər tüstüsü
+458. 20 siqnal səsi
+459. 12 qol partlayışı
+460. Qaraj 4 bölməyə ayrıldı: Maşın, Tuning, Rəng, Bəzək
+461. Qəpiklər daha yavaş yığılır
+462. Oyunun sonunda 2× üçün 6 saniyəlik maşın təklifi göstərilir, real reklam yoxdur
+463. Təklif olunan maşına 20% endirim, qarajda gözləyir
+464. Nitro daha gec bitir
+465. Nitro sürdükcə yavaş-yavaş dolur
+466. Telefonda spidometr yuxarı qalxdı
+467. Mühərrik səsi daha gur
+468. Fərqli mühərrik səsləri: V8, dördsilindrli, V12, elektrik, yük maşını
+469. Ayarlar səhifəsi yenidən quruldu: bölmələr, kartlar, açarlar, sürüşdürgəclər
+470. Ayarlarda yeni "Yaddaş" bölməsi
+471. Google Drive-da saxlama (Client ID yazılandan sonra açılır)
+472. İki cihazın profili fərqlidirsə, oyun hansının qalacağını soruşur
+473. Profili 6 simvolluq kodla başqa cihaza köçürmək
+474. Profili fayla saxlamaq və fayldan bərpa etmək
+475. Açıq xəritələrdə tamaşaçı səsi yoxdur
+476. Boş nitro yastığı kiçik narıncı nöqtə ilə göstərilir
+477. Kapotdakı naxışlar düzgün görünür
+478. Sınaq yarışında qapını buraxanda oyun bitmir, 2 saniyə cərimə yazılır
+479. Telefonda açıq xəritələrin səması qabaqcadan hazırlanır, oyun yüngül işləyir
+480. Bütün yeni yazılar üç dildə

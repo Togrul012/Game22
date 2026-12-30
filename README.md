@@ -1,6 +1,6 @@
-# Maşın Futbolu
+# Nitro Fırtınası
 
-Brauzerdə işləyən 3D maşın futbolu: 40 maşın, 20 stadion, 24 missiya, 16 mini oyun, 1×1-dən 5×5-ə qədər matç, botlarla və ya dostlarla. Kompüterdə və telefonda oynanır. Azərbaycan, rus və ingilis dilində, qara və ağ temada. Quraşdırma və öz serverin lazım deyil.
+Brauzerdə işləyən 3D maşın futbolu və yarışlar: 40 maşın, 20 stadion, 9 açıq xəritə, 60 missiya, 30 mini oyun, 1×1-dən 5×5-ə qədər matç, botlarla və ya dostlarla. Kompüterdə və telefonda oynanır. Azərbaycan, rus və ingilis dilində, qara və ağ temada. Quraşdırma və öz serverin lazım deyil.
 
 Yeniliklərin tam siyahısı: [YENILIKLER.md](YENILIKLER.md)
 
@@ -24,23 +24,36 @@ Hamıda oyunun eyni versiyası olmalıdır. Otağı açan tab matç bitənə qə
 
 ## Profil, qəpiklər və tuning
 
-İlk açılışda ad yazıb profil yaradırsan. Üç yaddaş yeri var, **Profil → Profili dəyiş** bölməsindən keçirsən. Profil yalnız həmin brauzerdə saxlanır: brauzerin məlumatını silsən, o da silinir.
+İlk açılışda ad yazıb profil yaradırsan. Üç yaddaş yeri var, **Profil → Profili dəyiş** bölməsindən keçirsən. Profil həmin brauzerdə saxlanır: brauzerin məlumatını silsən, o da silinir. Başqa cihaza keçirmək və ya ehtiyat saxlamaq üçün aşağıdakı "Yaddaş" bölməsinə bax.
 
-Başlanğıcda 6000 qəpik verilir. Matç, missiya, mini oyun və sərbəst sürüş qəpik qazandırır. Qarajda qəpiklə maşın alırsan və hər maşının mühərrikini, turbosunu, nitrosunu və şinlərini üç mərhələ gücləndirirsən.
+Başlanğıcda 6000 qəpik verilir. Matç, missiya, mini oyun və sərbəst sürüş qəpik qazandırır. Qarajda qəpiklə maşın və bəzək alırsan, hər maşının 12 hissəsini üç mərhələ gücləndirirsən. Bəzəyi almadan maşının üstündə sınamaq olur. Hər maşının ötürücüsü (FWD, RWD və ya AWD) xarakteristikasında yazılıb və sürüşünü dəyişir.
 
-### Reklamla 2×
+### 2× qazanc
 
-Oyunun sonunda **Reklama bax: 2×** qazancı ikiqat edir. Hazırda burada oyunun öz 6 saniyəlik reklamı göstərilir və o pul gətirmir. Əsl reklam üçün reklam şirkətində hesab açıb onun mükafatlı reklam kodunu `index.html` faylına əlavə etmək və belə bir funksiya yaratmaq lazımdır:
+Oyunun sonunda **Təklifə bax: 2×** düyməsi 6 saniyəlik maşın təklifi göstərir və qazancı ikiqat edir. Bu, oyunun öz təklifidir, real reklam yoxdur. Göstərilən maşın qarajda 20% ucuz olur.
 
-```html
-<script>
-window.MF_ADS = { rewarded: async () => {
-  // şirkətin reklamını burada göstər
-  return true; // sona qədər baxılıbsa true, bağlanıbsa false
-} };
-</script>
-```
+### Launch control
 
+Yarışdan əvvəl 3-2-1 sayılanda qazı düzgün anda bassan, maşın güclü başlayır. Çox tez bassan, təkərlər boşa fırlanır.
+
+## Yaddaş: başqa cihaza keçirmək
+
+**Ayarlar → Yaddaş** bölməsində üç yol var:
+
+- **Kod:** bir cihazda kod al, o birində yaz. Köçürmə bitənə qədər oyun hər iki cihazda açıq qalmalıdır.
+- **Fayl:** profili fayla saxla, sonra istədiyin cihazda həmin faylı seç.
+- **Google:** profil sənin Google Drive hesabında saxlanır və özü yenilənir. Əvvəlcə aşağıdakı addımlar bir dəfə edilməlidir.
+
+### Google ilə saxlamanı açmaq
+
+Google bunun üçün sayt sahibinin öz hesabında yaradılan nömrə (Client ID) istəyir. O gizli deyil, saytda açıq qala bilər.
+
+1. [console.cloud.google.com](https://console.cloud.google.com) saytında yeni layihə yarat.
+2. **APIs & Services → Library** bölməsində **Google Drive API** tap və **Enable** bas.
+3. **OAuth consent screen** bölməsində **External** seç, oyunun adını və e-poçtunu yaz. İcazələrə (scopes) `https://www.googleapis.com/auth/drive.appdata` əlavə et. Bu icazə yalnız oyunun öz gizli faylına aiddir, digər faylları oyun görmür.
+4. Oyunu başqaları da işlədəcəksə, həmin bölmədə **Publish app** bas. Basmasan, yalnız test istifadəçiləri kimi əlavə etdiyin hesablar girə bilər.
+5. **Credentials → Create credentials → OAuth client ID** seç, növü **Web application**. **Authorized JavaScript origins** sahəsinə saytın ünvanını yaz, məsələn `https://ISTIFADECI-ADIN.github.io` (sonunda `/` və oyunun qovluğu olmadan).
+6. Verilən nömrəni `index.html` faylında `window.MF_GOOGLE = ''` sətrində dırnaqların arasına yaz.
 ## Telefonda idarə
 
 Oyun açılan kimi səhifə yan vəziyyətə çevrilir. **Başlamaq üçün ekrana toxun** yazısına toxunanda tam ekran və səs açılır (brauzerlər tam ekrana yalnız toxunuşdan sonra icazə verir). iPhone-da brauzer tam ekran vermir, orada oyunu ana ekrana əlavə edib oradan açmaq lazımdır.
