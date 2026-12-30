@@ -74,6 +74,20 @@ t('Tullanma və irəli salto: maşın təkər üstünə düşür', () => {
   for (let k = 0; k < 200; k++) { i.jump = k < 6 || (k > 14 && k < 18) ? 1 : 0; w.step([i, none]); top = Math.max(top, w.cars[0].p[1]); }
   return top > 2 && w.cars[0].ground === 1 || `hündürlük ${top}, yerdə ${w.cars[0].ground}`;
 });
+// Tullanma: hər yoxlama sadə bir oyunçu hərəkətidir
+const hop = (keys, n, o = {}, each) => { const w = play(o), c = w.cars[0], i = makeInput(); w.ball.p = [30, 2, 40]; w.cars[1].p = [W - 5, CAR.rest, 0]; if (o.v) c.v = [0, 0, o.v]; let lo = 9, top = 0, air = 0, jumps = 0; for (let k = 0; k < n; k++) { Object.assign(i, { th: 0, st: 0, jump: 0, boost: 0 }, keys(k, c)); const g = c.ground, vy = c.v[1]; w.step([i, none]); if (c.v[1] - vy > 4 && c.v[1] > 4) jumps++; const u = 1 - 2 * (c.q[0] ** 2 + c.q[2] ** 2); lo = Math.min(lo, c.p[1]); top = Math.max(top, c.p[1]); if (!c.ground) air++; each?.(c, k, u); } return { c, w, lo, top, air, jumps, up: 1 - 2 * (c.q[0] ** 2 + c.q[2] ** 2) }; };
+t('Tullanma: yerə dəyməzdən bir az əvvəl basılan düymə itmir', () => {
+  const a = hop(k => ({ jump: k < 2 ? 1 : 0 }), 200); let land = 0; hop(k => ({ jump: k < 2 ? 1 : 0 }), 200, {}, (c, k) => { if (!land && k > 5 && c.ground) land = k; });
+  if (a.jumps !== 1) return 'bir basışda ' + a.jumps; for (const d of [2, 5, 9]) { const r = hop(k => ({ jump: k < 2 || (k >= land - d && k < land - d + 2) ? 1 : 0 }), land + 20); if (r.jumps !== 2) return `${d} kadr əvvəl: ${r.jumps} tullanma`; } return true;
+});
+t('Tullanma: düyməni basılı saxlamaq təkrar tullandırmır', () => { const r = hop(() => ({ jump: 1 }), 300); return r.jumps === 1 && r.c.ground === 1 || `${r.jumps} tullanma`; });
+t('Tullanma: qaz və nitro ilə hər sürətdə təkər üstünə düşür, yerə girmir', () => {
+  for (const v of [0, 12, 25, 40]) for (const boost of [0, 1]) for (const th of [1, 0, -1]) { const r = hop((k, c) => ({ th, boost: boost && k < 30 ? 1 : 0, jump: k < 12 ? 1 : 0 }), 260, { v }, c => { if (c.p[2] > 20) c.p[2] -= 40; if (c.p[2] < -40) c.p[2] += 40; }); if (!r.c.ground || r.up < .98) return `v=${v} nitro=${boost} qaz=${th}: yerdə ${r.c.ground}, dik ${r.up.toFixed(2)}`; if (r.lo < CAR.rest - .15) return 'yerə girdi ' + r.lo; } return true;
+});
+t('Salto: hər istiqamətdə və hər anda tam dönür, sonra təkər üstündə qalır', () => {
+  for (const [th, st] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1]]) for (const at of [4, 8, 16, 28]) { let turn = 0, py = null; const r = hop(k => ({ th: k >= at ? th : 0, st: k >= at ? st : 0, jump: k < 2 || (k >= at && k < at + 2) ? 1 : 0 }), at + 240, {}, (c, k, u) => { if (k >= at && k < at + 60) { if (u < -.6) turn = 1; } if (k === at + 70) { py = c.ground; } });
+    if (!turn) return `istiqamət ${th},${st} kadr ${at}: salto yarımçıq`; if (!r.c.ground || r.up < .98) return `istiqamət ${th},${st} kadr ${at}: düşmədi (dik ${r.up.toFixed(2)})`; if (r.lo < .3) return 'yerə girdi ' + r.lo; } return true;
+});
 t('Çevrilmiş maşın özü düzəlir', () => { const w = play(), c = w.cars[0]; c.p[1] = 4; c.q = [0, 0, 1, 0]; c.ground = 0; run(w, none, 240); return c.ground === 1 || 'yerdə deyil'; });
 for (const n of [2, 4, 6, 8, 10]) t(`Təsadüfi idarə ilə ${n} maşın arenada qalır`, () => {
   for (let m = 0; m < (n > 6 ? 7 : 14); m++) { const w = play({ n }), I = Array.from({ length: n }, makeInput); w.time = 1e9;
@@ -111,7 +125,7 @@ t('İdarə paketləri: itki və təkrar olsa da ardıcıllıq qorunur', () => {
 });
 t('Şəbəkədən gələn pis məlumat təmizlənir', () => {
   const l = cleanLook({ m: 999, p: '<b>', f: -1, d: null, n: 1e9 }), c = cleanCfg({ size: 'x', weather: 1.5, mut: {} }), q = new InputQueue(); q.push(unpackInputs(new ArrayBuffer(3))); const f = new Uint8Array(12); f[5] = 200; q.push(unpackInputs(f.buffer));
-  return l.m === 0 && l.p === 0 && l.f === 0 && l.n === 10 && c.size === 0 && c.weather === 0 && c.mut === 0 && cleanName({}) === '' || JSON.stringify([l, c]);
+  return l.m === 0 && l.p === 0 && l.f === 0 && l.w === 0 && l.s === 0 && c.size === 0 && c.weather === 0 && c.mut === 0 && cleanName({}) === '' || JSON.stringify([l, c]);
 });
 t('Bütün maşın, hava və qayda birləşmələri işləyir', () => { for (let m = 0; m < MODELS.length; m++) for (let k = 0; k < MUTATORS.length; k++) { const cfg = cleanCfg({ size: 1, mut: k, weather: (m + k) % WEATHERS.length }), w = play(worldOptions(cfg, Array(4).fill(cleanLook({ m })))), i = makeInput(); i.th = i.boost = 1; run(w, i, 120); const e = ballOk(w); if (e || !w.cars[0].p.every(Number.isFinite)) return MODELS[m].name + MUTATORS[k].name + e; } return true; });
 t('Sürət: 6 maşınlı 1 saniyəlik fizika 12 ms-dən az çəkir', () => {
