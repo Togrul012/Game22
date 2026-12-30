@@ -1,6 +1,6 @@
-# 597 yenilik
+# 615 yenilik
 
-1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci versiyada əlavə olunanlar.
+1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–615: on üçüncü versiyada əlavə olunanlar.
 
 49-cu bənd (kadr həddi) üçüncü versiyada götürülüb, çünki oyun indi ekranın öz tezliyi ilə işləyir.
 
@@ -764,3 +764,24 @@
 595. Telefonda oyun vaxtı çıxan yazılar düymələrin üstünü örtmür
 596. Bütün yeni yazılar üç dildə
 597. Onlaynda interneti zəif olan oyunçu da qolun təkrarını görür
+
+## On üçüncü versiya
+
+598. Qutu ilə olan 10 missiya dəyişdi: 5-i sprint, 5-i radar oldu
+599. Yeni mini oyun: Sprint, 4 maşın bir nöqtədən o birinə qaçır
+600. Əyləc diskləri qızır, dərəcəsi ekranda görünür: ön və arxa ayrıca
+601. Qızan disk çarxın içində közərir
+602. 520 dərəcədən yuxarı əyləc zəif tutur
+603. 620 dərəcədən yuxarı əyləcdən tüstü çıxır
+604. Sürətlə gedəndə disklər tez soyuyur
+605. Mühərrikin istiliyi ekranda dərəcə ilə görünür
+606. 118 dərəcədə mühərrikdən buxar çıxır və gücü azalır
+607. Əyləc və mühərrik qızanda xəbərdarlıq gəlir
+608. Kuzov zərbə dəyən yerdən əzilir
+609. Güclü zərbədə kapot və kuzov qat-qat bükülür
+610. Ağır zədədə dam çökür, təkər içəri girir
+611. Əzilən yerdə boya cızılır və altından metal görünür
+612. Can sıfır olanda maşın işə düşmür, mühərrik susur, fara sönür
+613. Təmir 10 qəpikdir: ekrandakı düymə ilə və ya klaviaturada R
+614. Qəpiyi çatmayan üçün təmir pulsuzdur ki, oyunda ilişib qalmasın
+615. Botlar da sınanda 3 saniyə dayanıb təmir olunur
