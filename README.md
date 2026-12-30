@@ -24,6 +24,8 @@ Hamıda oyunun eyni versiyası olmalıdır. Otağı açan tab matç bitənə qə
 
 ## Profil, qəpiklər və tuning
 
+Missiyanı, mini oyunu və ya botlarla matçı fasilə menyusundakı **Yenidən başla** düyməsi ilə təzədən başlamaq olur.
+
 İlk açılışda ad yazıb profil yaradırsan. Üç yaddaş yeri var, **Profil → Profili dəyiş** bölməsindən keçirsən. Profil həmin brauzerdə saxlanır: brauzerin məlumatını silsən, o da silinir. Başqa cihaza keçirmək və ya ehtiyat saxlamaq üçün aşağıdakı "Yaddaş" bölməsinə bax.
 
 Başlanğıcda 6000 qəpik verilir. Matç, missiya, mini oyun və sərbəst sürüş qəpik qazandırır. Qarajda qəpiklə maşın və bəzək alırsan, hər maşının 12 hissəsini üç mərhələ gücləndirirsən. Bəzəyi almadan maşının üstündə sınamaq olur. Hər maşının ötürücüsü (FWD, RWD və ya AWD) xarakteristikasında yazılıb və sürüşünü dəyişir.
@@ -32,7 +34,11 @@ Başlanğıcda 6000 qəpik verilir. Matç, missiya, mini oyun və sərbəst sür
 
 Qarajın **Tuning** bölməsində altı təkər növü var. Qar və buz üçün qış və ya sünbüllü, yağış üçün yağış, torpaq və qum üçün ralli təkəri tax. Uyğun olmayan təkərlə belə xəritəyə girəndə oyun seçim təklif edir.
 
-**Ayarlar → İdarə → Sürətlər qutusu** sətrində avtomat və ya mexanika seçilir. Mexanikada ötürücünü özün keçirirsən.
+**Ayarlar → İdarə → Sürətlər qutusu** sətrində avtomat və ya mexanika seçilir. Mexanikada ötürücünü özün keçirirsən, vaxtı çatanda ekranda yazı çıxır.
+
+Speedometrin yanında dörd təkərin hər birinin istiliyi və təzyiqi görünür. Ən yaxşısı 60–115 dərəcədir. 130 dərəcədə xəbərdarlıq gəlir, 140 dərəcədə yalnız qızan təkər partlayır. Dayanıb 3 saniyə gözləsən, ehtiyat təkər taxılır. Təzyiqin vahidini ayarlarda seçmək olur.
+
+Yerində buksavat: dayananda qazla əyləci (və ya əl əyləcini) birlikdə bas. Əyləci buraxıb qazı saxlasan, maşın təkər fırladaraq qopur.
 
 ### Zədə
 
@@ -84,7 +90,8 @@ Oyun açılan kimi səhifə yan vəziyyətə çevrilir. **Başlamaq üçün ekra
 | Qum saatı | vaxtı yavaşladır, yalnız botlarla oyunda |
 | Yuxarıdakı ikonlar | fasilə, kamera görünüşü, top kamerası, əlavə düymələr |
 
-Dairəvi xəritə maşınla birlikdə fırlanır. Ətrafındakı narıncı halqa səviyyəni göstərir: topa vuranda, qol vuranda dolur.
+Dairəvi xəritə maşınla birlikdə fırlanır. Ətrafındakı narıncı halqa səviyyəni göstərir: topa vuranda, qol vuranda dolur. Kompüterdə də belədir.
+
 
 **Ayarlar → Telefon idarəsi** bölməsində:
 

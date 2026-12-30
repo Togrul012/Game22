@@ -1,6 +1,6 @@
-# 559 yenilik
+# 597 yenilik
 
-1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci versiyada əlavə olunanlar.
+1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci versiyada əlavə olunanlar.
 
 49-cu bənd (kadr həddi) üçüncü versiyada götürülüb, çünki oyun indi ekranın öz tezliyi ilə işləyir.
 
@@ -708,3 +708,59 @@
 557. Telefonda mexanika üçün iki düymə var
 558. 300 və 400 piksellik ekranda düymələr üst-üstə düşmür
 559. Bütün yeni yazılar üç dildə
+
+## Düzəldilənlər (on ikinci versiya)
+
+560. Yoldakı adamlar daha tullanmır, həmişə yerdə yeriyir və qaçır
+561. Divara və ya əşyaya çırpılanda o daha yerin altına düşmür
+562. Az yaddaşlı telefonda köhnə xəritə yaddaşda saxlanmır
+563. Telefonda oyun qəfil bağlanıbsa, növbəti dəfə bir pillə yüngül qrafika ilə açılır
+
+## Sürət və ötürücü
+
+564. Nitrosuz maksimal sürət maşına görə təxminən 210–245 km/saat
+565. Nitro ilə təxminən 260–280 km/saat
+566. Ötürücünün nisbətləri yenidən hesablanıb, sürət bütün ötürücülərdə yığılır
+567. Mexanikada ötürücünü qaldırmaq vaxtı çatanda ekranda yazı çıxır
+568. Dövrölçən ötürücü ilə uyğun işləyir
+569. Yarışlarda rəqiblər və missiyaların vaxtları yeni sürətə uyğunlaşdırılıb
+
+## Yerində buksavat
+
+570. Dayananda qaz və əyləci birlikdə basanda təkərlər yerində fırlanır və tüstüləyir
+571. Qaz və əl əyləci ilə də olur
+572. Əyləci buraxanda qaz basılı qalıbsa, maşın buksavatla yerindən qopur
+573. Üç ötürücü növünün hamısında işləyir: FWD, RWD və AWD
+
+## Təkərlər
+
+574. Dörd təkərin hər birinin öz təzyiqi və temperaturu var
+575. İkisi də ekranda hər təkər üçün ayrıca göstərilir
+576. 130 dərəcədə hansı təkərin partlaya biləcəyi yazılır
+577. 140 dərəcədə yalnız qızan təkər partlayır
+578. Partlamış təkər kiçilir, yırğalanır, maşın həmin tərəfə əyilir və iz qoyur
+579. Dayanıb 3 saniyə gözləyəndə ehtiyat təkər taxılır
+580. Təkər qızanda təzyiqi artır, soyuyanda azalır
+581. Uzun sürəndə hava yavaş-yavaş azala bilir
+582. Partlamanın və hava buraxmanın öz səsi var
+583. Təzyiq vahidi ayarlardan seçilir
+
+## Zədə
+
+584. Kuzov zərbə yerindən daha hamar və təbii əzilir
+585. Kapot və baqaj qatlanır
+586. Təkərin diski əyilir
+587. Çatlayan şüşə ağarır
+588. Zədəli faranın işığı zəifləyir
+589. Çox güclü zərbədə kapot, baqaj qapağı və qapı qopur
+590. Ağır zədədə mühərrik alovlanır
+591. Boş diskdən və sürtülən buferdən qığılcım çıxır
+
+## Ekran və menyu
+
+592. Kompüterdə səviyyə xəritənin yumru kənarında göstərilir, telefondakı kimi
+593. Fasilədə "Yenidən başla" düyməsi var: missiyada, mini oyunda və matçda
+594. Tamamlanmış missiyanın sonunda da yenidən başlamaq olur
+595. Telefonda oyun vaxtı çıxan yazılar düymələrin üstünü örtmür
+596. Bütün yeni yazılar üç dildə
+597. Onlaynda interneti zəif olan oyunçu da qolun təkrarını görür
