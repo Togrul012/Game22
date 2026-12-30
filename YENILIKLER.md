@@ -1,6 +1,6 @@
-# 370 yenilik
+# 407 yenilik
 
-1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci versiyada əlavə olunanlar.
+1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci versiyada əlavə olunanlar.
 
 49-cu bənd (kadr həddi) üçüncü versiyada götürülüb, çünki oyun indi ekranın öz tezliyi ilə işləyir.
 
@@ -488,3 +488,46 @@
 368. Nitro balonunun yaşıl göstəricisi
 369. Tünd hesab zolağı və yaşıl saat
 370. Nitro və əyləcdə stop işıqlarının qırmızı izi
+
+## Versiya 6: telefonda ağ ekran və ölçülər
+
+371. Oyun çəkdiyi şəkli özü yoxlayır: ekran ağ və ya boşdursa, sadə qrafikaya keçir
+372. Telefon videokartı sıfırlayanda stadion yenidən qurulur, oyun ağ ekranda qalmır
+373. Ayarlarda "Ehtiyat qrafika": sadə və ən sadə
+374. Göy bütün telefonların dəstəklədiyi adi rəng formatında hazırlanır
+375. Menyu yığcamdır, bütün düymələr sürüşdürmədən görünür
+376. Kiçik pedallar, ikonlar, xəritə və speedometr
+377. Kiçik hesab zolağı və yazılar
+378. Kamera kəsiyi olan telefonda menyu daralmır
+379. 3D şəkil ekranın kənarındakı boş zolağı da örtür
+
+## Versiya 7: maşınlar, xəritələr, Ekstrem qrafika
+
+380. Dil dəyişəndə stadionların adları, təsvirləri və lövhələr də dəyişir
+381. Dil dəyişəndə komanda adları dərhal yenilənir
+382. 20 yeni maşın, cəmi 40: taksi, polis, təcili yardım, yanğınsöndürən, limuzin, məktəb avtobusu, baqqi, hot-rod və başqaları
+383. Yanıb-sönən sirenalar, yük qəfəsi, nərdivan, açıq mühərrik
+384. 14 yeni stadion, cəmi 20: İçərişəhər, Vulkan, Ay Bazası, Piramidalar, Yapon Bağı, Buz Dünyası, Liman, Cəngəllik, Göygöl, Meqapolis, Şirniyyat Diyarı, Avtodrom, Lunapark, Göy Adaları
+385. Yeni örtüklər: lava, buz, asfalt, ay tozu, qum, şəkər
+386. Fırlanan şeytan çarxı, hava şarları, uçan adalar
+387. Maşınlardan nömrələr silindi
+388. 8 hissənin rəngi ayrıca seçilir: kuzov, spoyler, disk, naxış, əyləc, şüşə, dəbilqə, geyim
+389. 8 spoyler forması
+390. Yeni sürücü: dəbilqə, geyim, əlcək, kəmər, sükan; başını dönüşə çevirir
+391. Şəffaf şüşə və içəridə oturacaqlar
+392. Altı qrafika pilləsi: Ekstrem, Yüksək, Orta, Aşağı, Ən aşağı, Köhnə telefon
+393. Ekstrem: meydanda maşınların, tribunanın və işıqların əksi
+394. Ekstrem: künclərdə yumşaq kölgə
+395. Ekstrem: günəş şüaları
+396. Ekstrem: daha sıx ot və daha dəqiq kölgə
+397. Orta və yuxarı pillələrdə daha canlı rənglər
+398. "Ölçü" sətri "Oyunçu sayı" oldu: 5 × 5 (10 oyunçu)
+399. İlk açılışda 5 × 5 seçilidir
+400. Telefonda yeni ana ekran: iri Oyna düyməsi, dörd plitə, yarımşəffaf panellər
+401. Qarajda 40 maşının şəkilli zolağı
+402. 20 stadionun yeni şəkilləri
+403. Hər maşının öz mühərrik səsi
+404. Hər stadionun öz fon səsi
+405. Yeni səslər: şüşə, metal, tor, alqış, nəğmə, təkər, turbo, ürək döyüntüsü, qələbə, məğlubiyyət
+406. 6 yeni siqnal, cəmi 14
+407. Otaqda telefon ləngiyəndə maşın kənara sıçramır

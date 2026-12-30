@@ -1,6 +1,6 @@
 # Maşın Futbolu
 
-Brauzerdə işləyən 3D maşın futbolu: 20 maşın, 6 stadion, 1×1-dən 5×5-ə qədər matç, botlarla və ya dostlarla. Kompüterdə və telefonda oynanır. Azərbaycan, rus və ingilis dilində, qara və ağ temada. Quraşdırma və öz serverin lazım deyil.
+Brauzerdə işləyən 3D maşın futbolu: 40 maşın, 20 stadion, 1×1-dən 5×5-ə qədər matç, botlarla və ya dostlarla. Kompüterdə və telefonda oynanır. Azərbaycan, rus və ingilis dilində, qara və ağ temada. Quraşdırma və öz serverin lazım deyil.
 
 Yeniliklərin tam siyahısı: [YENILIKLER.md](YENILIKLER.md)
 
@@ -81,13 +81,16 @@ Kadr həddi yoxdur: oyun ekranın öz tezliyinə çatmağa çalışır. "Avto" r
 
 | Pillə | Kimin üçün |
 |---|---|
-| Ekstrem | ayrıca güclü videokartı olan kompüter |
+| Ekstrem | ayrıca güclü videokartı olan kompüter; meydanda əks olunma, günəş şüaları, sıx ot |
 | Yüksək | orta videokartlı kompüter |
 | Orta | adi noutbuk, güclü telefon |
 | Aşağı | zəif kompüter, orta telefon |
-| Çox zəif cihaz | köhnə telefon və kompüter |
+| Ən aşağı | zəif telefon |
+| Köhnə telefon | ən köhnə və ən zəif telefonlar |
 
 Telefon enerjiyə qənaət rejimindədirsə, bir çox cihaz brauzeri özü yavaşladır. Donma olsa, əvvəlcə o rejimi söndür, sonra bir pillə aşağı seç. Kompüterdə brauzerin aparat sürətləndirməsi yandırılmış olmalıdır.
+
+3D ekran ağ və ya boş görünürsə, oyun bunu özü tutub sadə qrafikaya keçir. Keçməsə, **Ayarlar → Qrafika → Ehtiyat qrafika** sətrində **Sadə**, sonra **Ən sadə** seç. Həmin sətrin altında videokartın adı yazılıb.
 
 ## Əlaqə necə qurulur
 
