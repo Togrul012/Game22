@@ -1,6 +1,6 @@
-# 315 yenilik
+# 370 yenilik
 
-1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada əlavə olunanlar.
+1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci versiyada əlavə olunanlar.
 
 49-cu bənd (kadr həddi) üçüncü versiyada götürülüb, çünki oyun indi ekranın öz tezliyi ilə işləyir.
 
@@ -420,3 +420,71 @@
 313. Pasör (25 ötürmə ver)
 314. Veteran (100 matç oyna)
 315. Şəbəkə ulduzu (10 onlayn matç oyna)
+
+## Versiya 4
+
+### Telefon
+316. Telefon dik tutulsa da, oyun açılan kimi yan vəziyyətə çevrilir
+317. Toxunuşlar çevrilmiş ekranda da düzgün yerə düşür
+318. İlk toxunuşda tam ekran və səs açılır (brauzer icazə verən telefonlarda)
+319. Tam ekrandan çıxılsa, növbəti toxunuş onu yenidən açır
+320. Telefonun "geri" düyməsi oyunu qəfil bağlamır, əvvəl soruşur
+321. Klaviatura açılanda oyun yerindən oynamır
+322. Kiçik ekranlarda hesab lövhəsi yığcamlaşır
+
+### Çıxış
+323. Ana ekranda Çıxış düyməsi
+324. "Oyundan çıxmaq istəyirsən?" sualı: Bəli və Xeyr
+325. Bəli basanda səhifə bağlanır, brauzer buna icazə verməsə sağollaşma ekranı görünür
+326. Sağollaşma ekranından oyuna qayıtmaq olur
+327. Matçdan ana ekrana qayıdanda da təsdiq soruşulur
+
+### Tullanma və salto
+328. Çox tez basılan tullanma düyməsi itmir
+329. Yerə dəyməzdən bir az əvvəl basılan tullanma yadda qalır
+330. Alçaqda başlanan salto yarımçıq kəsilmir
+331. Maşın qalxanda kuzovu yerə girmir
+332. Qaz basılı qalanda burun qəfil yuxarı qalxmır
+333. Maşın havada özü düzəlir və təkər üstünə düşür
+334. Sürətli maşında salto təkanı azaldılıb, idarə itmir
+335. Başqa maşının üstündən və toqquşmadan sonra da salto etmək olur
+336. Telefonda istiqamət seçmədən ikinci basış irəli salto edir
+337. Tullanma üçün dörd yeni avtomatik yoxlama
+
+### Görünüş
+338. Yeni maili menyu, düymələr və hesab lövhəsi
+339. Düymələrdə işarələr
+340. Panellərin açılış animasiyası
+341. Səviyyə nişanı
+342. Yeni yükləmə və başlanğıc ekranı
+343. Telefonda nitro düyməsinin ətrafında balonun qalığını göstərən halqa
+344. Həcmli idarə düymələri
+345. Daha parlaq gecə səması: iki ölçüdə ulduz və Süd Yolu
+346. Ulduz, bulud və şimal işığı indi zəif telefonlarda da var
+347. Telefonda tribuna yenidən çəkilib: hər azarkeşin öz rəngi var, naxış təkrarlanmır
+348. Tribunalar komanda rənglərinə görə bölünür
+349. Telefonda projektorların işıq halqası
+350. Telefonda meydana düşən projektor işığı və kənarların kölgəsi
+351. Kompüterdə ot daha sıx və yumşaq
+352. Stadion seçimində yeni şəkillər
+
+## Versiya 5: yarış üslubunda idarə və göstəricilər
+
+353. Qaz pedalı
+354. Barmağı pedalda yuxarı sürüşdürəndə nitro
+355. Enli əyləc pedalı
+356. Barmağı qaldırmadan qazdan əyləcə keçmək
+357. Solda iki yumru sükan oxu
+358. P: əl əyləci
+359. 360°: tullanma və salto
+360. Qum saatı: botlarla oyunda vaxtı yavaşladır
+361. Yarımşəffaf boz düymələr, basılanda kəhrəba rəngi
+362. "…" düyməsi: xəritə, statistika, mesaj, qapına qayıt
+363. Maşınla birlikdə fırlanan dairəvi xəritə
+364. Xəritədə meydan, qapı bayraqları, top, maşınlar və nitro balonları
+365. Xəritənin halqasında matçın qalan vaxtı
+366. Alov nişanı: bu matçda vurduğun qollar
+367. Rəqəmli speedometr, dövr zolağı və ötürücü
+368. Nitro balonunun yaşıl göstəricisi
+369. Tünd hesab zolağı və yaşıl saat
+370. Nitro və əyləcdə stop işıqlarının qırmızı izi

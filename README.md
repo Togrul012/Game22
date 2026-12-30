@@ -24,12 +24,26 @@ Hamıda oyunun eyni versiyası olmalıdır. Otağı açan tab matç bitənə qə
 
 ## Telefonda idarə
 
-Maşın özü gedir. Sol barmağını ekranın sol yarısında istənilən yerə qoyub yana çək: maşın dönür. Aşağı çəkəndə əyləc işləyir. Sağda Nitro, Tullan, Drift, Əyləc və top kamerası düymələri var.
+Oyun açılan kimi səhifə yan vəziyyətə çevrilir. **Başlamaq üçün ekrana toxun** yazısına toxunanda tam ekran və səs açılır (brauzerlər tam ekrana yalnız toxunuşdan sonra icazə verir). iPhone-da brauzer tam ekran vermir, orada oyunu ana ekrana əlavə edib oradan açmaq lazımdır.
+
+Çıxmaq üçün ana ekranda **Çıxış** düyməsini və ya telefonun "geri" düyməsini bas: oyun **Bəli / Xeyr** soruşur.
+
+| Düymə | Nə edir |
+|---|---|
+| Sağdakı uzun pedal | qaz; barmağını yuxarı sürüşdürəndə nitro |
+| Enli pedal | əyləc və geri |
+| Sol oxlar | sükan |
+| 360° | tullanmaq; havada ikinci dəfə: salto |
+| P | əl əyləci (drift) |
+| Qum saatı | vaxtı yavaşladır, yalnız botlarla oyunda |
+| Yuxarıdakı ikonlar | fasilə, kamera görünüşü, top kamerası, əlavə düymələr |
+
+Dairəvi xəritə maşınla birlikdə fırlanır. Ətrafındakı halqa matçın qalan vaxtını, alovun yanındakı rəqəm bu matçda vurduğun qolları göstərir.
 
 **Ayarlar → Telefon idarəsi** bölməsində:
 
-- sükanı seçmək: joystik, sükan çarxı, oxlar və ya telefonu əymək;
-- avtomatik qazı söndürmək, solaxay rejimini yandırmaq;
+- sükanı seçmək: oxlar, joystik, sükan çarxı və ya telefonu əymək;
+- avtomatik qazı yandırmaq, solaxay rejimini yandırmaq;
 - düymələrin ölçüsünü, görünməsini və sükanın həssaslığını dəyişmək;
 - hər düyməni barmaqla istədiyin yerə sürüşdürmək və ölçüsünü ayrıca dəyişmək.
 
@@ -50,6 +64,7 @@ Tətbiq kimi quraşdırmaq: Android-də Chrome menyusu → **Ana ekrana əlavə 
 | H | siqnal |
 | G | sərbəst məşqdə topu çağırmaq |
 | T, sonra 1–9 | hazır mesaj |
+| X | vaxtı yavaşlatmaq (botlarla oyunda) |
 | Tab | statistika |
 | M | xəritə |
 | F | tam ekran |
