@@ -1,6 +1,6 @@
-# 480 yenilik
+# 559 yenilik
 
-1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu versiyada əlavə olunanlar.
+1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci versiyada əlavə olunanlar.
 
 49-cu bənd (kadr həddi) üçüncü versiyada götürülüb, çünki oyun indi ekranın öz tezliyi ilə işləyir.
 
@@ -607,3 +607,104 @@
 478. Sınaq yarışında qapını buraxanda oyun bitmir, 2 saniyə cərimə yazılır
 479. Telefonda açıq xəritələrin səması qabaqcadan hazırlanır, oyun yüngül işləyir
 480. Bütün yeni yazılar üç dildə
+481. Missiya yalnız tam hazır olanda açılır, açılandan sonra donub qalmır
+482. Missiyadan menyuya qayıdanda stadion yenidən qurulmur
+483. Hazırlanmış qrafika yadda qalır, növbəti xəritələr tez açılır
+484. Hazırlıq uzansa və ya xəta versə, oyun özü davam edir və ya menyuya qayıdır
+485. Stadion lövhələri və şəhərdəki mağaza yazıları seçilmiş dildə
+486. Açılış ekranı ilk andan seçilmiş dildə
+487. İlk açılışda, profil yaradanda dil seçmək olur
+488. Mini oyun, bəzək və ayar adlarında qalan tərcüməsiz sözlər tərcümə olundu
+
+## On birinci versiya: missiyalar və oyunlar
+
+489. Missiyaların sayı 60-dan 100-ə çatdı, dörd yeni bölmə var
+490. "Dairənin ağası" missiyası düzəldi: bir saniyəlik çıxış uduzdurmur, rəqiblər eyni anda üstünə gəlmir
+491. "Oyna" menyusunda 6 əvəzinə 12 seçim var
+492. Günün sınağı: hər gün başqa oyun, gümüş medal +400 qəpik
+493. Turnir: dörd mərhələ, sonda 800 qəpik və medal bonusu
+494. Şanslı oyun: təsadüfi oyun, 1,5 dəfə çox qəpik
+495. Drift gecəsi, Qış sınağı və Sürət rekordu ayrıca seçimdir
+496. Yeni oyun: Donut ustası
+497. Yeni oyun: Əşya tufanı
+498. Yeni oyun: Kövrək yük
+499. Yeni oyun: Qıl payı (trafikin yanından keçmək)
+500. Yeni oyun: Nəhəng qolf
+501. Yeni oyun: Dairənin kralı
+502. Yeni oyun: Sürət rekordu
+503. Yeni oyun: Drift yolu
+504. Yeni oyun: Mühafizə
+505. Yeni oyun: Son damla
+
+## Yeni xəritələr
+
+506. Meşə Rallisi
+507. Donmuş Göl
+508. Köhnə Məhəllə
+509. Köhnə Zavod
+
+510. Böyük Qumluq
+511. Yeni xəritələr missiyalarda da var
+512. Stadion və meydan böyüdü
+513. Evlərin damı bağlıdır, divar və pəncərələri daha realdır
+514. Ağaclar küləkdə yırğalanır, küləyin səsi gəlir
+515. Quşlar uçur
+516. Şəhərdə trafik maşınları gedir
+517. Küçədə adamlar gəzir, maşından qaçır, onları vurmaq olmur
+518. Quru asfalt parıldamır, güzgü kimi yalnız yağışda olur
+
+## Sürüş fizikası
+
+519. Asfalt, beton, torpaq, ot, qum, duz, qar və buzun hər birinin öz tutuşu var
+520. Altı təkər növü: yay, qış, ralli, slik, yağış, sünbüllü
+521. Yaş, qarlı və buzlu xəritədən əvvəl oyun təkər seçimini təklif edir
+522. Təkər qarajda da dəyişir
+523. Avtomat və mexaniki sürətlər qutusu
+524. Mexanika klaviatura, telefon düymələri və gamepad ilə işləyir
+525. Ötürücü keçəndə dartı bir anlıq kəsilir, səsi eşidilir
+526. Yerində əl əyləci və qazla təkərlər boşa fırlanır (probuksovka)
+527. Dörd çəkərli maşında probuksovka olmur, ön ötürücüdə zəifdir
+528. Təkərin temperaturu var, həddən artıq isti və ya soyuq təkər zəif tutur
+529. Turbonun təzyiqi yığılır, bar və ya PSI ilə göstərilir
+530. Tuninqin fərqi aydın hiss olunur: tam yığılmış maşın 100-ə xeyli tez çatır və daha sürətlidir
+531. Nitro daha tez dolur və düymə basılı qalsa, dolandan sonra özü yanır
+532. Çəllək, qutu, konus və ot tayası uçub gedir, maşın az yavaşlayır
+
+## Zədə
+
+533. Maşın zərbədən əzilir
+534. Ön, arxa və yan tərəf ayrıca zədələnir
+535. Bufer, spoyler, fara və şüşə qopa bilir
+536. Hər zərbənin gücünə görə öz səsi var
+537. Maşının canı speedometrdə göstərilir
+538. Can azalanda mühərrik zəifləyir və tüstüləyir
+539. Yerinə qayıtmaq maşını qismən təmir edir
+
+## Futbol
+
+540. Hakim maşını: ağ-qara damalı, sayrışan mayaklı
+541. Hakim bayraq qaldırır, VAR ekranına baxır və qərar verir
+542. Sarı və qırmızı kart
+543. Cərimə zərbəsi və penalti
+544. Hakimi ayarlardan söndürmək olur
+545. Top qapıya tam girir və içəridə qalır, partlayıb yox olmur
+546. Top dəyəndə tor yırğalanır
+547. Təkrarda da top qapının içində görünür
+548. Təkrardan sonra oyun mərkəzdən yenidən başlayır
+
+## Səs
+
+549. Turbonun fiti və qaz buraxılanda çıxan səsi
+550. Təkərin cığıltısı, torpaqda və qarda ayrı səs
+551. Ötürücü, əşya, qırılan şüşə və qopan hissə səsləri
+
+## İdarə və ekran
+
+552. Kompüterdə hər düyməni dəyişmək olur: iki klaviatura və ya siçan düyməsi, bir gamepad düyməsi
+553. Kompüterdə yeni dairəvi xəritə yolu və hədəfi göstərir, iri variantı da var
+554. Speedometrdə təkər temperaturu, turbo təzyiqi, ötürücü və maşının canı var
+555. Telefonda kompüter düymələri köməkdə və ayarlarda görünmür
+556. Telefonda qaz pedalından nitro göstəricisi götürüldü
+557. Telefonda mexanika üçün iki düymə var
+558. 300 və 400 piksellik ekranda düymələr üst-üstə düşmür
+559. Bütün yeni yazılar üç dildə

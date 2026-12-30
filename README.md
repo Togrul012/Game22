@@ -1,6 +1,6 @@
 # Nitro Fırtınası
 
-Brauzerdə işləyən 3D maşın futbolu və yarışlar: 40 maşın, 20 stadion, 9 açıq xəritə, 60 missiya, 30 mini oyun, 1×1-dən 5×5-ə qədər matç, botlarla və ya dostlarla. Kompüterdə və telefonda oynanır. Azərbaycan, rus və ingilis dilində, qara və ağ temada. Quraşdırma və öz serverin lazım deyil.
+Brauzerdə işləyən 3D maşın futbolu və yarışlar: 40 maşın, 20 stadion, 14 açıq xəritə, 100 missiya, 40 mini oyun, 1×1-dən 5×5-ə qədər matç, botlarla və ya dostlarla. Kompüterdə və telefonda oynanır. Azərbaycan, rus və ingilis dilində, qara və ağ temada. Quraşdırma və öz serverin lazım deyil.
 
 Yeniliklərin tam siyahısı: [YENILIKLER.md](YENILIKLER.md)
 
@@ -27,6 +27,20 @@ Hamıda oyunun eyni versiyası olmalıdır. Otağı açan tab matç bitənə qə
 İlk açılışda ad yazıb profil yaradırsan. Üç yaddaş yeri var, **Profil → Profili dəyiş** bölməsindən keçirsən. Profil həmin brauzerdə saxlanır: brauzerin məlumatını silsən, o da silinir. Başqa cihaza keçirmək və ya ehtiyat saxlamaq üçün aşağıdakı "Yaddaş" bölməsinə bax.
 
 Başlanğıcda 6000 qəpik verilir. Matç, missiya, mini oyun və sərbəst sürüş qəpik qazandırır. Qarajda qəpiklə maşın və bəzək alırsan, hər maşının 12 hissəsini üç mərhələ gücləndirirsən. Bəzəyi almadan maşının üstündə sınamaq olur. Hər maşının ötürücüsü (FWD, RWD və ya AWD) xarakteristikasında yazılıb və sürüşünü dəyişir.
+
+### Təkərlər və sürətlər qutusu
+
+Qarajın **Tuning** bölməsində altı təkər növü var. Qar və buz üçün qış və ya sünbüllü, yağış üçün yağış, torpaq və qum üçün ralli təkəri tax. Uyğun olmayan təkərlə belə xəritəyə girəndə oyun seçim təklif edir.
+
+**Ayarlar → İdarə → Sürətlər qutusu** sətrində avtomat və ya mexanika seçilir. Mexanikada ötürücünü özün keçirirsən.
+
+### Zədə
+
+Güclü zərbə maşını əzir, hissələr qopa bilər. Can speedometrdə göstərilir. 40%-dən aşağı düşəndə mühərrik zəifləyir, yerinə qayıtmaq maşını qismən təmir edir.
+
+### Hakim
+
+Topdan uzaqda rəqibə sərt çırpılmaq pozuntudur: sarı kart, təkrarında və ya çox güclü zərbədə qırmızı kart (14 saniyə meydandan kənar), rəqibə cərimə zərbəsi və ya penalti. Matç qaydalarında **Hakim** sətri ilə söndürmək olur.
 
 ### 2× qazanc
 
@@ -101,9 +115,13 @@ Tətbiq kimi quraşdırmaq: Android-də Chrome menyusu → **Ana ekrana əlavə 
 | M | xəritə |
 | F | tam ekran |
 | Enter | təkrarı keçmək |
+| K / J | mexanikada ötürücünü qaldırmaq / endirmək |
+| N | avtomat və ya mexanika |
 | Esc | menyu |
 
-Gamepad: RT/LT qaz və əyləc, A tullanma, B nitro, X drift, Y kamera.
+Bunlar ilkin düymələrdir. **Ayarlar → İdarə** bölməsində hamısını istədiyin kimi dəyişmək olur.
+
+Gamepad: RT/LT qaz və əyləc, A tullanma, B nitro, X drift, Y kamera, RB/LB ötürücü.
 
 Shift-i dalbadal 5 dəfə basanda Windows "Sticky Keys" pəncərəsi açırsa, onu söndür və ya nitro üçün siçandan istifadə et.
 
