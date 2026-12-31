@@ -1,6 +1,6 @@
-# 844 yenilik
+# 888 yenilik
 
-1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–617: on üçüncü, 618–659: on dördüncü, 660–671: on beşinci, 672–684: on altıncı, 685–720: on yeddinci, 721–800: on səkkizinci, 801–820: on doqquzuncu, 821–844: iyirminci versiyada əlavə olunanlar.
+1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–617: on üçüncü, 618–659: on dördüncü, 660–671: on beşinci, 672–684: on altıncı, 685–720: on yeddinci, 721–800: on səkkizinci, 801–820: on doqquzuncu, 821–844: iyirminci, 845–852: iyirmi birinci, 853–888: iyirmi ikinci versiyada əlavə olunanlar.
 
 49-cu bənd (kadr həddi) üçüncü versiyada götürülüb, çünki oyun indi ekranın öz tezliyi ilə işləyir.
 
@@ -1017,3 +1017,62 @@
 842. Barmağı yuxarı çəkmək nitro, aşağı çəkmək əyləc, aşağı və yana çəkmək driftdir, toxunuş isə tullanmaqdır
 843. Bir əllə rejimdə düymələr baş barmağın ətrafına yığılıb
 844. Düzəliş: mühərrik səsinin süzgəci brauzerin həddini aşmır
+
+## Vulkan və donmalar
+
+845. Düzəliş: WebGL 2 ilk cəhddə açılmasa, oyun daha yüngül ayarlarla altı dəfəyə qədər yenidən yoxlayır
+846. Düzəliş: videokart əlaqəni itirəndə ağ ekran əvəzinə bərpa ekranı çıxır, missiya qaldığı yerdən davam edir
+847. Bərpa alınmasa, səhifə özü təzələnir və açıq missiya yenidən başlayır
+848. Düzəliş: telefon oyunu arxa planda bağlayanda qayıdış ağ ekranda qalmır
+849. Xəritə videokarta hissə-hissə yüklənir, telefonun sürücüsü boğulmur
+850. Düzəliş: Vulkan-da missiya açılanda bir neçə saniyəlik gözləmə götürüldü
+851. Köhnə xəritənin yaddaşı yenisi qurulmamış boşalır
+852. Yükləmə 25 saniyədən çox çəksə, missiya daha yüngül qrafika ilə özü yenidən açılır
+
+## Böyük xəritələr
+
+853. 27 açıq xəritənin hamısı böyüdü: çoxunun sahəsi iki dəfədən çox artıb
+854. Yollar uzanıb, dövrələr daha uzun və döngələr daha genişdir
+855. Yarış, ralli və vaxta qarşı medallarının vaxtı yolun yeni uzunluğundan hesablanır
+856. Köhnə rekordlar yeni uzunluğa görə düzəldilir, medallar itmir
+857. Binalar da böyüyüb, amma heç biri yola çıxmır
+858. Ağac, qaya, konteyner, tramplin və yol əşyalarının sayı artıb
+859. Dağlar, səma və üfüq uzaqlaşıb, xəritənin kənarı daha geniş görünür
+860. Şəhərdə küçələrin hər iki tərəfində daha çox fənər və dayanmış maşın var
+861. Trek qurucusunda çəkilən yol da böyüdü
+862. Düzəliş: Novruz Çəmənliyi və Dəmir Yolu xəritələrində ot tayaları və qutular yerinə qayıtdı
+
+## Canlı axın
+
+863. Yoldakı maşınlar oyundakı kuzovlardır: sedan, yolsuzluq, hetçbek, mikroavtobus, universal və taksi
+864. Yollarda 10 metrlik şəhər avtobusları gedir: qapıları, güzgüləri, lövhəsi və içində sərnişinləri var
+865. Axındakı maşın dəydiyin yerdən əzilir, təkrar zərbədə əzik dərinləşir
+866. Zərbənin yeri və gücü əziyin formasını müəyyən edir, boya qaralır
+867. Əzilmiş maşın yavaş gedir və qəza işığını yandırır
+868. Yolunu kəsəndə, qabağına çıxanda və ya lap yanından keçəndə sürücü siqnal verir
+869. Zərbədən sonra uzun siqnal eşidilir, avtobusun siqnalı qalındır
+870. Əyləc işığı, faralar və siqnal verəndə uzaq işıq yanır
+871. Təkərlər fırlanır və dönür, kuzov əyləcdə qabağa əyilir
+872. Axındakı maşınlar bir-birinə də çırpılır və əzilir
+873. Avtobus ağırdır: onu itələmək çətindir, zərbə isə daha güclü gəlir
+874. Mini xəritədə avtobuslar ayrı rənglə görünür
+
+## Taksi və adamlar
+
+875. Taksi missiyasında sərnişin yolun kənarında dayanıb əl edir
+876. Dayananda sərnişin qapıya gəlib minir, ünvanda düşüb səkiyə çıxır
+877. Sərnişin minməmiş getsən, yerinə qayıdıb yenə gözləyir
+878. Adamların ayaqları və qolları ayrıca tərpənir, qaçanda addım böyüyür
+
+## Hər çip üçün sazlama
+
+879. Adreno, Mali, Immortalis, Maleoon, PowerVR, Xclipse, Apple, Intel, AMD və NVIDIA videokartları adına görə tanınır
+880. Snapdragon, Kirin, MediaTek, Unisoc, Exynos və Tensor telefonlarının videokart gücü ayrıca cədvəldədir
+881. Şəklin aydınlığı videokartın gücünə görə hamar dəyişir: güclü telefon daha aydın, zəif telefon daha yüngül çəkir
+882. Prosessor açılışda bir neçə millisaniyəyə ölçülür, axındakı maşınların və səslərin sayı ona görə seçilir
+883. Telefonda kənar hamarlaması yalnız onu ucuz edən videokartlarda işləyir
+884. Xəritənin videokarta yüklənmə hissələri çipin gücünə görə böyüyür və ya kiçilir
+885. Uzaqda və arxada qalan maşınlar və adamlar heç çəkilmir
+886. Axındakı hər model bir çəkilişdir, əziklər videokartda hesablanır
+887. Daxili və ayrıca videokartlar üçün kompüterdə fərqli başlanğıc seçilir
+888. Düzəliş: missiyalar arasında tez keçəndə çıxan nadir xəta götürüldü

@@ -11,7 +11,7 @@ foreach ($c in $all) { if ($c -match '(?i)</?script|<!--') { throw 'Kodda HTML-i
 foreach ($k in $mods.Keys) { [void]$tags.Append("<script type=`"text/plain`" data-mod=`"$k`">").Append($mods[$k]).Append("</script>`n") }
 $boot = @"
 <script>
-addEventListener('error', function (e) { var l = document.getElementById('load'); if (l && !l.classList.contains('off') && e.message) document.getElementById('lt').textContent = 'Xəta: ' + e.message; });
+addEventListener('error', function (e) { var l = document.getElementById('load'); if (l && !l.classList.contains('off') && e.message) document.getElementById('lt').textContent = ({ ru: 'Ошибка: ', en: 'Error: ' }[document.documentElement.lang] || 'Xəta: ') + e.message; });
 (function () { var m = {}; document.querySelectorAll('script[data-mod]').forEach(function (s) { m[s.dataset.mod] = URL.createObjectURL(new Blob([s.textContent], { type: 'text/javascript' })); s.remove(); });
 var i = document.createElement('script'); i.type = 'importmap'; i.textContent = JSON.stringify({ imports: m }); document.head.append(i); var g = document.createElement('script'); g.type = 'module'; g.textContent = "import 'mf/main.js'"; document.body.append(g); })();
 </script>
@@ -25,7 +25,7 @@ $h = Set-Part $h '<script type="module" src="js/main.js"></script>' ($tags.ToStr
 [IO.File]::WriteAllText("$out\index.html", $h, $enc)
 [IO.File]::WriteAllText("$out\manifest.webmanifest", (Set-Part (Read-Txt 'manifest.webmanifest') 'icons/' ''), $enc)
 $sw = [regex]::Replace((Read-Txt 'sw.js'), "(?m)^const FILES = .*$", "const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'maskable-512.png'];")
-$sw = Set-Part $sw "masin-futbolu-v24'" "masin-futbolu-v24g'"
+$sw = Set-Part $sw "masin-futbolu-v25'" "masin-futbolu-v25a'"
 
 
 [IO.File]::WriteAllText("$out\sw.js", $sw, $enc)

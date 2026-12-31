@@ -1,6 +1,6 @@
 # Nitro Fırtınası
 
-Brauzerdə işləyən 3D maşın futbolu və yarışlar: 42 maşın, 20 stadion, 27 açıq xəritə, 160 missiya, 70 mini oyun, onlayn yarış, pulsuz mühərrik redaktoru, 1×1-dən 5×5-ə qədər matç, botlarla və ya dostlarla. Kompüterdə və telefonda oynanır. Azərbaycan, rus və ingilis dilində, qara və ağ temada. Quraşdırma və öz serverin lazım deyil.
+Brauzerdə işləyən 3D maşın futbolu və yarışlar: 42 maşın, 20 stadion, 27 böyük açıq xəritə (canlı axın və avtobuslarla), 160 missiya, 70 mini oyun, onlayn yarış, pulsuz mühərrik redaktoru, 1×1-dən 5×5-ə qədər matç, botlarla və ya dostlarla. Kompüterdə və telefonda oynanır. Azərbaycan, rus və ingilis dilində, qara və ağ temada. Quraşdırma və öz serverin lazım deyil.
 
 Yeniliklərin tam siyahısı: [YENILIKLER.md](YENILIKLER.md)
 
