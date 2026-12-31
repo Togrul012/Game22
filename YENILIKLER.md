@@ -1,6 +1,6 @@
-# 820 yenilik
+# 844 yenilik
 
-1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–617: on üçüncü, 618–659: on dördüncü, 660–671: on beşinci, 672–684: on altıncı, 685–720: on yeddinci, 721–800: on səkkizinci, 801–820: on doqquzuncu versiyada əlavə olunanlar.
+1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–617: on üçüncü, 618–659: on dördüncü, 660–671: on beşinci, 672–684: on altıncı, 685–720: on yeddinci, 721–800: on səkkizinci, 801–820: on doqquzuncu, 821–844: iyirminci versiyada əlavə olunanlar.
 
 49-cu bənd (kadr həddi) üçüncü versiyada götürülüb, çünki oyun indi ekranın öz tezliyi ilə işləyir.
 
@@ -990,3 +990,30 @@
 818. Düzəliş: sürgülərin rəngi düyməsi ilə eyni yerdə bitir
 819. Kompüterdə redaktorun bütün bölmələri bir baxışda görünür
 820. Mühərrikin səsi daha açıq və aydındır
+
+## Birgə oyun və bir əl
+
+821. Onlayn oyunda server seçilir: Avropa (Almaniya), Azərbaycan və Qafqaz, Türkiyə, Rusiya, Asiya, Amerika
+822. Otaq kodsuz açılır, otağı açan dərhal oyunun içində olur
+823. Seçilən serverdəki açıq otaqlar siyahıda görünür: xəritə, oyunçu sayı, gecikmə
+824. Dost otağa bir toxunuşla girir
+825. Otağı siyahıdan gizlətmək olur, onda yalnız dəvət linki ilə girilir
+826. Fasilə menyusunda «Oyunu və xəritəni dəyiş»: futbol, yarış, birgə sürüş, missiya, mini oyun
+827. Oyun dəyişəndə otaq bağlanmır, hamı birlikdə keçir
+828. Üçlük sayğac yalnız hamının xəritəsi hazır olanda başlayır
+829. 152 missiya birlikdə keçilir
+830. Missiya keçiləndə hər oyunçu mükafatı tam alır
+831. «Növbəti missiya» hamını birdən aparır
+832. Mini oyunlar birlikdə: qəpik kimi oyunlarda xallar toplanır
+833. Dostun gedişi ekranda görünür
+834. Futbolda dost səninlə bir komandada, ya da qarşı tərəfdə oynayır
+835. Otağın sahibi oyunçunu otaqdan çıxara bilir
+836. Əlaqəsi qırılan dost missiyada öz yerinə qayıdır
+837. Tapışma xidməti anlıq qırılsa, oyun özü yenidən cəhd edir
+838. Şəbəkədən gələn köhnə vəziyyətlər atılır, yalnız ən təzəsi çəkilir
+839. Bir əllə rejim: sağ və ya sol əl, ana ekrandakı düymə ilə qoşulur
+840. Bir əllə rejimdə telefon dik tutulur, bütün menyular dik ekrana uyğunlaşır
+841. Qaz avtomatikdir, barmaq ekranın istənilən yerində maşını döndərir
+842. Barmağı yuxarı çəkmək nitro, aşağı çəkmək əyləc, aşağı və yana çəkmək driftdir, toxunuş isə tullanmaqdır
+843. Bir əllə rejimdə düymələr baş barmağın ətrafına yığılıb
+844. Düzəliş: mühərrik səsinin süzgəci brauzerin həddini aşmır

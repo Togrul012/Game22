@@ -16,9 +16,14 @@ Köhnə versiya artıq yüklənibsə, eyni yolla yeni faylları üstünə yükl�
 
 ## Dostlarınla oynamaq
 
-1. **Dostla oyna → Otaq yarat**, qaydaları seç, **Otağı aç**. 6 simvolluq kod çıxır.
-2. Kodu və ya linki dostlarına göndər.
-3. Dostun kodu yazıb **Qoşul** basır, matç başlayır. Otağın ölçüsünə görə 10 nəfərə qədər oynaya bilər, oyun gedə-gedə də qoşulmaq olur. Boş yerləri botlar tutur.
+1. **Dostla oyna** bas, serveri seç (məsələn, Azərbaycan və Qafqaz), sonra **Otaq yarat**. Otaq dərhal açılır, kod yoxdur.
+2. Dostun da **Dostla oyna** basıb eyni serveri seçir və siyahıda sənin adına toxunur.
+3. Oyunu və ya xəritəni dəyişmək üçün fasilədə **Oyunu və xəritəni dəyiş** bas: futbol, yarış, birgə sürüş, missiya, mini oyun. Hamı birlikdə keçir. Missiya keçiləndə mükafatı hər oyunçu alır.
+4. Otaqda 10 nəfərə qədər oynaya bilər, oyun gedə-gedə də qoşulmaq olur. Otağın siyahıda görünməsini istəmirsənsə, **Oyunçular** bölməsində onu gizlət və dostuna dəvət linkini göndər.
+
+Server seçimi otağın hansı siyahıda görünəcəyini müəyyən edir. Oyunun özü cihazlar arasında birbaşa gedir, ona görə gecikmə oyunçular arasındakı məsafədən və internetdən asılıdır.
+
+**Bir əllə oynamaq:** ana ekranda əl düyməsinə bas, sağ və ya sol əli seç. Telefonu dik tut: qaz avtomatikdir, barmağı yana çək dön, yuxarı çək nitro, aşağı çək əyləc, toxun tullan.
 
 Hamıda oyunun eyni versiyası olmalıdır. Otağı açan tab matç bitənə qədər açıq qalmalıdır. Telefonda otaq açmısansa, başqa tətbiqə keçmə: telefon oyunu dayandıra bilər. 5×5 otağını güclü cihazda açmaq yaxşıdır, çünki hesablamanı otağı açan edir.
 
@@ -165,7 +170,7 @@ Telefon enerjiyə qənaət rejimindədirsə, bir çox cihaz brauzeri özü yava�
 
 ## Əlaqə necə qurulur
 
-Oyun məlumatı brauzerlər arasında birbaşa gedir (WebRTC). Kodla bir-birini tapmaq üçün [PeerJS](https://peerjs.com)-in pulsuz ictimai xidməti istifadə olunur. O xidmət müvəqqəti işləməsə, yeni otaq açmaq olmur.
+Oyun məlumatı brauzerlər arasında birbaşa gedir (WebRTC). Otaqların bir-birini tapması üçün [PeerJS](https://peerjs.com)-in pulsuz ictimai xidməti istifadə olunur. O xidmət müvəqqəti işləməsə, yeni otaq açmaq olmur.
 
 "Birbaşa əlaqə qurulmadı" yazısı çıxırsa, şəbəkələrdən biri (adətən mobil və ya iş interneti) bunu bloklayır. Başqa internetlə yoxlayın.
 
