@@ -1,6 +1,6 @@
-# 671 yenilik
+# 800 yenilik
 
-1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–617: on üçüncü, 618–659: on dördüncü, 660–671: on beşinci versiyada əlavə olunanlar.
+1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–617: on üçüncü, 618–659: on dördüncü, 660–671: on beşinci, 672–684: on altıncı, 685–720: on yeddinci, 721–800: on səkkizinci versiyada əlavə olunanlar.
 
 49-cu bənd (kadr həddi) üçüncü versiyada götürülüb, çünki oyun indi ekranın öz tezliyi ilə işləyir.
 
@@ -841,3 +841,132 @@
 669. Dözümlülük yarışı: on dövrə
 670. Ayarlarda Cihazı sına düyməsi uyğun qrafikanı deyir
 671. Ayarlarda Xəta kodu düyməsi problemi göndərməyi asanlaşdırır
+672. Əyləc sınağı mini oyunu: xəttə sürətlə gir, ən qısa məsafədə dayan
+673. Ən uzun tullanış mini oyunu: tramplindən ən uzağa uç
+674. Ayarlarda ABS açarı: söndürəndə sərt əyləcdə təkərlər kilidlənir
+675. Ayarlarda təkər nəzarəti: başlanğıcda təkərlər boşa fırlanmır
+676. Batareya qənaəti: istəyənlər üçün 30 kadr rejimi
+677. Profildə səkkiz yeni sürüş statistikası
+678. On sürücü titulu, qazandıqca açılır
+679. Ən yaxşı qolların siyahısı: zərbənin sürəti və tarixi
+680. Qarajda alınmamış maşının öz maşınınla müqayisəsi
+681. İstifadə etmədiyin maşını yarı qiymətinə satmaq
+682. Nəticəni şəkil kimi paylaşmaq
+683. Düzəliş: sürət şərtli missiyalar ekrandakı km/saat ilə eyni hesablayır
+684. Düzəliş: tramplindən qazı buraxmadan uçanda maşın burnu üstə aşmır, təkərləri üstə enir
+685. Mühərrik redaktoru: qarajda öz mühərrikini qurursan, hamısı pulsuzdur
+686. 20 hazır mühərrik: V8, V10, V12, W16, beşsilindrli turbo, oppozit, ikitaktlı, dizel, Vankel, Big Bang və başqaları
+687. Mühərriki seçmək, dəyişmək, ad vermək, saxlamaq və istədiyin maşına qoymaq
+688. Quruluş: sıralı, V-şəkilli, oppozit, rotorlu, W-şəkilli, 1-dən 16-ya qədər silindr
+689. 4 və 2 takt, benzin və dizel, 2–5 klapan, zəncir və ya kəmər, faza dəyişdirici və iki profil
+690. Partlayışların aralığı və silindrlərin iş sırası: zavod, təsadüfi və ya öz sıran
+691. Silindrin həcmi, diametr və gediş, şatunun uzunluğu, sıxma dərəcəsi
+692. Hər hissənin yüklənməsi faizlə. 120%-dən çox olsa mühərrik tam qazda partlayır, təmir etmək olur
+693. Resurs testi: mühərrikin neçə kilometr dözəcəyi
+694. Kəsmə dövrü, növü və üsulu, start nəzarəti, boş dövr, nazim çarx
+695. Turbo, kompressor və ikisi birlikdə: 1–8 turbin, 5 bara qədər təzyiq, antilaq, klapan səsləri
+696. ECU: qarışıq, bucaq, detonasiya, egzoz istiliyi, forsunkalar, qaz buraxılanda atışlar
+697. Yeddi ekspert cədvəli: xanaları sürüyüb seçmək, qradiyent, hamarlama, zavoda qaytarma, ləğv
+698. Egzoz: boruların uzunluğu və birləşməsi, səsboğucunun ölçüsü, gurultu
+699. Transmissiya: 3–10 ötürücü, ədədlər, dişli növü, mufta, maşının kütləsi, şinlərin təzyiqi
+700. Stend: güc və dartı əyrisi, əvvəlki ölçü ilə müqayisə
+701. Canlı sınaq: qaz sürgüsü, mufta, əyləc, əqrəbli taxometr, ağır çəkiliş
+702. Mühərriki yanında, salondan, tuneldən və yanından keçəndə dinləmək
+703. Hər mühərrikin səsi silindr sayından, sırasından və egzozdan hesablanır, maşında da belə səslənir
+704. 3D mühərrik: sökülür, şəffaflaşır, porşenlər, klapanlar və dişlilər işləyir
+705. Mühərrikin hissələrinə rəng və karbon vermək; karbon kütləni azaldır
+706. Qarajda kapot açılır, altında maşının öz mühərriki işləyir
+707. Dizel püskürtməsi: mexaniki nasos, nasos-forsunka, Common Rail
+708. Telefonda da əqrəbli taxometr
+709. Yeni xəritə: Vulkan Ətəyi
+710. Yeni xəritə: Sürət Dairəsi
+711. Yeni xəritə: Dəniz Bulvarı
+712. Yeni xəritə: Üzüm Bağları
+713. Yeni xəritə: Daş Karxanası
+714. Yeni xəritə: Gecə Magistralı
+715. Əzilmə daha realdır: metal qırışları, boya parıltısını itirir, yan zərbədə sürücü içəri çəkilir
+716. Yenidən başlamazdan əvvəl sual verilir
+717. Verilən vaxtdan tez gələndə əlavə qəpik, nəticədə göstərilir
+718. 2× təklifindən sonra qəpiyin gəlib-gəlmədiyi aydın yazılır
+719. Düzəliş: podiumda olan yer uduzmaq sayılmır
+720. Düzəliş: bəzi yazıların tərcüməsi tamamlandı
+721. Onlayn yarış: dostlarla dövrə yarışı, boş yerlərdə botlar sürür, yeni yarış özü başlayır
+722. Birgə sürüş: dostlarla açıq xəritədə sərbəst gəzmək
+723. Tamaşaçı rejimi: kodla qoşulub istənilən maşına baxmaq
+724. Əlaqə qırılanda oyun otağa özü qayıdır
+725. Az internet rejimi
+726. Söhbətdə altı emoji
+727. Klub: öz komandan, adı, rəngi və nişanı
+728. Liqa: dörd dərəcə, yeddi tur, cədvəl və mükafat
+729. Səkkiz komandalı kubok
+730. 14 rəqiblə karyera: hər biri təkbətək yarış
+731. Pulsuz mövsüm yolu, hər ay 30 pillə
+732. Bayram yarışları: ikiqat qəpik
+733. Köhnə maşınları tapılan hissələrlə bərpa etmək
+734. Kolleksiya: kristallar və rəqib nişanları
+735. Dostlar siyahısı: birlikdə oynadıqların
+736. Dostun rekordunu kodla keçmək
+737. Trek qurucusu: öz yolunu çək, kodla göndər
+738. Həftənin treki
+739. Gecə küçə yarışı
+740. Yoxuşaşağı yarış
+741. Tərsinə trek
+742. Estafet: üç sürücü, üç maşın
+743. Pit-stop yarışı: yanacaq və təkər dəyişmək
+744. Dəyişən havada yarış
+745. Qısa yollar
+746. Güclü futbol: buz, yumruq, maqnit, nitro
+747. İki toplu matç
+748. Maşın basketbolu
+749. Buz hokkeyi
+750. Penalti seriyası
+751. Labirint
+752. Lava
+753. Boya döyüşü
+754. Bayrağı ələ keçir
+755. Gizlənpaç
+756. Maşın bilyardı
+757. Domino
+758. Dar körpü
+759. Təcili yardım
+760. Yanğınsöndürən
+761. Yük daşıma
+762. Kombo ustası
+763. Siqnal dueli
+764. Revanş: uduzduğun rəqiblə ikiqat qəpiyə təkbətək yarış
+765. Yeni xəritə: Hava Limanı
+766. Yeni xəritə: Dumanlı Dağ Kəndi
+767. Yeni xəritə: Əyləncə Parkı
+768. Yeni xəritə: Ay, zəif cazibə ilə
+769. Yeni xəritə: Qədim Qala
+770. Yeni xəritə: Novruz Çəmənliyi
+771. Yeni xəritə: Dəmir Yolu, qatar, tunel və körpü ilə
+772. Hər açıq xəritədə altı gizli kristal
+773. Sərbəst sürüşdə yanacaq və təmir stansiyaları
+774. Tullanma rekordu
+775. Gecə-gündüz dəyişməsi
+776. Radio: dörd kanal
+777. Şərhçi: yazı ilə, istəsən cihazın səsi ilə
+778. Azarkeş mahnıları
+779. Matçın ən yaxşı oyunçusu səhnəsi
+780. Matçdan əvvəl tuneldən çıxış səhnəsi
+781. Salon kamerası: sükan, işıqlı dövr göstəricisi, şüşəsilənlər
+782. Kamerada yağış damcıları
+783. Öz naxışını çəkmək
+784. İstəsən nömrə nişanına öz yazın
+785. Maşının qapılarını açmaq
+786. Maşın kirlənir, qarajda yuyulur
+787. Sığorta: altı təmir
+788. Almazdan əvvəl 60 saniyə sınaq sürüşü
+789. Qaraj otaqları
+790. Akvaplaninq: gölməçədə sürətlə gedəndə tutuş itir
+791. Təkər yarış boyu yeyilir
+792. Daha uzun qalan təkər izləri
+793. Yeddi addımlıq təlim
+794. Bir əllə idarə: sağ və ya sol əl
+795. Altı hazır düymə düzülüşü
+796. İri mətn
+797. Rəng seçməkdə çətinlik rejimi
+798. Yeni fəsil: Boslar, on bos yarışı
+799. Yeni fəsil: Yeni dünyalar
+800. Düzəliş: bütün yeni yazılar üç dildə yoxlanıldı

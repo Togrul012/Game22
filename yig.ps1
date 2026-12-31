@@ -5,7 +5,7 @@ function Set-Part([string]$t, [string]$a, [string]$b) { if (-not $t.Contains($a)
 [void](New-Item -ItemType Directory -Force $out)
 $css = [regex]::Replace((Read-Txt 'style.css'), 'url\((lib/fonts/[^)]+)\)', { param($m) 'url(data:font/woff2;base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $r $m.Groups[1].Value))) + ')' })
 $mods = [ordered]@{ 'three' = Read-Txt 'lib/three.module.min.js'; 'three/addons/utils/BufferGeometryUtils.js' = Read-Txt 'lib/addons/utils/BufferGeometryUtils.js' }
-foreach ($f in Get-ChildItem (Join-Path $r 'js') -Filter *.js) { $mods["mf/$($f.Name)"] = [regex]::Replace([IO.File]::ReadAllText($f.FullName), "from\s*'\./([\w]+\.js)'", "from 'mf/`$1'") }
+foreach ($f in Get-ChildItem (Join-Path $r 'js') -Filter *.js) { $mods["mf/$($f.Name)"] = [regex]::Replace([IO.File]::ReadAllText($f.FullName), "\b(from|import)\s*'\./([\w]+\.js)'", "`$1 'mf/`$2'") }
 $tags = New-Object Text.StringBuilder; $all = @($mods.Values) + (Read-Txt 'lib/peerjs.min.js')
 foreach ($c in $all) { if ($c -match '(?i)</?script|<!--') { throw 'Kodda HTML-i pozan metn var' } }
 foreach ($k in $mods.Keys) { [void]$tags.Append("<script type=`"text/plain`" data-mod=`"$k`">").Append($mods[$k]).Append("</script>`n") }
@@ -25,7 +25,7 @@ $h = Set-Part $h '<script type="module" src="js/main.js"></script>' ($tags.ToStr
 [IO.File]::WriteAllText("$out\index.html", $h, $enc)
 [IO.File]::WriteAllText("$out\manifest.webmanifest", (Set-Part (Read-Txt 'manifest.webmanifest') 'icons/' ''), $enc)
 $sw = [regex]::Replace((Read-Txt 'sw.js'), "(?m)^const FILES = .*$", "const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'maskable-512.png'];")
-$sw = Set-Part $sw "masin-futbolu-v19'" "masin-futbolu-v19g'"
+$sw = Set-Part $sw "masin-futbolu-v22'" "masin-futbolu-v22g'"
 
 
 [IO.File]::WriteAllText("$out\sw.js", $sw, $enc)
