@@ -1,6 +1,6 @@
-# 800 yenilik
+# 820 yenilik
 
-1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–617: on üçüncü, 618–659: on dördüncü, 660–671: on beşinci, 672–684: on altıncı, 685–720: on yeddinci, 721–800: on səkkizinci versiyada əlavə olunanlar.
+1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–617: on üçüncü, 618–659: on dördüncü, 660–671: on beşinci, 672–684: on altıncı, 685–720: on yeddinci, 721–800: on səkkizinci, 801–820: on doqquzuncu versiyada əlavə olunanlar.
 
 49-cu bənd (kadr həddi) üçüncü versiyada götürülüb, çünki oyun indi ekranın öz tezliyi ilə işləyir.
 
@@ -970,3 +970,23 @@
 798. Yeni fəsil: Boslar, on bos yarışı
 799. Yeni fəsil: Yeni dünyalar
 800. Düzəliş: bütün yeni yazılar üç dildə yoxlanıldı
+801. Mühərrikin 3D modeli sıfırdan yığıldı: tökmə blok, qabırğalar, boltlar, araqat, yağ süzgəci, starter, generator
+802. Porşen halqaları, I və H kəsikli şatunlar, əks yükləri olan dirsəkli val
+803. 2, 3, 4 və ya 5 klapan modeldə də düz bu sayda görünür
+804. Hər klapanın öz yumruğu və yayı var, val klapanı düz vaxtında açır
+805. Dörd klapan mexanizmi fərqli görünür: adi yay, ikiqat yay, pnevmatik stəkan, desmo
+806. Zəncir və ya dişli kəmər, qabaq qapaq, kəmərlə fırlanan qasnaqlar
+807. Ulitkalı turbo, soyuducu, silikon şlanqlar və artıq təzyiq klapanı
+808. Kompressor, karbürator, yarış drosselləri və dizel püskürtməsi ayrıca modellərdir
+809. Soyutma səviyyəsi radiatoru, ventilyatorları və şlanqları dəyişir
+810. Mufta, nazim çarx və sürətlər qutusu seçilən növə görə dəyişir
+811. Ayar dəyişəndə həmin hissə parıldayır, kamera ona tərəf dönür
+812. Qaynar egzoz və turbo qızarır
+813. Birinci zədə: blok çatlayır, tüstü və yağ gəlir. Qazı buraxmağa vaxt var
+814. İkinci zədə: şatun bloku deşib çıxır, parçalar səpələnir
+815. Risk et: sınmış mühərriki işə salanda hər şey yanır və kömürləşir
+816. Düzəliş: yüksək ötürücüdə mühərrik daha sönmür, mufta özü sürüşür
+817. Düzəliş: «Qazı saxla» mühərriki də işə salır, mühərrik sönəndə qaz sıfırlanır
+818. Düzəliş: sürgülərin rəngi düyməsi ilə eyni yerdə bitir
+819. Kompüterdə redaktorun bütün bölmələri bir baxışda görünür
+820. Mühərrikin səsi daha açıq və aydındır
