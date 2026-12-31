@@ -1,6 +1,6 @@
 # Nitro Fırtınası
 
-Brauzerdə işləyən 3D maşın futbolu və yarışlar: 40 maşın, 20 stadion, 14 açıq xəritə, 100 missiya, 41 mini oyun, 1×1-dən 5×5-ə qədər matç, botlarla və ya dostlarla. Kompüterdə və telefonda oynanır. Azərbaycan, rus və ingilis dilində, qara və ağ temada. Quraşdırma və öz serverin lazım deyil.
+Brauzerdə işləyən 3D maşın futbolu və yarışlar: 42 maşın, 20 stadion, 14 açıq xəritə, 140 missiya, 43 mini oyun, 1×1-dən 5×5-ə qədər matç, botlarla və ya dostlarla. Kompüterdə və telefonda oynanır. Azərbaycan, rus və ingilis dilində, qara və ağ temada. Quraşdırma və öz serverin lazım deyil.
 
 Yeniliklərin tam siyahısı: [YENILIKLER.md](YENILIKLER.md)
 
@@ -28,7 +28,15 @@ Missiyanı, mini oyunu və ya botlarla matçı fasilə menyusundakı **Yenidən 
 
 İlk açılışda ad yazıb profil yaradırsan. Üç yaddaş yeri var, **Profil → Profili dəyiş** bölməsindən keçirsən. Profil həmin brauzerdə saxlanır: brauzerin məlumatını silsən, o da silinir. Başqa cihaza keçirmək və ya ehtiyat saxlamaq üçün aşağıdakı "Yaddaş" bölməsinə bax.
 
-Başlanğıcda 6000 qəpik verilir. Matç, missiya, mini oyun və sərbəst sürüş qəpik qazandırır. Qarajda qəpiklə maşın və bəzək alırsan, hər maşının 12 hissəsini üç mərhələ gücləndirirsən. Bəzəyi almadan maşının üstündə sınamaq olur. Hər maşının ötürücüsü (FWD, RWD və ya AWD) xarakteristikasında yazılıb və sürüşünü dəyişir.
+Başlanğıcda 6000 qəpik verilir. Matç, missiya, mini oyun və sərbəst sürüş qəpik qazandırır. Qarajda qəpiklə maşın və bəzək alırsan, hər maşının 12 hissəsini üç mərhələ gücləndirirsən. Bəzəyi almadan maşının üstündə sınamaq olur. Hər maşının ötürücüsü (FWD, RWD və ya AWD) və sürətlər qutusu xarakteristikasında yazılıb və sürüşünü dəyişir.
+
+Tuninq mərhələsini almazdan əvvəl zolaqda yaşıl nə qazandığını, qırmızı nə itirdiyini göstərir. **Ayar** bölməsində maşının hündürlüyü, amortizatoru, sərtliyi və ağırlıq mərkəzi, **Kuzov** bölməsində bufer, krılo, kapot, fara və spoyler seçilir.
+
+### Brilyantlar və pulsuz qəpik
+
+Brilyant yeni səviyyəyə, missiyaya, günlük tapşırığa və nailiyyətə görə verilir, bəzən futbol meydanında da çıxır. Nadir maşın və bəzəklər yalnız brilyantla alınır.
+
+Yuxarıdakı qəpik düyməsinə basıb maşın təklifinə axıra qədər baxsan, 30 qəpik verilir. Dalbadal 10 dəfə olur, sonra 5 dəqiqə gözləmək lazımdır.
 
 ### Təkərlər və sürətlər qutusu
 
@@ -36,7 +44,7 @@ Qarajın **Tuning** bölməsində altı təkər növü var. Qar və buz üçün 
 
 **Ayarlar → İdarə → Sürətlər qutusu** sətrində avtomat və ya mexanika seçilir. Mexanikada ötürücünü özün keçirirsən, vaxtı çatanda ekranda yazı çıxır.
 
-Speedometrin yanında dörd təkərin hər birinin istiliyi və təzyiqi görünür. Ən yaxşısı 60–115 dərəcədir. 130 dərəcədə xəbərdarlıq gəlir, 140 dərəcədə yalnız qızan təkər partlayır. Dayanıb 3 saniyə gözləsən, ehtiyat təkər taxılır. Təzyiqin vahidini ayarlarda seçmək olur.
+Speedometrin yanında dörd təkərin hər birinin istiliyi və təzyiqi görünür. Ən yaxşısı 60–115 dərəcədir. 130 dərəcədə xəbərdarlıq gəlir, 140 dərəcədə yalnız qızan təkər partlayır. Partlamış təkərlə maşın disk üstündə ağır və yavaş gedir. Güclü zərbədə təkər tamam qopa bilər: onda maşın yana dartır. Dayanıb 3 saniyə (qopubsa, 5 saniyə) gözləsən, ehtiyat təkər taxılır. Təzyiqin vahidini ayarlarda seçmək olur.
 
 Onların altında əyləc disklərinin (ön / arxa) və mühərrikin istiliyi yazılır. Disk 520 dərəcədən sonra zəif tutur, 620 dərəcədə tüstüləyir. Mühərrik 118 dərəcədə güc itirir: qazı bir az burax, soyuyur.
 
@@ -150,6 +158,8 @@ Kadr həddi yoxdur: oyun ekranın öz tezliyinə çatmağa çalışır. "Avto" r
 | Köhnə telefon | ən köhnə və ən zəif telefonlar |
 
 Telefon enerjiyə qənaət rejimindədirsə, bir çox cihaz brauzeri özü yavaşladır. Donma olsa, əvvəlcə o rejimi söndür, sonra bir pillə aşağı seç. Kompüterdə brauzerin aparat sürətləndirməsi yandırılmış olmalıdır.
+
+**Ayarlar → Qrafika → Cihazı sına** düyməsi 4 saniyəyə FPS-i ölçüb uyğun pilləni deyir. Problem olsa, **Xəta kodu** düyməsi cihazın və son xətaların kodunu kopyalayır: onu mesajda göndərmək olar. Kod özü heç yerə göndərilmir.
 
 3D ekran ağ və ya boş görünürsə, oyun bunu özü tutub sadə qrafikaya keçir. Keçməsə, **Ayarlar → Qrafika → Ehtiyat qrafika** sətrində **Sadə**, sonra **Ən sadə** seç. Həmin sətrin altında videokartın adı yazılıb.
 

@@ -1,6 +1,6 @@
-# 616 yenilik
+# 671 yenilik
 
-1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–616: on üçüncü versiyada əlavə olunanlar.
+1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–617: on üçüncü, 618–659: on dördüncü, 660–671: on beşinci versiyada əlavə olunanlar.
 
 49-cu bənd (kadr həddi) üçüncü versiyada götürülüb, çünki oyun indi ekranın öz tezliyi ilə işləyir.
 
@@ -786,3 +786,58 @@
 614. Qəpiyi çatmayan üçün təmir pulsuzdur ki, oyunda ilişib qalmasın
 615. Botlar da sınanda 3 saniyə dayanıb təmir olunur
 616. Qapını qorumaq missiyaları götürüldü: yerinə Aeroport yarışı və Zavod yarışı gəldi
+617. Yarışda və mini oyunda futbol hakimi oyunu dayandırmır
+618. Bütün dillərdə yazılar yoxlanıldı, səhv və qarışıq tərcümələr düzəldi
+619. İlk açılışda dil telefonun dilinə görə seçilir
+620. Zəif telefonda səsin hesablanması yüngülləşdi: eyni anda az səs çalınır, cızıltı azalır
+621. Vibrasiya tamam götürüldü
+622. FPS göstəricisi yandırılıbsa, ana menyuda da daim görünür
+623. Ana menyuya qayıdanda yükləmə ilişərsə, oyun onu tutub özü bərpa edir
+624. Hər maşının öz sürətlər qutusu var: 4-dən 9-a qədər ötürücü
+625. Beş qutu növü: avtomat, robot, mexanika, ikili mufta, sekvental
+626. Hər qutunun keçidi ayrı hiss olunur: fasilə, təkan və səs fərqlidir
+627. İkinci mərhələ egzozdan sonra qaz buraxanda partlayış səsi və alov çıxır
+628. Maşın plastilin kimi yox, sərt metal kimi qat-qat əzilir
+629. Güclü zərbədə təkər qopub yuvarlanır
+630. Təkəri qopan maşın yana dartır və əyri gedir
+631. Partlayan təkər diskə yatır, rezin parçaları qopur
+632. Disk üstündə maşın ağır və yavaş gedir, səsi də başqadır
+633. Qopan təkərin yerinə ehtiyat təkər 5 saniyəyə taxılır
+634. Tuninqdə hər mərhələnin nə qazandırıb nə itirdiyi zolaqla göstərilir
+635. Hər tuninq hissəsinin mənfi tərəfi də var
+636. Yeni Ayar bölməsi: hündürlük, amortizator, sərtlik, ağırlıq mərkəzi
+637. Alçaq maşın yolda yaxşı tutur, hündür maşın torpaqda rahat gedir
+638. Spoylerin hündürlüyünü və enini seçmək olur
+639. Yeni Kuzov bölməsi: ön və arxa bufer, ön və arxa krılo, kapot, faralar
+640. Qaraj altı bölməyə ayrıldı
+641. Brilyantlar: yeni səviyyə, missiya, günlük tapşırıq və nailiyyət üçün verilir
+642. Yalnız brilyantla alınan iki maşın: Yaqut Ürək və Brilyant Şah
+643. Yaqut və brilyant boya, disk, iz, işıq və tac
+644. Qəpiyin yanındakı düymə: təklifə bax, 30 qəpik al
+645. Dalbadal 10 təklif, sonra 5 dəqiqə fasilə
+646. Futbolda meydandan qəpik yığmaq olur, bir matçda 90-a qədər
+647. Bəzən meydanda brilyant çıxır
+648. Stadionlar böyüdü: dörd mərtəbəyə qədər tribuna, 68 metrlik dam
+649. Üçüncü mərtəbə meydanı tam dövrələyir
+650. Böyük ekranlar tribunanın üstünə qalxdı və irilləşdi
+651. Damın altındakı dördtərəfli ekran böyüdü
+652. Yeni Meqa meydan ölçüsü
+653. Güclü kompüterdə 43 min azarkeş, zəif cihazda say avtomatik azalır
+654. Ekstrem: günəş şüaları işə düşdü
+655. Ekstrem: itiləşdirmə, daha dəqiq kölgə, daha sıx və geniş ot
+656. Ekstrem: 4K-ya yaxın dəqiqlik və daha aydın meydan
+657. 40 yeni missiya: indi 140 missiya, 14 fəsil
+658. Təkbətək duel yarışları
+659. Şərtli missiyalar: maşını sağlam saxla və ya sürətə çat
+660. Gündəlik hədiyyə: yeddi gün böyüyür, yeddinci gündə brilyant da var
+661. Tez oyun düyməsi axırıncı oynanan rejimi dərhal açır
+662. Kölgə maşın: vaxt yarışında öz ən yaxşı gedişinlə yarışırsan
+663. Foto rejimi: fasilədə maşını hər tərəfdən çəkib yadda saxla
+664. Yarışda rəqibin lap yanından keçəndə +8 nitro
+665. Dalbadal qıl payı keçidlər xalı artırır
+666. Birinci gələndə finiş ağır çəkilişdə göstərilir
+667. Yükləmə ekranında hər dəfə yeni məsləhət
+668. Eyni maşınlar yarışı: güc bərabərdir
+669. Dözümlülük yarışı: on dövrə
+670. Ayarlarda Cihazı sına düyməsi uyğun qrafikanı deyir
+671. Ayarlarda Xəta kodu düyməsi problemi göndərməyi asanlaşdırır
