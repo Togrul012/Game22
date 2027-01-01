@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { t } from './i18n.js';
 import { px, py, vp } from './view.js';
 
-const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), VERSION = 27;
+const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), VERSION = 28;
 // Xətalar yaddaşda yalnız səhifə açıq olanda qalır, heç yerə göndərilmir. Oyunçu kodu özü kopyalayıb göndərir
 const errs = [], note = s => { s = String(s).replace(/https?:\/\/[^\s)]+\//g, '').replace(/\s+/g, ' ').slice(0, 170); if (s && errs.at(-1) !== s) errs.push(s); while (errs.length > 6) errs.shift(); };
 addEventListener('error', e => note((e.message || 'resurs') + ' ' + (e.filename || '').split('/').pop().slice(0, 24) + ':' + (e.lineno || 0))); addEventListener('unhandledrejection', e => note('REJ ' + (e.reason?.stack || e.reason)));

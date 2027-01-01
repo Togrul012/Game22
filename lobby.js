@@ -2,7 +2,7 @@
 // siyahı isə həmin yerlərə birbaşa sual göndərib açıq otaqları yığır. Oyunun özü yenə iki cihaz arasında birbaşa gedir.
 import { cleanName } from './data.js';
 
-export const PREFIX = 'nitro-v27-', SLOTS = 24, cleanRoom = s => (typeof s === 'string' ? s.replace(/[\s\u0000-\u001f]+/g, ' ').trim().slice(0, 24) : '');
+export const PREFIX = 'nitro-v28-', SLOTS = 24, cleanRoom = s => (typeof s === 'string' ? s.replace(/[\s\u0000-\u001f]+/g, ' ').trim().slice(0, 24) : '');
 // id, ad, ehtiyat ötürücünün yeri (birbaşa əlaqə alınmayanda)
 export const REGIONS = [['eu', 'Avropa (Almaniya)', 'eu'], ['az', 'Azərbaycan və Qafqaz', 'eu'], ['tr', 'Türkiyə', 'eu'], ['ru', 'Rusiya', 'eu'], ['as', 'Asiya', 'eu'], ['am', 'Amerika', 'us']];
 export function homeRegion() { // ilk dəfə: cihazın saat qurşağına görə
@@ -45,7 +45,7 @@ export class Lobby {
   beat() {
     if (this.dead) return; const t = now(); for (const e of [...this.ask.values()]) if (t - e.t > 6500) this.drop(e.n);
     for (const e of [...this.rooms.values()]) { if (t - (e.rx || t) > 7000) this.drop(e.n); else this.hit(e); }
-    if (this.state === 'open' && !this.round && (t - this.at > 2600 || !this.ask.size)) { this.round = 1; this.on(); } if (this.state === 'open' && t - this.at > 9000) this.scan(); if (this.state === '' && t - this.at > 12000) { this.state = 'off'; this.on(); }
+    if (this.state === 'open' && !this.round && (t - this.at > 2600 || !this.ask.size)) { this.round = 1; this.on(); } if (this.state === 'open' && t - this.at > (this.rooms.size ? 9000 : 3000)) this.scan() /* siyahı boşdursa, tez-tez yoxlanır */; if (this.state === '' && t - this.at > 12000) { this.state = 'off'; this.on(); }
   }
   // keep: eyni qoşulma ilə otağa girmək olsun deyə tapışma əlaqəsi saxlanır
   close(keep) { if (this.dead) return null; this.dead = true; clearInterval(this.timer); for (const e of [...this.rooms.values(), ...this.ask.values()]) try { e.c.close(); } catch { /* bağlıdır */ } if (keep && !this.peer.destroyed && this.peer.open) return this.peer; this.peer.destroy(); return null; }

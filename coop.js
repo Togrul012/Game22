@@ -37,7 +37,8 @@ export class Coop {
     this.play = o.host || (!this.shared && !o.watch); const g = this.game = seeded(o.seed, () => new Game(o.def, o.scene, viewOf(w, o.watch ? 0 : o.me, n, this.shared), o.lite, o.hooks));
     if (o.host) this.line(); else { const kill = g.kill.bind(g); g.kill = i => { if (i === 0) { o.send({ t: 'ko' }); this.mute = 1; } kill(i); }; }
     if (!this.play) { this.far = { x: '', a: null, m: [] }; const f = this.far; g.text = () => f.x; g.aim = () => f.a; g.marks = () => f.m; if (g.clock) g.clock = () => f.k; }
-    this.prog = new Map(); if (o.def.solo) { const f = g.text; g.text = () => String(f()).replace(/^\d+\/\d+/, this.rank() + '/' + this.heads()); }
+    this.prog = new Map(); this.race = !!o.def.rank && o.mission < 0 && !this.shared; // dostlarla yarış: yer botlarla və dostlarla birgə sayılır
+    if (this.race) { const f = g.text; g.text = () => String(f()).replace(/^(\d+)\/(\d+)/, (_, a, b) => +a + this.rank() - 1 + '/' + (+b + this.heads() - 1)); }
   }
   line() { // qonaqların maşını ev sahibininkinin yanında (yarışda arxasında) dayanır
     const w = this.world, a = w.cars[0], y = yawOf(a.q), b = this.n > 1 ? 7 : 0, l = ARENA.land;
@@ -52,7 +53,7 @@ export class Coop {
     const g = this.game, c = g.me; this.k++;
     if (this.play && !this.res) {
       if (this.mute > 0) this.mute -= dt; else if (!g.over) { const x = c.p[0], z = c.p[2]; g.tick(dt); if (!this.host && !(c.dead > 0) && Math.hypot(c.p[0] - x, c.p[2] - z) > 2.5) { this.mute = .7; this.send({ t: 'tp', p: [c.p[0], c.p[2], yawOf(c.q), speed(c)] }); } }
-      if (g.over && !this.sent) { this.at = this.fin.size + 1; this.sent = true; const r = { v: g.result, f: g.fail || c.dead > 0 && !g.def.rank && g.def.lower ? 1 : 0, hp: Math.max(0, c.hp), top: g.topV, T: g.t }; if (this.host) this.report(0, r); else this.send({ t: 'cr', ...r }); if (!this.res && this.many()) this.wait(); }
+      if (g.over && !this.sent) { this.at = this.fin.size + 1; this.sent = true; const r = { v: g.result, f: g.fail || c.dead > 0 && !g.def.rank && g.def.lower ? 1 : 0, hp: Math.max(0, c.hp), top: g.topV, T: g.t }; this.last = r; if (this.host) this.report(this.me, r); else this.send({ t: 'cr', ...r }); if (!this.res && this.many()) this.wait(); }
       if (!this.shared && this.k % 45 === 0) this.send({ t: 'cp', w: this.me, x: String(g.text()).slice(0, 40), g: this.far1 });
     }
     if (!this.host || this.res) return; if (this.shared) { if (this.k % 3 === 0) this.props(this.pack()); if (this.k % 6 === 0) this.send({ t: 'gp', x: String(g.text()).slice(0, 60), s: g.score, T: g.t, k: g.clock ? g.clock() : 0, a: g.aim(), m: g.marks().slice(0, 24) }); }
@@ -70,7 +71,7 @@ export class Coop {
   report(slot, r) { if (this.res || this.got.has(slot)) return; const h = { v: num(r.v), f: r.f ? 1 : 0, hp: num(r.hp), top: num(r.top), T: num(r.T) }; this.got.set(slot, h); if (!this.shared && this.many()) { const m = { t: 'fi', w: slot, f: h.f, v: h.v }; this.send(m); this.onfin(m); } this.end ||= this.sum && this.def.time ? 6 : 90; this.decide(false); }
   places() { // [slot, nəticə, alınmadı, yer]
     if (this.shared) return null; const L = []; for (let i = 0; i < this.world.n; i++) if (i === 0 || i >= this.n) { const h = this.got.get(i); if (h || this.human(i)) L.push([i, h ? h.v : 0, h ? h.f : 1, h ? h.T : 1e9]); }
-    const d = this.def; L.sort((a, b) => a[2] - b[2] || (d.rank ? 0 : d.lower ? a[1] - b[1] : b[1] - a[1]) || a[3] - b[3] || a[0] - b[0]); return L.length > 1 ? L.map((q, k) => [q[0], q[1], q[2], k + 1]) : null;
+    const d = this.def; L.sort((a, b) => a[2] - b[2] || (d.rank ? 0 : d.lower ? a[1] - b[1] : b[1] - a[1]) || a[3] - b[3] || a[0] - b[0]); return L.length > 1 ? L.map((q, k) => [q[0], q[1], q[2], this.race ? k + Math.max(1, q[2] ? this.n : q[1]) : k + 1]) : null;
   }
   pass(h) { return !h.f && missionDone(MISSIONS[this.mission], { medal: medalOf(this.def, h.v), podium: this.def.rank, hp: h.hp, top: h.top }); }
   decide(now) {
@@ -81,5 +82,5 @@ export class Coop {
   close(v, f, ok) { if (this.res) return; const r = { v, f, ok, L: this.places() }; this.done(r); this.send({ t: 'ce', ...r }); this.finish(); }
   done(r) {
     const L = Array.isArray(r.L) && r.L.length < 11 && r.L.every(q => Array.isArray(q) && q.length === 4 && q.every(Number.isFinite) && q[0] >= 0 && q[0] < this.world.n) ? r.L : null, my = L?.find(q => q[0] === this.me);
-    this.res = { v: num(r.v), f: r.f ? 1 : 0, ok: r.ok ? 1 : 0, L, my, duo: !!my || this.many() }; const g = this.game; g.over = true; g.result = this.res.v; g.fail = !!this.res.f; if (my && !this.sum) { g.result = this.def.solo ? my[3] : my[1]; g.fail = !!my[2]; } this.world.phase = PHASE.END; this.world.phaseT = 0; }
+    this.res = { v: num(r.v), f: r.f ? 1 : 0, ok: r.ok ? 1 : 0, L, my, duo: !!my || this.many() }; const g = this.game; g.over = true; g.result = this.res.v; g.fail = !!this.res.f; if (my && !this.sum) { g.result = this.race ? my[3] : my[1]; g.fail = !!my[2]; } this.world.phase = PHASE.END; this.world.phaseT = 0; }
 }

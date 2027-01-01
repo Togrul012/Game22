@@ -69,12 +69,12 @@ class Link {
       if (!m || typeof m !== 'object' || this.dead) return;
       this.lastRx = now();
       if (m.t === 'full') net.fail(t('Bu otaq doludur.'), true); else if (m.t === 'gone') net.fail(t('Bu otaq artıq bağlanıb.'), true); else if (m.t === 'kick' && !net.host) net.fail(t('Otağın sahibi səni otaqdan çıxardı.'), true);
-      else if (m.t === 'bye') this.drop(t('Rəqib oyundan çıxdı.'), true);
+      else if (m.t === 'bye') this.drop(t('Dostun oyundan çıxdı.'), 'bye');
       else if (!this.up) { if ((this.wait ||= []).length < 20) this.wait.push(m); } // ikinci kanal hələ açılmayıb: mesaj itmir, növbədə gözləyir
       else net.on.msg(this, m);
     });
-    conn.on('close', () => this.drop(this.up ? t('Rəqiblə əlaqə kəsildi.') : errText('timeout')));
-    conn.on('error', () => this.drop(this.up ? t('Rəqiblə əlaqə kəsildi.') : errText('timeout')));
+    conn.on('close', () => this.drop(this.up ? t('Dostunla əlaqə kəsildi.') : errText('timeout')));
+    conn.on('error', () => this.drop(this.up ? t('Dostunla əlaqə kəsildi.') : errText('timeout')));
   }
   receive(buf) {
     if (this.dead || !(buf instanceof ArrayBuffer) || !buf.byteLength) return;
@@ -97,7 +97,7 @@ export class Net {
 
   // Otaq bölgənin birinci boş yerini tutur, kod lazım deyil. about(): siyahıda görünən məlumat
   createRoom(reg, max, about, ready, n = 1) {
-    this.host = true; this.max = max; this.about = about; this.key ||= makeKey();
+    this.host = true; this.max = max; this.about = about; this.key ||= makeKey(); if (this.soft) this.redo = () => this.createRoom(reg, max, about, ready);
     const peer = this.peer = new Peer(roomId(reg, n), peerOpts(reg)); clearTimeout(this.timer); this.timer = setTimeout(() => { if (!this.room) this.fail(errText('')); }, 20000);
     peer.on('open', () => { if (this.dead || this.room) return; clearTimeout(this.timer); this.room = { r: reg, n }; ready(); });
     peer.on('connection', c => {
@@ -148,9 +148,10 @@ export class Net {
   pulse() { // saniyədə bir: gecikmə ölçüsü və səssiz qırılmanın tutulması
     const f = new Float64Array(2); new Uint8Array(f.buffer)[0] = 3; f[1] = now();
     if (now() - (this.beat || 0) > 2500) for (const l of this.links) l.lastRx = now(); this.beat = now(); // cihazın özü donmuşdusa, qarşı tərəf günahkar deyil
-    if (this.host) this.tell(); for (const l of [...this.links]) { l.raw(f.buffer); if (l.up && now() - l.lastRx > (now() - l.born < 45000 ? 25000 : 9000)) l.drop(t('Rəqiblə əlaqə kəsildi.')); }
+    if (this.host) this.tell(); for (const l of [...this.links]) { l.raw(f.buffer); if (l.up && now() - l.lastRx > (now() - l.born < 45000 ? 25000 : 9000)) l.drop(t('Dostunla əlaqə kəsildi.')); }
   }
-  fail(reason, bye) { if (this.dead) return; this.close(); this.on.close(reason, bye); }
+  // soft: oyun artıq gedir, otaq arxada açılır. Alınmasa, oyun dayanmır, bir azdan yenə yoxlanır
+  fail(reason, bye) { if (this.dead) return; if (this.soft) { clearTimeout(this.timer); this.peer?.destroy(); this.tries = 0; this.timer = setTimeout(() => { if (!this.dead && !this.room) this.redo?.(); }, 20000); return; } this.close(); this.on.close(reason, bye); }
   close() {
     if (this.dead) return; this.dead = true; clearTimeout(this.timer);
     this.send({ t: 'bye' }); for (const c of this.eyes) c.close(); const p = this.peer; setTimeout(() => p?.destroy(), 250);

@@ -1296,6 +1296,180 @@ hələ gəlir|still driving|ещё едет
 Yığma|Build|Сборка
 3D mühərrikdə hissəyə kliklə: ayarları burada açılır.|Click a part on the 3D engine: its settings open here.|Нажми на деталь 3D-двигателя: её настройки откроются здесь.
 Siçanı qrafikdə gəzdir: istənilən dövrdə qiyməti görərsən.|Move the mouse over the graph to see the value at any rpm.|Веди мышью по графику: увидишь значение на любых оборотах.
+Videokart dincəlir, oyun özü açılacaq: {0} san|The graphics chip is resting, the game will open by itself: {0} s|Видеочип отдыхает, игра откроется сама: {0} с
+Yanacağın üst nöqtəyə neçə dərəcə qalmış püskürdüldüyü. Yaşıl: normal. Göy: çox gec, tüstü və isti egzoz. Narıncı: silindrdə təzyiq yüksəkdir. Qırmızı: təzyiq həddən artıqdır, porşen və araqat dözməz.|How many degrees before top dead centre the fuel is injected. Green: normal. Blue: too late, smoke and hot exhaust. Orange: high cylinder pressure. Red: too much pressure, pistons and gasket will not hold.|За сколько градусов до верхней точки впрыскивается топливо. Зелёный: норма. Синий: слишком поздно, дым и горячий выхлоп. Оранжевый: высокое давление в цилиндре. Красный: давление запредельное, поршни и прокладка не выдержат.
+Dizeldə hava həmişə artıq olur: boş işləyəndə lambda 2–3, tam yükdə 1.3–1.6. Qırmızı: 1.2-dən aşağıdır, yanacaq yanıb qurtarmır, qara tüstü çıxır.|A diesel always has spare air: lambda is 2–3 at idle and 1.3–1.6 at full load. Red: below 1.2, the fuel does not burn fully and black smoke comes out.|У дизеля воздух всегда в избытке: на холостых лямбда 2–3, под полной нагрузкой 1,3–1,6. Красный: ниже 1,2, топливо не догорает и идёт чёрный дым.
+Ötürücülər üzrə|By gear|По передачам
+Dizeldə drossel yoxdur: pedal silindrə verilən yanacağın miqdarını dəyişir. Narıncı: kəskin pedal. Göy: yumşaq pedal.|A diesel has no throttle: the pedal changes the amount of fuel injected. Orange: sharp pedal. Blue: soft pedal.|У дизеля нет дросселя: педаль меняет количество топлива. Оранжевый: острая педаль. Синий: мягкая педаль.
+Silindrlərin düzülüşü. Sıralı uzun və hamardır, V qısadır, oppozit alçaqdır, rotorluda porşen yoxdur.|How the cylinders are arranged. Inline is long and smooth, V is short, boxer is low, a rotary has no pistons.|Расположение цилиндров. Рядный длинный и плавный, V короткий, оппозит низкий, в роторном нет поршней.
+Motosikl mühərriki yüngüldür, yuxarı dövrü sevir və sürətlər qutusu ilə bir gövdədədir.|A motorcycle engine is light, loves high revs and shares one case with the gearbox.|Мотоциклетный мотор лёгкий, любит высокие обороты и стоит в одном корпусе с коробкой.
+Silindr çox olanda səs hamarlaşır və güc artır, amma mühərrik ağırlaşır.|More cylinders mean smoother sound and more power, but a heavier engine.|Больше цилиндров: ровнее звук и больше мощность, но мотор тяжелее.
+İkitaktlıda hər dövrdə partlayış olur: yüngül və cəlddir, boş dövrdə qeyri-bərabər işləyir.|A two-stroke fires on every turn: light and lively, uneven at idle.|Двухтактный даёт вспышку на каждом обороте: лёгкий и резвый, на холостых работает неровно.
+Benzin qığılcımla alışır və yuxarı dövrə qalxır.|Petrol is lit by a spark and revs high.|Бензин зажигается искрой и хорошо крутится.
+Dizeldə qığılcım yoxdur: hava çox sıxılır və yanacaq özü alışır. Sıxma 15–19, dövr 4 500–5 000, aşağıda güclü dartı.|A diesel has no spark: the air is squeezed hard and the fuel lights by itself. Compression 15–19, redline 4 500–5 000, strong pull low down.|У дизеля нет искры: воздух сильно сжимается и топливо загорается само. Сжатие 15–19, обороты 4 500–5 000, сильная тяга на низах.
+Mexaniki nasos bərk tıqqıldayır və yuxarı dövrdə zəifləyir. Nasos-forsunka hər silindrin öz nasosudur. Common Rail sakit, dəqiq və ən güclüdür.|A mechanical pump clatters and fades at high revs. Unit injectors give every cylinder its own pump. Common Rail is quiet, precise and the strongest.|Механический ТНВД громко стучит и слабеет на верхах. Насос-форсунки: у каждого цилиндра свой насос. Common Rail тихий, точный и самый мощный.
+Klapan çox olanda mühərrik yuxarı dövrdə daha yaxşı nəfəs alır.|With more valves the engine breathes better at high revs.|Чем больше клапанов, тем лучше мотор дышит на верхах.
+Zəncir uzun yaşayır, kəmər sakitdir. Avto: dizel və kiçik mühərriklərdə kəmər, qalanlarında zəncir.|A chain lasts long, a belt is quiet. Auto: a belt on diesels and small engines, a chain on the rest.|Цепь живёт долго, ремень тихий. Авто: ремень у дизелей и маленьких моторов, цепь у остальных.
+Klapanların açılma vaxtını dövrə görə dəyişir: həm aşağıda, həm yuxarıda dartı olur.|Changes valve timing with revs, so there is pull both low and high.|Меняет фазы по оборотам: тяга есть и внизу, и наверху.
+Dizeldə iki profilli val işlənmir, yalnız faza dəyişdirici qoymaq olar.|Diesels do not use two-profile cams, only a cam phaser can be fitted.|На дизелях двухпрофильный вал не ставят, доступны только фазовращатели.
+Silindr sıralarının arasındakı bucaq. Mühərrikin eni və səsi dəyişir.|The angle between the cylinder banks. It changes the width and the sound.|Угол между рядами цилиндров. Меняет ширину мотора и звук.
+Qonşu partlayışlar bir-birinə yaxınlaşır: səs cüt-cüt vurur, val daha çox yüklənir.|Neighbouring firings move closer: the sound beats in pairs and the crank is loaded more.|Соседние вспышки сближаются: звук бьёт парами, коленвал нагружен сильнее.
+İlk iki partlayışın arası. V-tvin və 270 dərəcəli mühərriklərin xarakterik səsi buradan gəlir.|The gap between the first two firings. This gives V-twins and 270-degree engines their character.|Интервал между первыми двумя вспышками. Отсюда характерный звук V-твинов и моторов на 270 градусов.
+Silindrlərin partlama ardıcıllığı. Səsi və dirsəkli valın formasını dəyişir.|The order in which the cylinders fire. It changes the sound and the shape of the crankshaft.|Порядок вспышек в цилиндрах. Меняет звук и форму коленвала.
+Böyük silindr çox dartır, kiçik silindr tez fırlanır.|A big cylinder pulls hard, a small one spins fast.|Большой цилиндр сильно тянет, маленький быстро крутится.
+Bütün silindrlərin həcmi birlikdə. Dəyişəndə hər silindrin həcmi də dəyişir.|The size of all cylinders together. Changing it changes each cylinder too.|Объём всех цилиндров вместе. При изменении меняется и объём каждого цилиндра.
+Hissələrin dözdüyü yükdən hesablanır. Ən yüklü hissə mühərrikin ömrünü müəyyən edir. 120%-dən yuxarıda tam qazda partlayır.|Worked out from the load on each part. The most loaded part sets the life of the engine. Above 120% it blows up at full throttle.|Считается по нагрузке на детали. Самая нагруженная деталь определяет срок жизни мотора. Выше 120% он взорвётся на полном газу.
+Dirsəkli val, şatun və porşenlər. Döymə və titan daha çox güc və dövrə dözür.|Crankshaft, rods and pistons. Forged and titanium parts hold more power and revs.|Коленвал, шатуны и поршни. Ковка и титан держат больше мощности и оборотов.
+Yaylar yüksək dövrdə klapanı bağlaya bilməyəndə klapan porşenə dəyir. Pnevmatik və desmo bunun qarşısını alır.|If the springs cannot close a valve at high revs, it hits the piston. Pneumatic and desmo systems prevent that.|Если пружины не успевают закрыть клапан на высоких оборотах, он встречается с поршнем. Пневматика и десмо это предотвращают.
+Radiator və yağ soyuducusu. Güclü mühərrikə böyük soyutma lazımdır.|Radiator and oil cooler. A powerful engine needs more cooling.|Радиатор и маслоохладитель. Мощному мотору нужно больше охлаждения.
+Uzun şatun porşeni divara az sıxır və hamar işləyir.|A long rod presses the piston against the wall less and runs smoother.|Длинный шатун меньше прижимает поршень к стенке и работает плавнее.
+Yüksək sıxma daha çox güc verir, amma benzində detonasiya yaradır. Turbo ilə 9–10 yaxşıdır.|High compression gives more power but causes knock on petrol. With a turbo 9–10 is good.|Высокая степень сжатия даёт мощность, но на бензине вызывает детонацию. С турбиной хорошо 9–10.
+Dizel sıxmadan alışır. 15-dən aşağıda soyuqda çətin işə düşür, 19-dan yuxarıda porşenə yük artır.|A diesel lights from compression. Below 15 it is hard to start cold, above 19 the pistons are loaded more.|Дизель зажигается от сжатия. Ниже 15 плохо заводится на холоде, выше 19 растёт нагрузка на поршни.
+Blokun divarlarını nazildib yüngülləşdirmək və ya qalınlaşdırmaq olar.|The block walls can be thinned to save weight or made thicker.|Стенки блока можно утончить ради веса или сделать толще.
+Bu dövrdən yuxarı mühərrik özü kəsir. Yüksək dövr gücü artırır, şatun və klapanları yükləyir.|Above this the engine cuts itself. High revs add power and load the rods and valves.|Выше этих оборотов срабатывает отсечка. Высокие обороты добавляют мощность и нагружают шатуны и клапаны.
+Dizel yavaş yanır, ona görə 5 000-dən yuxarıda güc artmır. Ən böyük hədd 6 000-dir.|Diesel burns slowly, so power does not grow above 5 000. The highest limit is 6 000.|Дизель горит медленно, поэтому выше 5 000 мощность не растёт. Предел: 6 000.
+Yumşaq: güc hamar azalır. Sərt: birdən kəsir. Sıçrayan: dövr aşağı düşüb yenidən qalxır.|Soft: power fades smoothly. Hard: cuts at once. Bouncing: revs drop and climb again.|Мягкая: мощность плавно падает. Жёсткая: режет сразу. Отскок: обороты падают и снова растут.
+Əyləci və qazı birlikdə bas: dövr bu həddə dayanır, buraxanda maşın tam güclə tərpənir.|Press brake and gas together: revs hold here, and on release the car launches at full power.|Нажми тормоз и газ вместе: обороты держатся здесь, а после отпускания машина стартует на полной мощности.
+Mühərrikin qazsız işlədiyi dövr. Çox aşağı olanda əsir.|The speed the engine runs at with no gas. Too low and it shakes.|Обороты мотора без газа. Слишком низкие: мотор трясёт.
+1.00 ideal qarışıqdır. 0.85–0.90 tam güc verir və soyudur, yuxarısı qənaətlidir, amma qızır.|1.00 is the ideal mixture. 0.85–0.90 gives full power and cools, higher saves fuel but runs hot.|1,00: идеальная смесь. 0,85–0,90 даёт полную мощность и охлаждает, выше экономнее, но горячее.
+Dizeldə hava həmişə artıqdır. Tam yükdə 1.3–1.5 normaldır. 1.2-dən aşağıda qara tüstü çıxır, yuxarıda güc azalır.|A diesel always has spare air. At full load 1.3–1.5 is normal. Below 1.2 there is black smoke, higher means less power.|У дизеля воздух всегда в избытке. Под полной нагрузкой норма 1,3–1,5. Ниже 1,2 идёт чёрный дым, выше падает мощность.
+Silindrin hava ilə dolması. Yarış valı və portlama onu 100%-dən yuxarı qaldırır.|How full of air the cylinder gets. A race cam and porting push it over 100%.|Наполнение цилиндра воздухом. Спортивный вал и портинг поднимают его выше 100%.
+Turbonu egzoz fırladır, gec açılır. Kompressoru kəmər fırladır, dərhal üfürür. Tvin hər ikisidir.|A turbo is spun by exhaust gas and wakes up late. A supercharger is driven by a belt and blows at once. Twin is both.|Турбину крутят выхлопные газы, она раскрывается позже. Компрессор крутит ремень, он дует сразу. Твин: оба вместе.
+Dizelə turbo çox yaraşır: detonasiya yoxdur, təzyiqi 2–3 bara qədər qaldırmaq olar.|A turbo suits a diesel very well: there is no knock, so boost can go up to 2–3 bar.|Дизелю турбина очень подходит: детонации нет, давление можно поднять до 2–3 бар.
+Bir neçə kiçik turbin bir böyükdən tez açılır.|Several small turbos wake up sooner than one big one.|Несколько маленьких турбин раскрываются раньше одной большой.
+Kiçik turbin tez açılır, böyük turbin gec açılır, amma yuxarıda çox hava verir.|A small turbo wakes up early, a big one late but gives more air at the top.|Маленькая турбина раскрывается рано, большая поздно, но даёт больше воздуха наверху.
+Ucuz turbin az təzyiqə dözür, sport turbin çox təzyiqə dözür.|A cheap turbo holds little pressure, a sport one holds a lot.|Дешёвая турбина держит мало давления, спортивная держит много.
+Təzyiq artanda güc artır, hissələrə yük də artır.|More boost means more power and more load on the parts.|Больше давление: больше мощность и больше нагрузка на детали.
+Dizeldə gec püskürtmə ilə turbin fırlanmağa davam edir. Partlayış səsi olmur, egzoz qızır.|On a diesel late injection keeps the turbo spinning. There are no bangs, but the exhaust gets hot.|На дизеле турбину раскручивает поздний впрыск. Хлопков нет, но выхлоп греется.
+Qaz buraxılanda artıq təzyiq çölə buraxılır. Səsi buradan seçilir.|When you lift off, extra pressure is released. Choose its sound here.|При сбросе газа лишнее давление выпускается. Здесь выбирается его звук.
+Dizeldə drossel yoxdur, artıq təzyiq yığılmır. Ona görə klapan qoyulmur, yalnız turbinin titrəyişi eşidilir.|A diesel has no throttle, so extra pressure does not build up. No valve is fitted, only turbo flutter can be heard.|У дизеля нет дросселя, лишнее давление не копится. Поэтому клапан не ставят, слышен только флаттер турбины.
+Turbinin və ya kompressorun fit səsi.|The whistle of the turbo or supercharger.|Свист турбины или компрессора.
+Təzyiq buraxan klapanın ucalığı.|How loud the blow-off valve is.|Громкость клапана сброса давления.
+Oyunda nitronun gücü. 0%: nitro yoxdur.|The power of nitro in the game. 0%: no nitro.|Сила нитро в игре. 0%: нитро нет.
+Oyunda nitronun gücü. Dizeldə azot oksidi artıq yanacağın yanmasına kömək edir və tüstünü azaldır.|The power of nitro in the game. On a diesel nitrous helps burn the extra fuel and cuts the smoke.|Сила нитро в игре. На дизеле закись помогает сжечь лишнее топливо и уменьшает дым.
+Zavod proqramı hər şeyi özü seçir. Öz proqramında bucaq, qarışıq, təzyiq və cədvəllər açılır.|The stock map chooses everything itself. Your own map opens timing, mixture, boost and the tables.|Заводская прошивка всё выбирает сама. В своей открываются угол, смесь, давление и таблицы.
+Mühərrikin bu andakı göstəriciləri.|What the engine is doing right now.|Показания мотора в этот момент.
+Yüksək setanlı dizel tez alışır və sakit işləyir. Biodizel bir az zəifdir, yarış dizeli ən güclüdür. Oktan dizelə aid deyil.|High-cetane diesel lights quickly and runs quietly. Biodiesel is a little weaker, race diesel is the strongest. Octane does not apply to diesel.|Дизель с высоким цетановым числом быстро загорается и работает тише. Биодизель чуть слабее, гоночный самый мощный. Октановое число к дизелю не относится.
+Çatmayanda yuxarı dövrdə yanacaq az gəlir və güc düşür. Çox hava verən turbo ilə artırmaq lazımdır.|If they are too small, fuel runs short at high revs and power drops. Raise it with a turbo that gives a lot of air.|Если не хватает, наверху мало топлива и мощность падает. С производительной турбиной их нужно увеличить.
+Bütün bucaq cədvəlini tez və ya gec tərəfə sürüşdürür. Tez: güclü, amma detonasiyaya yaxın.|Moves the whole timing table earlier or later. Earlier: stronger but closer to knock.|Сдвигает всю таблицу угла раньше или позже. Раньше: мощнее, но ближе к детонации.
+Püskürtmənin başlanğıcı. Tez: güclü və səsli, silindrdə təzyiq artır. Gec: sakit, amma tüstülü və isti.|The start of injection. Earlier: strong and loud, cylinder pressure rises. Later: quiet but smoky and hot.|Начало впрыска. Раньше: мощно и громко, растёт давление в цилиндре. Позже: тихо, но дымно и горячо.
+Cədvəldəki lambdaya əlavə olunur. Mənfi: zəngin. Müsbət: kasıb.|Added to the lambda in the table. Minus: richer. Plus: leaner.|Прибавляется к лямбде из таблицы. Минус: богаче. Плюс: беднее.
+Turbo və ya kompressorun hədəf təzyiqi, zavod təzyiqinə görə.|Target boost of the turbo or supercharger, compared with stock.|Целевое давление турбины или компрессора относительно заводского.
+Proqramın öz kəsmə dövrü. 100%: mühərrikin zavod həddi.|The limiter set by the map. 100%: the engine's own limit.|Отсечка самой прошивки. 100%: как у мотора.
+Dizeldə yalnız yanacaqla kəsmək olar: alışdırma sistemi yoxdur.|A diesel can only cut fuel: it has no ignition system.|Дизель режет только топливо: системы зажигания у него нет.
+Antilaq nə vaxt işləsin.|When anti-lag should work.|Когда работает антилаг.
+Qaz buraxılanda egzozda yanacaq yanır və çırtıldayır.|When you lift off, fuel burns in the exhaust and crackles.|При сбросе газа топливо горит в выхлопе и трещит.
+Qaz buraxılandan sonra neçə saniyə çırtıldasın.|How many seconds it crackles after you lift off.|Сколько секунд трещит после сброса газа.
+Çuqun kollektor ağır və davamlıdır, boru kollektor egzozu rahat buraxır.|A cast-iron manifold is heavy and tough, a tubular one lets the exhaust flow freely.|Чугунный коллектор тяжёлый и прочный, трубчатый легче пропускает выхлоп.
+Kollektorun və boruların üzlüyü.|The finish of the manifold and pipes.|Отделка коллектора и труб.
+Səsboğucu nə qədər açıqdırsa, səs o qədər ucadır.|The more open the muffler, the louder the sound.|Чем больше открыт глушитель, тем громче звук.
+Hissəcik filtri qara tüstünü tutur, səsi boğur və gücün 2%-ni aparır.|The particulate filter catches black smoke, muffles the sound and takes 2% of the power.|Сажевый фильтр ловит чёрный дым, глушит звук и забирает 2% мощности.
+Sorma kollektorunun uğultusu.|The roar of the intake.|Гул впуска.
+Sport konus daha çox hava buraxır və sormanı bərk eşitdirir.|A sport cone lets in more air and makes the intake louder.|Спортивный конус пропускает больше воздуха и делает впуск громче.
+Egzozun xırıltısı.|The growl of the exhaust.|Рычание выхлопа.
+Uzun səsboğucu alçaq tonları udur.|A long muffler absorbs the low tones.|Длинный глушитель гасит низкие тона.
+Enli səsboğucu səsi daha çox azaldır.|A wide muffler quietens the sound more.|Широкий глушитель сильнее снижает громкость.
+Egzozdakı atışların ucalığı.|How loud the exhaust bangs are.|Громкость хлопков в выхлопе.
+Mexaniki: özün keçirsən. Sekvental: sıra ilə, çox cəld. Avtomat: hamar, özü keçir. İki muftalı: növbəti ötürücü hazır gözləyir. CVT: pillə yoxdur, dövr sabit qalır.|Manual: you shift. Sequential: in order, very fast. Automatic: smooth, shifts itself. Dual clutch: the next gear waits ready. CVT: no steps, revs stay constant.|Механика: переключаешь сам. Секвентальная: по порядку, очень быстро. Автомат: плавно, сам. Два сцепления: следующая передача уже ждёт. CVT: ступеней нет, обороты постоянны.
+Ötürücü çox olanda mühərrik həmişə ən güclü dövrdə qalır.|With more gears the engine always stays at its strongest revs.|Чем больше передач, тем чаще мотор остаётся на самых сильных оборотах.
+Böyük: tez yığır, son sürət azalır. Kiçik: son sürət artır.|Higher: quicker pull, lower top speed. Lower: higher top speed.|Больше: быстрее разгон, ниже максималка. Меньше: выше максималка.
+Çəpdişli səssizdir. Düzdişli vıyıldayır, amma güclüdür. Yumruqlu və yarış dişliləri ən cəld keçir.|Helical gears are quiet. Straight-cut gears whine but are strong. Dog and race gears shift the fastest.|Косозубые тихие. Прямозубые воют, но крепкие. Кулачковые и гоночные переключаются быстрее всех.
+Sport və yarış muftası daha çox momenti sürüşmədən ötürür.|Sport and race clutches pass more torque without slipping.|Спортивное и гоночное сцепление передают больше момента без пробуксовки.
+Bütün ötürücülərə birdən təsir edir.|Affects all gears at once.|Действует сразу на все передачи.
+Yüngül maşın tez yığır və tez dayanır.|A light car speeds up and stops faster.|Лёгкая машина быстрее разгоняется и тормозит.
+İzah|Explanation|Пояснение
+Dizel: qığılcım yoxdur, sıxma yüksək, dövr aşağı|Diesel: no spark, high compression, low revs|Дизель: нет искры, высокое сжатие, низкие обороты
+Benzin: qığılcım, yüksək dövr|Petrol: spark, high revs|Бензин: искра, высокие обороты
+Yerləşmə|Layout|Расположение
+Mühərrik haradandır|Engine from|Двигатель от
+Benzin və ya dizel|Petrol or diesel|Бензин или дизель
+Cüt partlayış|Paired firing|Парные вспышки
+Sıraya bax və dəyiş|View and change the order|Посмотреть и изменить порядок
+Partlama sırası|Firing order|Порядок работы
+Ümumi həcm|Total size|Общий объём
+Möhkəm|Tough|Крепкий
+Yaxşı|Good|Хороший
+Zəif|Weak|Слабый
+Təhlükəli|Dangerous|Опасный
+Gözlənilən resurs|Expected life|Ожидаемый ресурс
+zəif yer|weak spot|слабое звено
+24 saat, kəsmə dövrünün 85%-i, tam yük|24 hours at 85% of the limiter, full load|24 часа, 85% от отсечки, полная нагрузка
+Hər turbinin ölçüsü|Size of each turbo|Размер каждой турбины
+Proqram|Map|Прошивка
+Özüm|My own|Своя
+Canlı|Live|Вживую
+Silindr təzyiqi|Cylinder pressure|Давление в цилиндре
+Püskürtmə bucağı|Injection timing|Угол впрыска
+kasıb|leaner|беднее
+zəngin|richer|богаче
+Üfürmənin təzyiqi|Boost pressure|Давление наддува
+mühərrik kimi|same as engine|как у мотора
+Antilaqın gücü|Anti-lag strength|Сила антилага
+Zavod proqramı qaytarıldı|Stock map restored|Заводская прошивка возвращена
+Bucaq, təzyiq və cədvəlləri dəyişmək üçün öz proqramını seç.|Choose your own map to change timing, boost and the tables.|Чтобы менять угол, давление и таблицы, выбери свою прошивку.
+Mühərriki işə sal və qaz ver: cihazlar proqramın bu dövrdə nə etdiyini göstərəcək.|Start the engine and give it gas: the gauges will show what the map does at these revs.|Заведи мотор и дай газу: приборы покажут, что делает прошивка на этих оборотах.
+Bu nöqtədə dartı: zavod proqramından {0}%|Torque at this point: {0}% against the stock map|Момент в этой точке: {0}% к заводской прошивке
+Bucaq|Timing|УОЗ
+Pedal|Pedal|Педаль
+Tvin|Twin|Твин
+Kollektorun növü|Manifold type|Тип коллектора
+Boruların üzlüyü|Pipe finish|Отделка труб
+Səsboğucunun açıqlığı|Muffler opening|Открытие глушителя
+Hissəcik filtri|Particulate filter|Сажевый фильтр
+Hava filtri|Air filter|Воздушный фильтр
+Kollektor boruları|Manifold pipes|Трубы коллектора
+Səsboğucunun uzunluğu|Muffler length|Длина глушителя
+Səsboğucunun diametri|Muffler diameter|Диаметр глушителя
+Qutunun növü|Gearbox type|Тип коробки
+Hər ötürücü ayrıca|Each gear separately|Каждая передача отдельно
+İndi silindrlərə istədiyin sıra ilə toxun: {0} / {1}|Now tap the cylinders in the order you want: {0} / {1}|Теперь нажимай на цилиндры в нужном порядке: {0} / {1}
+Hər silindr partlayanda işıqlanır. Yeni sıra üçün düyməyə bas və silindrlərə bir-bir toxun.|Each cylinder lights up when it fires. For a new order press the button and tap the cylinders one by one.|Каждый цилиндр загорается при вспышке. Для нового порядка нажми кнопку и касайся цилиндров по одному.
+Yeni sıra|New order|Новый порядок
+Mühərrik, yuxarıdan|Engine from above|Мотор, вид сверху
+Rotor valı|Rotor shaft|Вал ротора
+Dövrə: {0}°|Cycle: {0}°|Цикл: {0}°
+Püskürtmə|Injection|Впрыск
+Böyük addım: {0}|Big step: {0}|Крупный шаг: {0}
+Kiçik addım: {0}|Small step: {0}|Мелкий шаг: {0}
+ECU cədvəlləri|ECU tables|Таблицы ЭБУ
+Cədvəllər (ekspert)|Tables (expert)|Таблицы (эксперт)
+Xanaların üstündə barmağını sürüşdür və ya kənara (dövr, yük) toxun: bütün sütun və ya sətir seçilir.|Slide your finger over the cells, or tap the edge (revs, load) to take a whole column or row.|Проведи пальцем по ячейкам или нажми на край (обороты, нагрузка), чтобы взять весь столбец или строку.
+Adi dizel|Regular diesel|Обычный дизель
+Yüksək setanlı|High cetane|Высокий цетан
+Biodizel|Biodiesel|Биодизель
+Yarış dizeli|Race diesel|Гоночный дизель
+Mexaniki|Manual|Механика
+İki muftalı|Dual clutch|Два сцепления
+CVT|CVT|CVT
+Təzyiqlə|On boost|Наддув
+Həmişə|Always|Всегда
+Startda|At launch|На старте
+Əyləclə|With brake|С тормозом
+Çuqun, zavod|Cast iron, stock|Чугун, штатный
+Boru, qaynaqlı|Tubular, welded|Трубчатый, сварной
+Zavod qutusu|Stock box|Заводской
+Sport konusu|Sport cone|Спорт. конус
+Avtomobil|Car|Машина
+Motosikl|Motorcycle|Мотоцикл
+Sıçrayan|Bouncing|Отскок
+Yarış dişliləri|Race gears|Гоночные
+pedal|pedal|педаль
+normal|normal|норма
+km|km|км
+Mühərrik kimi|Same as engine|Как у мотора
+ötürücü|gear|передача
+yüksək|high|высокое
+yoxdur|none|нет
+kiçik|small|маленькая
+orta|medium|средняя
+böyük|big|большая
+Bütün xanalar|All|Всё
+Geri al|Undo|Отмена
+Dostun oyundan çıxdı.|Your friend left the game.|Друг вышел из игры.
+Dostunla əlaqə kəsildi.|Connection with your friend was lost.|Связь с другом потеряна.
+Dostun çıxdı. Oyun davam edir, otaq indi sənindir.|Your friend left. The game goes on and the room is yours now.|Друг вышел. Игра продолжается, комната теперь твоя.
+O biri komandada|On the other team|В другой команде
+Dostların oyuna sənsiz davam edəcək.|Your friends will play on without you.|Друзья продолжат игру без тебя.
 Risk et|Take the risk|Рискнуть
 Yanıb|Burnt out|Сгорел
 Blok çatladı! Qazı burax, yoxsa mühərrik dağılacaq|The block has cracked! Lift off or the engine will come apart|Блок треснул! Отпусти газ, иначе мотор разлетится

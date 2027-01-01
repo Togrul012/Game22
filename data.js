@@ -230,10 +230,10 @@ export const sizeOf = k => LIM[kindOf(k)].length;
 const int = (v, n, d = 0) => (Number.isInteger(v) && v >= 0 && v < n ? v : d);
 // Başqa oyunçudan gələn hər dəyər yoxlanır
 export function cleanLook(l) { const o = {}; for (const k in LIM) o[k] = int(l?.[k], LIM[k].length, DEFAULT_LOOK[k]); o.wh = typeof l?.wh === 'string' && /^[0-9a-j-]{4}[0-6-]{4}$/.test(l.wh) ? l.wh : '--------'; const pl = cleanPlate(l?.pl), lv = cleanLiv(l?.lv); if (pl) o.pl = pl; if (lv) o.lv = lv; if (l?.en) o.en = cleanEng(l.en); return o; } // en: sürücünün öz yığdığı mühərrik
-export const DEFAULT_CFG = { size: 4, time: 2, mut: 0, weather: 0, ball: 0, bot: 1, cap: 0, replay: 1, demo: 1, arena: 0, field: 0, fl: 0, ref: 1 };
+export const DEFAULT_CFG = { size: 4, time: 2, mut: 0, weather: 0, ball: 0, bot: 1, cap: 0, replay: 1, demo: 1, arena: 0, field: 0, fl: 0, ref: 1, tm: 1, rb: 1 };
 export const CAPS = [['Limitsiz', 0], ['3 qol', 3], ['5 qol', 5], ['7 qol', 7], ['10 qol', 10], ['1 qol', 1]];
 export function cleanCfg(c) {
-  return { size: int(c?.size, SIZES.length), time: int(c?.time, TIMES.length, 2), mut: int(c?.mut, MUTATORS.length), weather: int(c?.weather, WEATHERS.length), ball: int(c?.ball, BALLS.length), bot: int(c?.bot, 4, 1), cap: int(c?.cap, CAPS.length), arena: int(c?.arena, STADIUMS.length), field: int(c?.field, 6), fl: int(c?.fl, 60), on: int(c?.on, 3), replay: int(c?.replay, 2, 1), demo: int(c?.demo, 2, 1), ref: int(c?.ref, 2, 1), tm: int(c?.tm, 2, 1) };
+  return { size: int(c?.size, SIZES.length), time: int(c?.time, TIMES.length, 2), mut: int(c?.mut, MUTATORS.length), weather: int(c?.weather, WEATHERS.length), ball: int(c?.ball, BALLS.length), bot: int(c?.bot, 4, 1), cap: int(c?.cap, CAPS.length), arena: int(c?.arena, STADIUMS.length), field: int(c?.field, 6), fl: int(c?.fl, 60), on: int(c?.on, 3), replay: int(c?.replay, 2, 1), demo: int(c?.demo, 2, 1), ref: int(c?.ref, 2, 1), tm: c?.rb === undefined ? 1 : int(c.tm, 2, 1), rb: int(c?.rb, 2, 1) }; // tm: dostlar mənim komandamda; rb: otaqda botlar
 }
 export function worldOptions(cfg, looks) {
   const w = WEATHERS[cfg.weather], m = MUTATORS[cfg.mut].mod;

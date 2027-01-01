@@ -1,6 +1,6 @@
-# 956 yenilik
+# 1003 yenilik
 
-1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–617: on üçüncü, 618–659: on dördüncü, 660–671: on beşinci, 672–684: on altıncı, 685–720: on yeddinci, 721–800: on səkkizinci, 801–820: on doqquzuncu, 821–844: iyirminci, 845–852: iyirmi birinci, 853–888: iyirmi ikinci, 889–935: iyirmi altıncı, 936–956: iyirmi yeddinci versiyada əlavə olunanlar.
+1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–617: on üçüncü, 618–659: on dördüncü, 660–671: on beşinci, 672–684: on altıncı, 685–720: on yeddinci, 721–800: on səkkizinci, 801–820: on doqquzuncu, 821–844: iyirminci, 845–852: iyirmi birinci, 853–888: iyirmi ikinci, 889–935: iyirmi altıncı, 936–956: iyirmi yeddinci, 957–1003: iyirmi səkkizinci versiyada əlavə olunanlar.
 
 49-cu bənd (kadr həddi) üçüncü versiyada götürülüb, çünki oyun indi ekranın öz tezliyi ilə işləyir.
 
@@ -1144,3 +1144,53 @@
 954. Kompüterdə 3D mühərrikin hissəsinə klikləyəndə onun ayarları açılır
 955. Mühərrik dəzgahında klaviatura: W qaz, S əyləc, Q və E ötürücü, C mufta, Space işə salmaq
 956. Otaq axtarışında I və ı hərfləri qarışmır
+
+## 28-ci versiya
+
+957. Xəritə yüklənərkən səhifə öz-özünə təzələnmir: telefonlarda videokartı dayandıran əsas səbəb bu idi
+958. Videokart dayansa, oyun brauzerin icazəsini gözləyir və qalan saniyələri göstərir
+959. Gözləmə bitəndə oyun özü açılır, düyməyə basmaq lazım deyil
+960. Videokart bərpa olunanda açıq xəritə, oyun və ya missiya yenidən özü açılır
+961. Hər təkrar dayanmada qrafika daha çox yüngülləşir, rahat oyundan sonra geri qayıdır
+962. Telefonda bütün xəritə bir kadrda çəkilmir, hissə-hissə hazırlanır
+963. Zəif telefonlarda şeyderlər iki-iki hazırlanır
+964. Ayarlarda videokartın harada dayandığı görünür
+965. Telefonda tuninq bölmələrinin açılmasına mane olan xəta düzəldildi
+966. Hər ayarın yanında izah düyməsi
+967. Yeni tuninq səhifələri: Quruluş, Möhkəmlik, Xarakter, Hava, ECU, Egzoz, Transmissiya, Rəng
+968. Açıq bölmənin başlığı sürüşdürəndə yuxarıda qalır
+969. Dizel seçəndə mühərrik dizel kimi qurulur: yüksək sıxma, aşağı dövr, turbo
+970. Benzinə qayıdanda əvvəlki ayarlar geri gəlir
+971. Dizelin öz yanacaqları: adi, yüksək setanlı, biodizel, yarış dizeli
+972. Dizeldə alışma əvəzinə püskürtmə bucağı
+973. Dizel üçün ayrıca lambda həddi və izahlar
+974. Dizelin qara tüstüsü
+975. Hissəcik filtri
+976. Püskürtmə növü yuxarı dövrdə gücə təsir edir
+977. Dizeldə yalnız ona aid seçimlər görünür
+978. Motosikl mühərriki seçimi
+979. Cüt partlayış sürgüsü
+980. Ümumi həcm sürgüsü
+981. Avto klapan intiqalı
+982. Partlama sırası pəncərəsi: yanan silindrlər, dirsəkli val və dövrə
+983. Silindrlərə bir-bir toxunub yeni sıra qurmaq
+984. Resurs qiyməti və ən zəif hissənin göstərilməsi
+985. ECU-da canlı lambda, egzoz, detonasiya və bucaq
+986. Dartının zavod proqramından fərqi faizlə
+987. Lambdaya düzəliş, üfürmə təzyiqi və ayrıca kəsmə dövrü
+988. Antilaqın dörd iş rejimi
+989. ECU cədvəlləri 8 × 16 xana oldu, köhnə cədvəllər özü köçürülür
+990. Cədvəldə mühərrikin indiki nöqtəsi görünür
+991. Cədvəldə addımı dəyişmək və 40 addım geri almaq
+992. Çuqun və boru kollektor
+993. Zavod qutusu və sport konusu olan hava filtri
+994. Beş sürətlər qutusu: mexaniki, sekvental, avtomat, iki muftalı, CVT
+995. Bütün ötürücülər üçün bir nisbət sürgüsü
+996. Yeni seçimlərin hər biri 3D mühərrikdə görünür
+997. Dostun maşını hamıda onun özü yığdığı kimi görünür. Komandanın rəngi artıq heç bir oyunçunun maşınını boyamır, narıncı rəng yalnız botlarda qalır.
+998. Dost həmişə səninlədir: futbolda avtomatik sənin komandana düşür, yarışda, missiyada və gəzintidə adı da sənin rəngindədir.
+999. Yazılarda dosta "rəqib" deyilmir.
+1000. Otağın sahibi çıxanda və ya əlaqəsi kəsiləndə oyun dayanmır: qalan oyunçu elə həmin yerdə, həmin hesabla davam edir və otaq onun adına açılır. Çıxan dost geri qayıda bilər.
+1001. Otaqda "Botlar: Var / Yox" seçimi. Açıq olanda futbolda boş yerləri, yarışda isə qalan maşınları botlar sürür.
+1002. Botlu yarışda yer hamının arasında sayılır, onlayn pul isə dostlar arasındakı yerə görə verilir: 1300, 900, 700…
+1003. Otaqların siyahısı boşdursa, tez-tez özü yenilənir.

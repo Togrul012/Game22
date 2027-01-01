@@ -18,7 +18,7 @@ export function renderLoop(s, rpm, load, sr) {
     // Sorma: klapan açılanda hava dalğası (partlayışdan təxminən bir dövrə əvvəl)
     const ia = Math.round(((c * C + a + C * .52) / 6 / rpm) * sr), il = Math.min(N, Math.round(sr * .0026)); for (let i = 0; i < il; i++) I[(ia + i) % N] += Math.sin(i / il * Math.PI) * g * (.7 + R() * .6);
     // Klapan və forsunka çıqqıltısı, dizeldə yanacağın sərt alışması
-    const kn = s.die ? (1 - load * .45) * [1.5, 1.15, .7][s.inj3] : .05 + (s.train === 3 ? .05 : 0), kl = Math.min(N, Math.round(sr * (s.die ? .0032 : .0011))), fr = (s.die ? 1750 + W[k - 1] * 900 : 3600 + W[k - 1] * 1500) * 6.2832 / sr; for (let i = 0; i < kl; i++) M[(at + i) % N] += Math.sin(i * fr) * Math.exp(-i / kl * 5) * kn * (.7 + R() * .5);
+    const kn = s.die ? (1 - load * .45) * [1.5, 1.15, .7][s.inj3] * [1, .78, .9, .85][s.fuel] : .05 + (s.train === 3 ? .05 : 0), kl = Math.min(N, Math.round(sr * (s.die ? .0032 : .0011))), fr = (s.die ? 1750 + W[k - 1] * 900 : 3600 + W[k - 1] * 1500) * 6.2832 / sr; for (let i = 0; i < kl; i++) M[(at + i) % N] += Math.sin(i * fr) * Math.exp(-i / kl * 5) * kn * (.7 + R() * .5);
   }
   // Borular: açıq ucdan qayıdan dalğa (tək harmoniklər), uzun boru aşağı ton verir
   const comb = (buf, len, fb, damp) => { const D = Math.max(2, Math.round(2 * len / 480 * sr)), o = new Float32Array(N); let z = 0; for (let p = 0; p < 2; p++) for (let i = 0; i < N; i++) { const d = o[(i - D % N + N) % N]; z += (d - z) * damp; o[i] = buf[i] - fb * z; } return o; };
@@ -26,16 +26,16 @@ export function renderLoop(s, rpm, load, sr) {
   if (dual) { const Q = comb(L[1], 1.15 * len * (s.pipe ? 1 : 1.09), .46, .55), d = s.pipe === 1 ? Math.round(.0004 * sr) : s.pipe === 2 ? Math.round(.0007 * sr) : 0, w = s.pipe === 1 ? .95 : s.pipe === 2 ? .8 : .62; for (let i = 0; i < N; i++) O[i] = s.pipe ? A[i] + Q[(i - d + N) % N] * w + Q[i] * (1 - w) * .4 : A[i] + Q[i] * w; } else O = A;
   O = comb(O, 2.6 * len, .3, .35);
   // Səsboğucu: açıq olanda hər şey keçir, bağlı olanda yalnız alçaq tonlar. Uzunluq və diametr boğulan tonu seçir
-  const op = s.eo / 100, cut = clamp((760 + 6400 * op ** 1.35) * (1.25 - s.md / 80) * (.75 + load * .5) * (s.boost === 1 || s.boost === 3 ? .72 : 1) * (.7 + x * .6), 160, sr * .42), k1 = 1 - Math.exp(-6.2832 * cut / sr); let y1 = 0, y2 = 0; const mD = Math.max(1, Math.round(s.ml / 100 * 2 / 420 * sr)), mg = .5 * (1 - op) * clamp(s.md / 18, .4, 1.6), G = new Float32Array(N);
+  const op = s.eo / 100 * (s.dpf ? .55 : 1) * (s.man ? 1 : .9), cut = clamp((760 + 6400 * op ** 1.35) * (1.25 - s.md / 80) * (.75 + load * .5) * (s.boost === 1 || s.boost === 3 ? .72 : 1) * (.7 + x * .6), 160, sr * .42), k1 = 1 - Math.exp(-6.2832 * cut / sr); let y1 = 0, y2 = 0; const mD = Math.max(1, Math.round(s.ml / 100 * 2 / 420 * sr)), mg = .5 * (1 - op) * clamp(s.md / 18, .4, 1.6), G = new Float32Array(N);
   for (let p = 0; p < 2; p++) for (let i = 0; i < N; i++) { const v = O[i] + O[(i - mD % N + N) % N] * mg; y1 += (v - y1) * k1; y2 += (y1 - y2) * (op > .8 ? 1 : k1); G[i] = y2; }
   // Sorma və mexaniki səs zolaqlı süzgəcdən keçir
-  const fi = 2 * Math.sin(Math.PI * clamp(210 + 520 * x, 100, 1500) / sr), H = new Float32Array(N); let lo = 0, ba = 0; const ing = s.ins / 100 * (.16 + load * .5) * V * (s.boost ? .55 : 1), res = .5; for (let p = 0; p < 2; p++) for (let i = 0; i < N; i++) { const hi = I[i] + (R() - .5) * I[i] * .8 - lo - res * ba; ba += fi * hi; lo += fi * ba; H[i] = ba * ing; }
+  const fi = 2 * Math.sin(Math.PI * clamp(210 + 520 * x, 100, 1500) / sr), H = new Float32Array(N); let lo = 0, ba = 0; const ing = s.ins / 100 * (s.filt ? 1.6 : 1) * (.16 + load * .5) * V * (s.boost ? .55 : 1), res = .5; for (let p = 0; p < 2; p++) for (let i = 0; i < N; i++) { const hi = I[i] + (R() - .5) * I[i] * .8 - lo - res * ba; ba += fi * hi; lo += fi * ba; H[i] = ba * ing; }
   let mean = 0; for (let i = 0; i < N; i++) { G[i] = G[i] * V + H[i] + M[i] * (s.die ? .55 : .5 + x * .5) * .5; mean += G[i]; } mean /= N;
   let e = 0; for (let i = 0; i < N; i++) { G[i] -= mean; e += G[i] * G[i]; } const k = 1 / Math.sqrt(e / N + 1e-9), dr = .8 + load * .7 * (s.gr / 100); for (let i = 0; i < N; i++) G[i] = Math.tanh(G[i] * k * dr * .8) * .55; return G;
 }
 
 // Səsi dəyişən ayarların açarı: qalan dəyişikliklər səsi yenidən hesablatmır
-export const soundKey = s => [s.lay, s.cyl, s.ang, s.st, s.die, s.inj3, s.fire, s.odd, s.ord || '', s.cc, s.rev, s.ve, s.train, s.boost, s.bar, s.tn, s.ts, s.tq, s.vvt, s.gr, s.el, s.eo, s.ml, s.md, s.ins, s.hdr, s.pipe, s.mp?.ci || '', s.mp?.ce || ''].join('|');
+export const soundKey = s => [s.lay, s.cyl, s.ang, s.st, s.die, s.inj3, s.fire, s.odd, s.pair, s.fuel * s.die, s.dpf, s.man, s.filt, s.bp * s.ecu, s.ord || '', s.cc, s.rev, s.ve, s.train, s.boost, s.bar, s.tn, s.ts, s.tq, s.vvt, s.gr, s.el, s.eo, s.ml, s.md, s.ins, s.hdr, s.pipe, s.mp?.ci || '', s.mp?.ce || ''].join('|');
 export const BANDS = [.11, .21, .38, .62, .95]; const CACHE = new Map(), QUEUE = []; let busy = false;
 // Zolaqlar bir-bir, kadrların arasında hesablanır: oyun donmur
 function work() { const j = QUEUE.shift(); if (!j) { busy = false; return; } const { c, s, i, sr, load } = j; if (!c.dead) { const rpm = Math.max(s.idle, s.rev * BANDS[i]), d = renderLoop(s, rpm, load, sr), b = c.ctx.createBuffer(1, d.length, sr); b.copyToChannel(d, 0); c.b[i] = [b, rpm]; c.n++; } setTimeout(work, 12); }

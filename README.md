@@ -18,7 +18,7 @@ Köhnə versiya artıq yüklənibsə, eyni yolla yeni faylları üstünə yükl�
 
 1. **Dostla oyna** bas, serveri seç (məsələn, Azərbaycan və Qafqaz), sonra **Otaq yarat**. Otaq dərhal açılır, kod yoxdur.
 2. Dostun da **Dostla oyna** basıb eyni serveri seçir və siyahıda sənin adına toxunur.
-3. Oyunu və ya xəritəni dəyişmək üçün fasilədə **Oyunu və xəritəni dəyiş** bas: futbol, yarış, birgə sürüş, missiya, mini oyun. Hamı birlikdə keçir. Missiya keçiləndə mükafatı hər oyunçu alır. Otaqda bot yoxdur (yalnız missiyalarda var). Finişi birinci keçən dostunu gözləyir, sonra yerlər elan olunur: 1-ci yer 1 300, 2-ci yer 900 qəpik.
+3. Oyunu və ya xəritəni dəyişmək üçün fasilədə **Oyunu və xəritəni dəyiş** bas: futbol, yarış, birgə sürüş, missiya, mini oyun. Hamı birlikdə keçir. Missiya keçiləndə mükafatı hər oyunçu alır. Otaqda "Botlar" seçimi var: açıq olanda futbolda boş yerləri, yarışda qalan maşınları botlar sürür. Dostlar həmişə bir komandadadır, istəsən otağın ayarında dəyişirsən. Otağın sahibi çıxsa, oyun qalan oyunçuda davam edir. Finişi birinci keçən dostunu gözləyir, sonra yerlər elan olunur: 1-ci yer 1 300, 2-ci yer 900 qəpik.
 4. Otaqda 10 nəfərə qədər oynaya bilər, oyun gedə-gedə də qoşulmaq olur. Otağın siyahıda görünməsini istəmirsənsə, **Oyunçular** bölməsində onu gizlət və dostuna dəvət linkini göndər.
 
 Server seçimi otağın hansı siyahıda görünəcəyini müəyyən edir. Oyunun özü cihazlar arasında birbaşa gedir, ona görə gecikmə oyunçular arasındakı məsafədən və internetdən asılıdır.
