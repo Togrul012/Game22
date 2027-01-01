@@ -1,6 +1,6 @@
-# 1003 yenilik
+# 1006 yenilik
 
-1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–617: on üçüncü, 618–659: on dördüncü, 660–671: on beşinci, 672–684: on altıncı, 685–720: on yeddinci, 721–800: on səkkizinci, 801–820: on doqquzuncu, 821–844: iyirminci, 845–852: iyirmi birinci, 853–888: iyirmi ikinci, 889–935: iyirmi altıncı, 936–956: iyirmi yeddinci, 957–1003: iyirmi səkkizinci versiyada əlavə olunanlar.
+1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–617: on üçüncü, 618–659: on dördüncü, 660–671: on beşinci, 672–684: on altıncı, 685–720: on yeddinci, 721–800: on səkkizinci, 801–820: on doqquzuncu, 821–844: iyirminci, 845–852: iyirmi birinci, 853–888: iyirmi ikinci, 889–935: iyirmi altıncı, 936–956: iyirmi yeddinci, 957–1006: iyirmi səkkizinci versiyada əlavə olunanlar.
 
 49-cu bənd (kadr həddi) üçüncü versiyada götürülüb, çünki oyun indi ekranın öz tezliyi ilə işləyir.
 
@@ -1194,3 +1194,6 @@
 1001. Otaqda "Botlar: Var / Yox" seçimi. Açıq olanda futbolda boş yerləri, yarışda isə qalan maşınları botlar sürür.
 1002. Botlu yarışda yer hamının arasında sayılır, onlayn pul isə dostlar arasındakı yerə görə verilir: 1300, 900, 700…
 1003. Otaqların siyahısı boşdursa, tez-tez özü yenilənir.
+1004. "Bu telefon 3D göstərə bilmir" yazısı 3D normal işləyəndə çıxmır. Şəkil düzələn kimi yazı özü silinir, köhnə versiyanın cəhd sayğacı yeni versiyaya keçmir.
+1005. Videokart dayanıb qayıdanda ən sadə qrafikada da səhifə təzələnmir, oyun olduğu yerdən davam edir.
+1006. Videokart dalbadal dayansa, oyun özünü təkrar-təkrar açmır: "Yenidən yoxla" düyməsi çıxır, videokart özü qayıtsa, düymə yox olur.
