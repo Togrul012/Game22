@@ -8,7 +8,9 @@ export class Bot {
     const out = this.out, K = this.k;
     out.th = out.st = out.roll = out.jump = out.boost = out.drift = out.reset = 0;
     const c = world.cars[this.i], b = world.ball;
+    if (world.phase === PHASE.COUNTDOWN) { out.th = world.phaseT < (this.lt ??= .5 + Math.random() * (1.1 + K.aim * 3)) ? 1 : 0; return out; } this.lt = undefined; // bot da launch kontrol işlədir, zəif bot tez-tez səhv edir
     if (world.phase !== PHASE.PLAY || c.dead > 0) { this.stuck = this.back = 0; return out; }
+    if (c.hp <= 0) { this.rep = (this.rep || 0) + 1; out.reset = this.rep > 180 ? 1 : 0; return out; } this.rep = 0; // dağılan bot maşınını üç saniyəyə təmir edir
     this.t++;
     if (this.t % 50 === 0) this.noise = (Math.random() - .5) * 2 * K.aim;
     const team = this.i & 1, dir = team ? -1 : 1, { W, L } = ARENA;

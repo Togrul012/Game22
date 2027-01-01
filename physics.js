@@ -2,20 +2,56 @@
 // Oxlar: x = eninə, y = yuxarı, z = uzununa (qapılar ±z tərəfdədir). Maşının burnu lokal +z-dir. Vahidlər: metr, saniyə.
 
 // Meydan ölçüləri: 0 standart, 1 kiçik, 2 böyük, 3 nəhəng (5×5 üçün)
-export const FIELDS = [{ W: 44, L: 66, H: 28, R: 16, GW: 9, GH: 6.6, GD: 6.5 }, { W: 36, L: 52, H: 25, R: 14, GW: 8.2, GH: 6.2, GD: 6 }, { W: 49, L: 73, H: 30, R: 17.5, GW: 9.6, GH: 6.8, GD: 6.8 }, { W: 54, L: 80, H: 32, R: 19, GW: 10.4, GH: 7.1, GD: 7 }];
+export const FIELDS = [{ W: 60, L: 92, H: 34, R: 21, GW: 11, GH: 7.6, GD: 8 }, { W: 46, L: 68, H: 29, R: 17, GW: 9.6, GH: 6.9, GD: 7.2 }, { W: 72, L: 112, H: 38, R: 25, GW: 12.6, GH: 8.2, GD: 8.6 }, { W: 86, L: 134, H: 42, R: 29, GW: 14, GH: 9, GD: 9.2 }, { W: 104, L: 164, H: 46, R: 34, GW: 15.6, GH: 9.8, GD: 9.8 }];
 export const ARENA = { ...FIELDS[0], id: 0 };
 export const BALL_R = 1.6;
 export const CAR = { hx: 1.0, hy: 0.5, hz: 2.2, rest: 0.6, clear: 0.1 };
 export const TICK = 1 / 60;
-export const PHASE = { IDLE: 0, COUNTDOWN: 1, PLAY: 2, GOAL: 3, END: 4 };
+export const PHASE = { IDLE: 0, COUNTDOWN: 1, PLAY: 2, GOAL: 3, END: 4, FOUL: 5 };
 export const GOAL_TIME = 3.4, REPLAY_TIME = 4.6;
-export const FAST = 44; // bu sürətdən yuxarı zərbə rəqibi partladır
+// Launch kontrol: geri sayımda qaz basılanda dövr qalxır. Start anında dövr yaşıl zonadadırsa, maşın güclü qopur
+export const LC = { lo: .56, hi: .88, best0: .66, best1: .82, time: 1.5 };
+export const FAST = 48; // bu sürətdən yuxarı zərbə rəqibi partladır
+// Təkərlər: 0 ön sol, 1 ön sağ, 2 arxa sol, 3 arxa sağ. Hər birinin öz istiliyi və havası var
+export const HOT = { warn: 130, burst: 140, cold: 2.2, fix: 3 };
+// Əyləc diskləri (dərəcə): fade-dən yuxarı zəif tutur, smoke-da tüstüləyir. Mühərrikin suyu: hot-dan yuxarı güc azalır
+export const DISC = { glow: 380, fade: 520, smoke: 620, max: 900 }, ENGT = { norm: 88, hot: 118, max: 140 }, REPAIR = 10;
+export const fadeOf = B => { const q = B[0] * .33 + B[1] * .33 + B[2] * .17 + B[3] * .17; return 1 - Math.max(0, Math.min(.45, (q - DISC.fade) / 640)); };
+// Manometrin göstərdiyi təzyiq: qaz qızanda genişlənir (20 dərəcədə ölçülən a bar)
+export const airOf = (a, t) => (a <= 0 ? 0 : Math.max(0, (a + 1) * (t + 273) / 293 - 1));
 
 const SUB = 2, GRAV = 20, BALL_GRAV = 13, MAX_BALL = 62, FLIP_TIME = 0.62;
 // Mühərrik: dartı aşağı sürətdə təkərlərin tutuşu ilə, yuxarıda güclə (P / v) məhdudlaşır; hava müqaviməti v² ilə artır
-const PULL = 13, POWER = 298, DRAG = 0.0076, NOS = 15, NOS_USE = 21;
+// GRIP: təkərin çəkə bildiyi ən böyük dartı; POWER: mühərrikin gücü; hava müqaviməti v² ilə artır
+const TRAC = 10.6, POWER = 236, DRAG = 0.00128, NOS = 15, NOS_USE = 20;
 // Ötürücülərin son sürətləri (m/s)
-export const GEARS = [9, 16, 23, 30, 38, 99];
+export const GEARS = [13, 21.5, 31, 41, 51.5, 63];
+// Qutunun növləri: 0 avtomat, 1 robot, 2 mexanika, 3 ikili mufta, 4 sekvental. auto və man: keçidin vaxtı (özü və ya sürücü keçirəndə), cut: o anda dartının qalan payı, kick: təkanın gücü
+export const BOX = [{ auto: .28, man: .22, cut: .58, kick: .3 }, { auto: .42, man: .34, cut: .04, kick: 1 }, { auto: .26, man: .15, cut: .06, kick: .8 }, { auto: .07, man: .055, cut: .88, kick: .22 }, { auto: .09, man: .065, cut: .12, kick: 1.25 }];
+// n ötürücülü qutu: az ötürücülüdə hər biri uzundur, çox ötürücülüdə dövr az düşür
+const RATIO = new Map([[6, GEARS]]), FIRST = { 4: 17, 5: 14.6, 6: 13, 7: 11.8, 8: 10.8, 9: 10 };
+export function gearsOf(n) { if (!RATIO.has(n)) { const a = FIRST[n]; RATIO.set(n, Array.from({ length: n }, (_, i) => a + (63 - a) * (i / (n - 1)) ** 1.05)); } return RATIO.get(n); }
+// Az ötürücülü mühərrikin dartısı bir az çoxdur: qutular fərqli hiss olunur, amma heç biri şanssız deyil
+export function pullOf(n) { const f = G => { let s = 0; for (let v = 14; v <= 60; v += .5) { const g = G.find(x => x >= v) || G[G.length - 1]; s += v / g * torque(v / g); } return s; }; return 1 + (f(GEARS) / f(gearsOf(n)) - 1) * .75; }
+// Mühərrikin dövrü (0–1): sürətdən və ötürücüdən, təkər boşa fırlananda isə fırlanmadan çıxır. Göstərici və səs bunu işlədir
+export function revOf(c, sp) { if (c.hp <= 0) return 0; const r = sp / ((c.stat?.gears || GEARS)[c.gear] * (c.stat ? c.stat.top : 1)), w = c.ground ? c.wsp || 0 : 0; return Math.max(.14 + Math.abs(c.in.th) * .06, Math.min(1.04, w > .3 && sp < 20 ? Math.max(r, .32 + w * .64) : r)); }
+// Mühərrikin dartı əyrisi: aşağı dövrdə zəif, yuxarıda güclü, həddi keçəndə kəsilir. r: dövr / ən böyük dövr
+const torque = r => (r < 1 ? .52 + 1.12 * r - .64 * r * r : Math.max(0, 1 - (r - 1) * 26));
+// Öz mühərriki olan maşının dartı əyrisi stenddən gəlir (11 nöqtə)
+const pullAt = (T, r) => { if (!T || r >= 1) return torque(r) * (T ? T[10] : 1); const x = r * 10, i = Math.floor(x); return T[i] + (T[i + 1] - T[i]) * (x - i); };
+// Örtüklər. mu: tutuş, bite: təkər nə qədər tez tutur, roll: yuvarlanma müqaviməti, sink: batma (sürətlə artır), kind: 0 quru, 2 yumşaq, 3 qar, 4 buz
+export const SURF = {
+  asphalt: { mu: 1.03, bite: 14, roll: 0, sink: 0, kind: 0 }, concrete: { mu: 1, bite: 13, roll: 0, sink: 0, kind: 0 }, court: { mu: 1.03, bite: 14, roll: 0, sink: 0, kind: 0 }, neon: { mu: 1.02, bite: 14, roll: 0, sink: 0, kind: 0 }, lava: { mu: 1, bite: 13, roll: 0, sink: 0, kind: 0 }, salt: { mu: .94, bite: 10, roll: .2, sink: 0, kind: 0 },
+  grass: { mu: .98, bite: 12, roll: .2, sink: 0, kind: 2 }, candy: { mu: .93, bite: 10, roll: .3, sink: 0, kind: 2 }, dirt: { mu: .84, bite: 7.5, roll: .5, sink: .02, kind: 2 }, gravel: { mu: .8, bite: 6.5, roll: .7, sink: .03, kind: 2 }, dust: { mu: .82, bite: 7, roll: .4, sink: .02, kind: 2 }, sand: { mu: .8, bite: 6.5, roll: 1.1, sink: .05, kind: 2 }, dune: { mu: .72, bite: 5.5, roll: 2, sink: .16, kind: 2 }, field: { mu: .78, bite: 7, roll: 1.2, sink: .1, kind: 2 },
+  snow: { mu: .8, bite: 5.5, roll: .5, sink: .02, kind: 3 }, deep: { mu: .7, bite: 4.5, roll: 2, sink: .14, kind: 3 }, ice: { mu: .62, bite: 3, roll: 0, sink: 0, kind: 4 },
+};
+// Təkərlər: [quru, yaş, yumşaq, qar, buz] üçün tutuş əmsalı
+export const TYRES = [[1, 1, 1, .72, .62], [.93, 1.02, .98, 1.16, 1.3], [.94, .98, 1.14, .98, .85], [1.08, .7, .84, .55, .5], [.95, 1.14, 1, .84, .7], [.86, .94, 1.02, 1.24, 1.75], [1, 1.12, 1.1, 1.34, 1.7]];
+// bütün sezon təkəri bahalıdır: nə botlara, nə də məsləhətə düşür
+export const bestTyre = kind => TYRES.slice(0, 6).reduce((b, t, i) => (t[kind] > TYRES[b][kind] ? i : b), 0);
+// Meydanın və ya xəritənin təkər növü: 0 quru, 1 yaş, 2 yumşaq, 3 qar, 4 buz
+export const kindOfPlace = (surf, wet, snow) => { const k = (SURF[surf] || SURF.asphalt).kind; return k === 4 ? 4 : snow || k === 3 ? 3 : wet ? 1 : k; };
+export const FOUL_TIME = 7.6;
 
 export const PADS = []; const PAD0 = [];
 for (const [x, z] of [[36, 0], [-36, 0], [33, 50], [-33, 50], [33, -50], [-33, -50]]) PAD0.push([x, z, 1]);
@@ -23,20 +59,25 @@ for (const [x, z] of [[18, 0], [-18, 0]]) PAD0.push([x, z, 0]);
 for (const [x, z] of [[0, 15], [16, 26], [-16, 26], [0, 34], [37, 25], [-37, 25], [11, 45], [-11, 45], [0, 58], [20, 58], [-20, 58], [26, 13], [-26, 13]]) PAD0.push([x, z, 0], [x, -z, 0]);
 for (const p of PAD0) PADS.push([...p]);
 // Meydanı dəyişir: ölçülər və yastıqlar yerindəcə yenilənir, hamı eyni obyekti görür
-export function setArena(id) {
-  if (ARENA.id === id || !FIELDS[id]) return; Object.assign(ARENA, FIELDS[id], { id });
+export function setArena(id, land = null) {
+  if (land) { if (ARENA.id === land.key) return; Object.assign(ARENA, { W: land.W, L: land.L, R: land.R, H: 70, GW: 0, GH: 0, GD: 0, land, id: land.key }); land.pads.forEach(([x, z], i) => { PADS[i][0] = x; PADS[i][1] = z; }); return; }
+  if (ARENA.id === id || !FIELDS[id]) return; Object.assign(ARENA, FIELDS[id], { id, land: null });
   PAD0.forEach(([x, z], i) => { PADS[i][0] = x * ARENA.W / 44; PADS[i][1] = z * ARENA.L / 66; });
 }
 
-const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-export const makeInput = () => ({ th: 0, st: 0, roll: 0, jump: 0, boost: 0, drift: 0, reset: 0 });
-const STAT = { top: 1, acc: 1, grip: 1, mass: 1, tank: 1 };
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), WARP = [1, .95, 1, .94];
+export const makeInput = () => ({ th: 0, st: 0, roll: 0, jump: 0, boost: 0, drift: 0, reset: 0, up: 0, dn: 0, man: 0, bk: 0 }); // bk: qaz və əyləc birlikdə basılıb
+// drive: 0 arxa ötürücü (RWD), 1 ön ötürücü (FWD), 2 dörd çəkər (AWD)
+const STAT = { top: 1, acc: 1, grip: 1, mass: 1, tank: 1, nos: 1, brake: 1, shift: 1, turn: 1, regen: 1, aero: 1, drive: 0, tyre: 0, bar: .8, armor: 1, gears: GEARS, box: 0, pull: 1, ride: 0, stiff: 0, tail: 0, roll: 0, cool: 1, tq: null, over: 0, air: HOT.cold, al: 0 };
+// start: yerindən qopma, used: qaz basanda yan tutuşun itkisi, turn: dönmə həvəsi, drift: əl əyləci ilə bucaq, push: sürətdə qazla burnun çölə qaçması
+const DRIVE = [{ start: .96, used: .34, turn: 1.04, drift: 1.12, push: 0, lim: 1 }, { start: .92, used: .12, turn: 1.02, drift: .88, push: .16, lim: .98 }, { start: 1.08, used: .16, turn: .97, drift: .94, push: .05, lim: 1.05 }];
 
 function makeCar(stat) {
   return {
     p: [0, 0, 0], v: [0, 0, 0], q: [0, 0, 0, 1], w: [0, 0, 0],
-    boost: 33, jumpT: 0, flipT: 0, airT: 0, spool: 0, slip: 0, gear: 0, shiftT: 0, dead: 0,
-    ground: 1, canFlip: 0, prevJump: 0, boosting: 0, in: makeInput(), stat: { ...STAT, ...stat },
+    boost: 33, jumpT: 0, flipT: 0, airT: 0, spool: 0, slip: 0, gear: 0, shiftT: 0, dead: 0, dry: 0, lc: 0, wsp: 0, T: [62, 62, 62, 62], A: [HOT.cold, HOT.cold, HOT.cold, HOT.cold], fl: 0, off: 0, fix: 0, psi: 0, hp: 100, B: [40, 40, 40, 40], E: ENGT.norm, rst: 0,
+    get hot() { return Math.max(...this.T); }, set hot(v) { this.T.fill(v); }, df: 0, dr: 0, dl: 0, dR: 0, cards: 0, calm: 9, pu: 0, pd: 0, kind: 0,
+    ground: 1, canFlip: 0, prevJump: 0, buf: 0, boosting: 0, in: makeInput(), stat: { ...STAT, ...stat },
   };
 }
 
@@ -85,15 +126,15 @@ export class World {
   // opt: n (maşın sayı), time, cap, replay, demo, grav, ballGrav, ballR, ballMass, ballE, ballDrag, ballRoll, nitro, grip, wet, stats
   constructor(auth = true, opt = {}) {
     this.auth = auth;
-    this.opt = { n: 2, field: 0, time: 300, cap: 0, replay: 0, demo: 1, grav: 1, ballGrav: 1, ballR: BALL_R, ballMass: 1, ballE: 0.66, ballDrag: 1, ballRoll: 1, nitro: 0, fast: FAST, grip: 1, wet: 0, stats: [], ...opt };
-    setArena(this.opt.field); this.R = this.opt.ballR; this.n = this.opt.n;
+    this.opt = { n: 2, field: 0, time: 300, cap: 0, replay: 0, demo: 1, grav: 1, ballGrav: 1, ballR: BALL_R, ballMass: 1, ballE: 0.66, ballDrag: 1, ballRoll: 1, nitro: 0, fast: FAST, grip: 1, wet: 0, snow: 0, surf: 'grass', dmg: 1, ref: 0, stats: [], ...opt };
+    if (this.opt.game || this.opt.noball) this.opt.ref = 0; /* hakim yalnız futbol matçındadır */ setArena(this.opt.field, this.opt.land); this.R = this.opt.ballR; this.n = this.opt.n;
     this.cars = Array.from({ length: this.n }, (_, i) => makeCar(this.opt.stats[i]));
     this.ball = { p: [0, this.R, 0], v: [0, 0, 0], w: [0, 0, 0] };
     this.pads = new Float32Array(PADS.length);
     this.score = [0, 0]; this.time = this.opt.time;
     this.golden = 0; this.scorer = 0; this.tick = 0; this.lastTouch = -1; this.phaseT = 0;
     this.events = []; this.silent = false;
-    this.touches = []; this.resetStats();
+    this.touches = []; this.movers = []; this.foul = null; this.refAt = 0; if (ARENA.land) for (const o of ARENA.land.obs) if (o.light) o.gone = 0; this.resetStats();
     this.kickoff(); this.phase = PHASE.IDLE;
   }
 
@@ -109,23 +150,34 @@ export class World {
     for (let i = 0; i < this.n; i++) this.placeCar(i, 33);
     const b = this.ball;
     b.p = [0, this.R, 0]; b.v = [0, 0, 0]; b.w = [0, 0, 0];
-    this.pads.fill(0); this.touches.length = 0;
+    this.pads.fill(0); this.touches.length = 0; this.foul = null; this.refAt = this.tick + 300;
     this.phase = PHASE.COUNTDOWN; this.phaseT = 3; this.lastTouch = -1;
   }
 
   placeCar(i, boost, home) {
     const c = this.cars[i], o = i & 1, s = o ? 1 : -1, [x, z] = SPOT[(i >> 1) % 5], kx = ARENA.W / 44, kz = ARENA.L / 66;
-    c.p = [x * s * kx, CAR.rest, s * (home ? ARENA.L - 8 : z * kz)]; c.v = [0, 0, 0]; c.w = [0, 0, 0];
-    // Yan maşınlar mərkəzə baxır
-    const yaw = Math.atan2(-c.p[0], -c.p[2]); c.q = [0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)];
+    let yaw; if (ARENA.land) { const l = ARENA.land, a = l.at(home ? l.locate(c.p[0], c.p[2]) : -6 - (i >> 1) * 7, home ? 0 : o ? 3 : -3); c.p = [a[0], CAR.rest, a[1]]; yaw = a[2]; } // açıq xəritədə ən yaxın yola qayıdır
+    else { c.p = [x * s * kx, CAR.rest, s * (home ? ARENA.L - 8 : z * kz)]; yaw = Math.atan2(-c.p[0], -c.p[2]); } // yan maşınlar mərkəzə baxır
+    c.v = [0, 0, 0]; c.w = [0, 0, 0]; c.q = [0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)]; c.wsp = c.psi = 0; const fix = home && c.dead <= 0 && c.wreck ? 100 : 40, keep = home ? .4 : .55; const broken = c.hp <= 0 && !c.wreck; /* tam dağılmış maşın yerinə qayıtmaqla düzəlmir: təmir lazımdır */ c.wreck = 0; this.newTyres(c, Math.min(62, c.hot)); this.cool(c); if (!broken) { c.hp = Math.min(100, c.hp + fix); for (const z of ZONES) c[z] = c.hp >= 100 ? 0 : c[z] * keep; }
     c.boost = this.opt.nitro === 1 ? 100 : this.opt.nitro === 2 ? 0 : boost;
-    c.jumpT = c.flipT = c.airT = c.spool = c.slip = c.gear = c.shiftT = c.dead = 0; c.ground = 1; c.canFlip = 0; c.boosting = 0;
+    c.jumpT = c.flipT = c.airT = c.spool = c.slip = c.gear = c.shiftT = c.dead = c.buf = c.dry = c.lc = 0; c.ground = 1; c.canFlip = 0; c.boosting = 0;
   }
 
   startMatch() {
-    this.score[0] = this.score[1] = 0; this.time = this.opt.time; this.golden = 0; this.resetStats(); this.kickoff();
+    this.score[0] = this.score[1] = 0; this.time = this.opt.time; this.golden = 0; this.resetStats(); for (const c of this.cars) { c.hp = 100; c.df = c.dr = c.dl = c.dR = 0; c.cards = 0; this.newTyres(c); this.cool(c); } this.kickoff();
   }
 
+  newTyres(c, t = 62) { c.T.fill(t); c.A.fill(c.stat.air || HOT.cold); c.fl = 0; c.off = 0; c.fix = 0; c.ov = 0; }
+  // Təkər oxundan qopur: maşın o küncün üstünə çökür və həmin tərəfə dartılır
+  wheelOff(c, i, w) { if (c.off >> w & 1 || (c.off && (c.off & c.off - 1))) return; c.off |= 1 << w; c.fl = (c.fl | 1 << w) & ~(16 << w); c.A[w] = 0; const x = w & 1 ? -.9 : .9, z = w < 2 ? 1.35 : -1.35; this.emit('wheel', c.p[0] + M[0] * x + M[6] * z, .5, c.p[2] + M[2] * x + M[8] * z, w, i); }
+  cool(c) { c.B.fill(40); c.E = ENGT.norm; }
+  // Tam təmir: maşın olduğu yerdə düzəlir
+  repair(c, i) { c.hp = 100; c.wear = 0; c.df = c.dr = c.dl = c.dR = 0; c.rst = 1; this.newTyres(c); this.cool(c); this.emit('repair', c.p[0], c.p[1], c.p[2], 1, i); }
+  // Əyləc disklərinin istiliyi dayandırılan enerjidən gəlir (ön disklər çox işləyir), mühərrikinki isə yükdən, sürətdən və radiatorun zədəsindən
+  heat(c, dt, amb, sp, a, brk, lock, burn, gas, r) {
+    const w = brk ? Math.abs(a) * sp : 0, k = amb + 10, q = .035 + sp * .0032; for (let j = 0; j < 4; j++) { const fr = j < 2, b = c.B[j], g = w * (fr ? .3 : .16) + (lock && !fr && sp > 4 ? sp * 2.2 : 0) + (burn ? c.wsp * 34 : 0); c.B[j] = clamp(b + (g * (1 - b / 1300) - (b - k) * q) * dt, -10, DISC.max); }
+    const on = c.hp > 0, load = on ? 80 + (c.stat.cool || 1) * Math.max(0, gas) * (burn ? 30 + c.wsp * 14 : Math.min(1, r) * 24 * (1 - Math.min(1, sp / 45) * .55)) + Math.max(0, c.df - .3) * 34 + amb * .22 : amb; c.E += (load - c.E) * (load > c.E ? .075 : on ? .12 : .02) * dt;
+  }
   // inputs[i] boşdursa, maşının son girişi davam edir
   step(inputs) {
     this.tick++;
@@ -134,9 +186,10 @@ export class World {
     let scale = 1;
     if (this.phase === PHASE.COUNTDOWN) {
       this.phaseT -= TICK;
-      if (this.phaseT <= 0) { this.phase = PHASE.PLAY; this.phaseT = 0; }
+      for (const c of cs) c.lc = clamp(c.lc + (c.in.th > .3 || c.in.boost ? (1.25 - c.lc) / 1.15 : -.9) * TICK, 0, 1);
+      if (this.phaseT <= 0) { this.phase = PHASE.PLAY; this.phaseT = 0; cs.forEach((c, i) => this.launch(c, i)); }
     } else if (this.phase === PHASE.PLAY) {
-      if (!this.golden) {
+      if (this.opt.game) { /* vaxtı mini oyun özü sayır */ } else if (!this.golden) {
         this.time = Math.max(0, this.time - TICK);
         if (this.time <= 0 && this.auth) { if (this.score[0] === this.score[1]) this.golden = 1; else this.end(); }
       }
@@ -148,17 +201,76 @@ export class World {
         if (this.golden || this.time <= 0 || (this.opt.cap && Math.max(this.score[0], this.score[1]) >= this.opt.cap)) this.end(); else this.kickoff();
       }
     }
+    else if (this.phase === PHASE.FOUL) { this.phaseT -= TICK; if (this.phaseT <= 0 && this.auth) this.setPiece(); }
     const dt = TICK / SUB * scale;
     for (let s = 0; s < SUB; s++) {
       for (let i = 0; i < n; i++) this.stepCar(cs[i], i, dt);
       for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) this.carCar(cs[i], cs[j], i, j);
-      this.stepBall(dt);
-      for (let i = 0; i < n; i++) this.carArena(cs[i]);
-      for (let k = 0; k < 2; k++) { for (let i = 0; i < n; i++) this.carBall(cs[i], i); this.ballArena(k === 0); }
-      for (let i = 0; i < n; i++) this.unpin(cs[i]);
+      const B = !this.opt.noball; if (B) this.stepBall(dt);
+      for (let i = 0; i < n; i++) { this.carArena(cs[i], i); if (ARENA.land) this.carLand(cs[i], i); }
+      if (B) for (let k = 0; k < 2; k++) { for (let i = 0; i < n; i++) this.carBall(cs[i], i); this.ballArena(k === 0); }
+      if (B) for (let i = 0; i < n; i++) this.unpin(cs[i]);
     }
     this.stepPads();
-    if (this.phase === PHASE.PLAY && this.auth && Math.abs(this.ball.p[2]) > ARENA.L + this.R) this.goal();
+    if (this.phase === PHASE.PLAY && this.auth && !this.opt.game && Math.abs(this.ball.p[2]) > ARENA.L + this.R) this.goal();
+  }
+  // Start anı: lc müsbətdirsə güclü qopma, mənfidirsə təkərlərin boşuna fırlanması (saniyə ilə)
+  launch(c, i) {
+    const r = c.lc; c.lc = 0; if (r < .12) return; const good = r >= LC.lo && r <= LC.hi, best = r >= LC.best0 && r <= LC.best1;
+    c.lc = best ? LC.time : good ? LC.time * .62 : r > LC.hi ? -.5 : 0; if (best && !this.opt.nitro) c.boost = Math.min(100, c.boost + 12);
+    this.emit('launch', c.p[0], c.p[1], c.p[2], best ? 2 : good ? 1 : r > LC.hi ? -1 : 0, i);
+  }
+  // Zərbə maşını əzir: n maşından maneəyə doğru istiqamətdir. Dörd zona ayrıca əzilir, can yavaş azalır
+  hurt(c, i, nx, nz, vn, k = 1) {
+    if (!this.opt.dmg || vn < 7 || c.dead > 0 || (this.phase !== PHASE.PLAY && this.phase !== PHASE.GOAL)) return; mat(c.q);
+    const e = vn - 6, d = Math.min(42, e * .4 + e * e * .0115) * k * c.stat.armor * this.opt.dmg, f = nx * M[6] + nz * M[8], l = nx * M[0] + nz * M[2], z = Math.abs(f) > Math.abs(l) * .8 ? (f > 0 ? 'df' : 'dr') : l > 0 ? 'dl' : 'dR', was = c[z], h = c.hp;
+    c.hp = Math.max(0, c.hp - d); c[z] = Math.min(1, was + d * .03); const w = z === 'df' ? (l > 0 ? 0 : 1) : z === 'dr' ? (l > 0 ? 2 : 3) : (z === 'dl' ? 0 : 1) + (f > 0 ? 0 : 2); if ((h > 0 && c.hp <= 0) || (vn > 27 && was >= .85 && c.hp < 60)) this.wheelOff(c, i, w); else if (vn > 24 && was >= .6) { if (!(c.fl >> w & 17)) { c.fl |= 16 << w; this.emit('leak', c.p[0], c.p[1], c.p[2], w, i); } } /* güclü zərbə təkəri deşir: hava yavaş-yavaş çıxır */ c.calm = 0; this.emit('dent', c.p[0] + nx * 1.6, c.p[1] + .2, c.p[2] + nz * 1.6, d, i);
+    if ((was < .5 && c[z] >= .5) || (was < .85 && c[z] >= .85)) this.emit('part', c.p[0] + nx * 1.8, c.p[1] + .3, c.p[2] + nz * 1.8, z === 'df' ? 1 : z === 'dr' ? 2 : 3, i); // bufer, fara, spoyler və ya şüşə
+    if (h > 0 && c.hp <= 0) this.emit('broke', c.p[0], c.p[1], c.p[2], 1, i);
+  }
+  // Təkərlərin istiliyi və havası. s: sürət, sl: yana sürüşmə, st: sükan, sp: boşa fırlanma, use: qazın payı, brk: əyləc
+  tyres(c, i, dt, S, kind, amb, sp, st, used, brk, lock) {
+    const o = this.opt, m = (kind === 4 ? .35 : kind === 3 ? .45 : kind === 2 ? .75 : kind === 1 ? .6 : 1) * (o.heat ?? 1), sl = Math.min(16, Math.abs(c.slip)) * .5, ld = clamp(-c.slip * .12 + st * sp * .012, -1, 1), cool = .05 + sp * .0014; // ld: yük hansı tərəfdədir (sola dönəndə sağdadır)
+    for (let k = 0; k < 4; k++) {
+      const fr = k < 2, side = 1 + (k & 1 ? .28 : -.28) * ld, drv = S.drive === 2 || fr === (S.drive === 1); let g = sp * .1 + sl * side * (lock ? (fr ? .75 : 1.3) : 1) + (fr ? Math.abs(st) * sp * .07 * side : 0) + (brk ? sp * (fr ? .13 : .06) : 0) + (lock && !fr && sp > 5 ? 3 : 0); if (drv) g += c.wsp * c.wsp * (S.drive === 2 ? 12 : 13.5) + used * sp * .05; g *= WARP[k]; if (c.T[k] > HOT.warn - 2) g *= .72; if (drv && c.fl & 15 & ~(1 << k)) g *= .55; // təkərlər bir az fərqli qızır, ona görə əvvəlcə biri partlayır; ondan sonra dartı ona gedir
+      c.T[k] = clamp(c.T[k] + (g * m - (c.T[k] - amb) * cool) * dt, -10, 200); if (c.fl >> k & 1) continue;
+      c.A[k] -= (sp * 7e-6 + sl * 8e-5 + (drv ? c.wsp * 4e-4 : 0)) * dt; if (c.fl >> k & 16) { c.A[k] -= .09 * dt; if (c.A[k] < .9) { c.A[k] = .9; c.fl &= ~(16 << k); } }
+      if (c.T[k] >= HOT.burst && this.phase === PHASE.PLAY && !o.noburst) { c.fl = (c.fl | 1 << k) & ~(16 << k); c.A[k] = 0; const x = k & 1 ? -.85 : .85, z = fr ? 1.35 : -1.35; this.emit('burst', c.p[0] + M[0] * x + M[6] * z, .4, c.p[2] + M[2] * x + M[8] * z, k, i); }
+    }
+    const ai = this.bots?.[i]; if (c.fl & 15 && c.hp > 0 && (ai || (sp < 1.2 && Math.abs(c.in.th) < .1))) { c.fix += ai ? dt * .4 : dt; if (c.fix >= (c.off ? 5 : HOT.fix)) { this.newTyres(c, 45); this.emit('tyrefix', c.p[0], c.p[1], c.p[2], 1, i); } } else c.fix = 0; // dayanıb gözləyəndə ehtiyat təkər taxılır
+  }
+  knock(c, i, o) {
+    o.gone = this.tick + 1500; const s = Math.hypot(c.v[0], c.v[2]), k = 1 - Math.min(.16, o.light * (1 + 6 / s)); this.emit('knock', o.x, .8, o.z, s, i); if (!this.silent) { const e = this.events[this.events.length - 1]; e.o = o; e.vx = c.v[0]; e.vz = c.v[2]; } c.v[0] *= k; c.v[2] *= k;
+  }
+  // Yolda gedən maşınlar (yalnız tək oyunda): m: { x, z, vx, vz, r, mass }
+  carMover(c, i, m) {
+    const hl = m.hl || 2.3, hw = m.hw || 1, dx = c.p[0] - m.x, dz = c.p[2] - m.z; if (dx * dx + dz * dz > (hl + 3.3) ** 2 || c.p[1] > (m.h || 2)) return; mat(c.q); const n = Math.max(2, Math.ceil(hl / 1.25)), e = hl - hw * 1.15, rr = 1.04 + hw; let top = 0, tx = 0, tz = 0;
+    for (const s of [1.15, -1.15]) for (let a = 0; a < n; a++) {
+      const q = e * (1 - 2 * a / (n - 1)), x = c.p[0] + M[6] * s - m.x - m.fx * q, z = c.p[2] + M[8] * s - m.z - m.fz * q, l = Math.hypot(x, z) || 1e-4, d = rr - l; if (d <= 0) continue; const nx = x / l, nz = z / l, ka = m.mass / (m.mass + c.stat.mass), kb = 1 - ka;
+      c.p[0] += nx * d * ka; c.p[2] += nz * d * ka; m.x -= nx * d * kb; m.z -= nz * d * kb; const vn = (m.vx - c.v[0]) * nx + (m.vz - c.v[2]) * nz; if (vn <= 0) continue; const J = vn * 1.3;
+      c.v[0] += nx * J * ka; c.v[2] += nz * J * ka; m.vx -= nx * J * kb; m.vz -= nz * J * kb; m.hit = Math.max(m.hit || 0, vn * kb > 4 ? 2.5 : .7); m.spin = (m.spin || 0) + (m.fz * nx - m.fx * nz) * q * J * .08 / Math.max(1, m.mass * hl * .3); if (vn > top) { top = vn; tx = c.p[0] + M[6] * s - nx * 1.04; tz = c.p[2] + M[8] * s - nz * 1.04; } if (vn > 3) this.emit('crash', c.p[0] - nx, .6, c.p[2] - nz, vn, -1); this.hurt(c, i, -nx, -nz, vn, .85);
+    }
+    if (top > 1.5) m.bump?.(tx, tz, top, i);
+  }
+  // Hakim: topdan uzaqda arxadan və ya yandan sərt zərbə qayda pozuntusudur
+  judge(by, on, vn) {
+    if (!this.opt.ref || !this.auth || this.phase !== PHASE.PLAY || (by & 1) === (on & 1) || this.tick < this.refAt) return;
+    const a = this.cars[by], b = this.cars[on], p = this.ball.p; if (Math.min(Math.hypot(a.p[0] - p[0], a.p[2] - p[2]), Math.hypot(b.p[0] - p[0], b.p[2] - p[2])) < 11) return;
+    const red = vn > 30 || a.cards >= 1, own = by & 1 ? 1 : -1, kz = ARENA.L / 66, pen = Math.sign(b.p[2]) === own && ARENA.L - Math.abs(b.p[2]) < 16 * kz && Math.abs(b.p[0]) < 19 * kz ? 1 : 0;
+    a.cards = red ? 2 : 1; this.foul = { by, on, kind: red ? 2 : 1, pen, x: b.p[0], z: b.p[2] }; this.phase = PHASE.FOUL; this.phaseT = FOUL_TIME; this.emit('foul', b.p[0], .5, b.p[2], red ? 2 : 1, by);
+  }
+  // Cərimə zərbəsi və ya penalti: top yerinə qoyulur, vuran topun arxasında, qalanlar uzaqda durur
+  setPiece() {
+    const F = this.foul; if (!F) { this.phase = PHASE.PLAY; return; } const { W, L } = ARENA, dir = F.on & 1 ? -1 : 1, b = this.ball, x = F.pen ? 0 : clamp(F.x, -W + 12, W - 12), z = F.pen ? dir * (L - 26) : clamp(F.z, -L + 20, L - 20);
+    b.p = [x, this.R, z]; b.v = [0, 0, 0]; b.w = [0, 0, 0]; const tx = -x, tz = dir * L - z, l = Math.hypot(tx, tz) || 1, ux = tx / l, uz = tz / l;
+    this.cars.forEach((c, i) => {
+      if (c.dead > 0) return; const team = i & 1, mine = team === (F.on & 1); let px = c.p[0], pz = c.p[2], y;
+      if (i === F.on) { px = x - ux * 17; pz = z - uz * 17; y = Math.atan2(ux, uz); }
+      else { if (F.pen && !mine && i >> 1 === F.by >> 1) { px = 0; pz = dir * (L - 3); } else { const dx = px - x, dz = pz - z, q = Math.hypot(dx, dz) || 1; if (q < 22 || F.pen) { const k = 24 + (i >> 1) * 3, s = F.pen ? -dir : Math.abs(dz) > 1 ? dz / q : 1; px = clamp(x + (F.pen ? ((i >> 1) - 2) * 7 : dx / q * k), -W + 6, W - 6); pz = clamp(F.pen ? z + s * 24 : z + s * k, -L + 6, L - 6); } } y = Math.atan2(x - px, z - pz); }
+      c.p = [px, CAR.rest, pz]; c.v = [0, 0, 0]; c.w = [0, 0, 0]; c.q = [0, Math.sin(y / 2), 0, Math.cos(y / 2)]; c.ground = 1; c.flipT = c.airT = c.slip = c.wsp = 0; c.boost = Math.max(c.boost, 40);
+      if (i === F.by && F.kind === 2) { c.dead = 14; c.cards = 0; } // qırmızı kart: 14 saniyə meydandan kənarda
+    });
+    this.touches.length = 0; this.phase = PHASE.COUNTDOWN; this.phaseT = 2; this.refAt = this.tick + 1500;
   }
   end() {
     this.phase = PHASE.END; this.phaseT = 0;
@@ -173,83 +285,113 @@ export class World {
     this.goalBy = g; this.assistBy = a;
     this.award(g, 'goals', 100); this.award(a, 'assists', 50);
     this.phase = PHASE.GOAL; this.phaseT = GOAL_TIME + (this.opt.replay ? REPLAY_TIME : 0);
-    for (const c of this.cars) { // partlayış maşınları itələyir
-      const dx = c.p[0] - b.p[0], dz = c.p[2] - b.p[2], d = Math.hypot(dx, dz) || 1, f = 26 * Math.max(0, 1 - d / 26);
-      if (f > 0 && !c.dead) { c.v[0] += dx / d * f; c.v[2] += dz / d * f; c.v[1] += f * 0.45; c.ground = 0; }
-    }
-    b.v[0] *= 0.25; b.v[1] *= 0.25; b.v[2] *= 0.25;
+    // Top qapının içində qalır: tor onu tutur, heç nə partlamır
+    b.v[0] *= .8; b.v[1] *= .8; b.v[2] = Math.sign(b.v[2]) * Math.max(12, Math.abs(b.v[2]) * .85);
   }
 
   stepCar(c, i, dt) {
     if (c.dead > 0) { c.dead -= dt; if (c.dead <= 0) this.placeCar(i, 33, true); return; }
-    const o = this.opt, S = c.stat, frozen = this.phase === PHASE.COUNTDOWN || this.phase === PHASE.END || this.phase === PHASE.IDLE;
-    const n = c.in, v = c.v, th = frozen ? 0 : n.th, st = frozen ? 0 : n.st;
-    const jump = !frozen && n.jump, press = jump && !c.prevJump;
-    c.prevJump = jump ? 1 : 0;
+    const o = this.opt, S = c.stat, GR = S.gears || GEARS, TOP = GR.length - 1, BX = BOX[S.box] || BOX[0], D = DRIVE[S.drive] || DRIVE[0], frozen = this.phase === PHASE.COUNTDOWN || this.phase === PHASE.END || this.phase === PHASE.IDLE || this.phase === PHASE.FOUL;
+    const n = c.in, v = c.v, both = n.bk ? 1 : 0, th = frozen ? 0 : both ? (v[0] * v[0] + v[2] * v[2] > 22 ? -1 : 1) : n.th, st = frozen ? 0 : n.st; // qaz və əyləc birlikdə: sürətdə əyləc, yerində probuksovka
+    const alive = c.hp > 0, jump = !frozen && n.jump && alive, press = jump && !c.prevJump;
+    c.prevJump = jump ? 1 : 0; c.buf = press ? 0.2 : Math.max(0, c.buf - dt); // yerə dəyməzdən bir az əvvəl basılan düymə itmir
     mat(c.q);
     const fx = M[6], fy = M[7], fz = M[8];
 
-    if (n.reset && this.phase === PHASE.PLAY && Math.hypot(v[0], v[1], v[2]) < 4) { this.placeCar(i, 0, true); return; }
+    if (!n.reset) c.rst = 0; else if (!alive) { if (this.phase === PHASE.PLAY && Math.hypot(v[0], v[1], v[2]) < 6) this.repair(c, i); } else if (!c.rst && !o.noreset && this.phase === PHASE.PLAY && Math.hypot(v[0], v[1], v[2]) < 4) { this.placeCar(i, 0, true); return; }
 
     // Nitro: klapan açılanda təzyiq 0.25 saniyəyə yığılır, balon boşaldıqca təzyiq və dartı düşür
-    const valve = !frozen && n.boost && c.boost > (c.spool > 0 ? 0 : 1.5), s3 = Math.hypot(v[0], v[1], v[2]); // boşalmış balon yenidən alışmır
+    if (!n.boost) c.dry = 0; else if (c.boost <= 0) c.dry = 1; else if (c.dry && c.boost > 22) c.dry = 0; // boşalan balon düymə buraxılana qədər yenidən alışmır
+    const valve = !frozen && alive && n.boost && !c.dry && c.boost > (c.spool > 0 ? 0 : 1.5), s3 = Math.hypot(v[0], v[1], v[2]); // boşalmış balon yenidən alışmır
     c.boosting = valve ? 1 : 0;
     c.spool = valve ? Math.min(1, c.spool + dt / 0.25) : Math.max(0, c.spool - dt / 0.12);
     if (valve && o.nitro !== 1) c.boost = Math.max(0, c.boost - NOS_USE / S.tank * (0.55 + 0.45 * c.spool) * dt);
-    const jet = c.spool > 0 ? NOS * c.spool * (0.72 + 0.28 * Math.min(1, c.boost / 40)) / Math.sqrt(S.mass) * (1.1 - 0.16 * Math.min(1, s3 / 50)) * (c.ground && s3 < 9 ? 0.62 + 0.38 * s3 / 9 : 1) : 0; // yerindən qalxanda təkərlər boşuna fırlanır
+    if (!frozen && !o.nitro && !valve && c.boost < 100) c.boost = Math.min(100, c.boost + (2.6 + s3 * .2 + (c.ground && Math.abs(c.slip) > 4 ? 6 : 0)) * S.regen * dt); // sürdükcə balon özü dolur, drift daha tez doldurur
+    if (!frozen && c.lc) c.lc = c.lc > 0 ? Math.max(0, c.lc - dt) : Math.min(0, c.lc + dt);
+    const jet = c.spool > 0 ? NOS * S.nos * c.spool * (0.72 + 0.28 * Math.min(1, c.boost / 40)) / Math.sqrt(S.mass) * (1.1 - 0.16 * Math.min(1, s3 / 50)) / (1 + (s3 / 43) ** 4) * (c.ground && s3 < 9 ? 0.75 + 0.25 * s3 / 9 : 1) : 0; // yerindən qalxanda təkərlər boşuna fırlanır
 
     if (c.ground) {
       const yl = 1 / (Math.hypot(fx, fz) || 1), gx = fx * yl, gz = fz * yl, lx = gz, lz = -gx;
       let vf = v[0] * gx + v[2] * gz, vl = v[0] * lx + v[2] * lz;
-      const sp = Math.abs(vf), drift = !frozen && n.drift, load = c.airT < 0 ? 0.55 : 1, grip = S.grip * o.grip * load * (1 + 0.00012 * sp * sp); // sürətdə aşağı basma qüvvəsi
-      let a = 0, used = 0; if (c.airT < 0) c.airT = Math.min(0, c.airT + dt); // ağır enişdən sonra təkərlər bir an tutmur
-      const gas = valve && th >= 0 ? 1 : th;
-      if (gas !== 0 && vf * gas < -0.5) { a = Math.sign(gas) * 40 * grip * Math.abs(gas); used = 0.5; } // əyləc
+      const land = ARENA.land, off = land && !land.onRoad(c.p[0], c.p[2]), SF = SURF[land ? (off ? land.def.off : land.def.surf) || 'asphalt' : o.surf] || SURF.asphalt, kind = c.kind = SF.kind === 4 ? 4 : o.snow || SF.kind === 3 ? 3 : o.wet && !(off && SF.kind === 2) ? 1 : SF.kind, snowy = kind === 3 && SF.kind !== 3, tyre = S.tmix ? (TYRES[S.tmix[0]][kind] + TYRES[S.tmix[1]][kind] + TYRES[S.tmix[2]][kind] + TYRES[S.tmix[3]][kind]) / 4 : (TYRES[S.tyre] || TYRES[0])[kind], flat = (c.fl & 1) + (c.fl >> 1 & 1) + (c.fl >> 2 & 1) + (c.fl >> 3 & 1); let heat = 0;
+      for (let k = 0; k < 4; k++) { const q = c.T[k], p = airOf(c.A[k], q); heat += c.fl >> k & 1 ? .5 : (q < 60 ? .95 + q / 1200 : q > 118 ? Math.max(.87, 1 - (q - 118) * .0026) : 1) * (p < 1.9 ? 1 - (1.9 - p) * .12 : p > 3.3 ? 1 - (p - 3.3) * .08 : 1); } heat *= .25;
+      const sp = Math.abs(vf), drift = !frozen && n.drift, amb = o.snow || kind >= 3 ? 8 : o.wet ? 18 : 30, load = c.airT < 0 ? 0.55 : 1, soft = kind >= 2 ? 1 - .02 * (S.stiff || 0) + .015 * (S.ride || 0) : 1, tail = S.tail || 0, aqua = kind === 1 && sp > 27 ? 1 - Math.min(.34, (sp - 27) * .013) * (S.tyre === 4 ? .35 : S.tyre === 6 ? .5 : 1) : 1, worn = o.game && this.phase === PHASE.PLAY ? 1 - Math.min(.13, (c.wear = (c.wear || 0) + (Math.abs(vl) > 2.5 ? Math.abs(vl) * dt * .0006 : 0) + sp * dt * .000012)) : 1, grip = S.grip * o.grip * SF.mu * soft * tyre * heat * load * aqua * worn * (1 + 0.00014 * S.aero * sp * sp), bite = Math.min(SF.bite * (snowy ? S.tyre === 6 && !S.tmix ? .95 : .5 : 1), 14) * Math.min(1.25, .55 + .45 * tyre); // sürətdə aşağı basma qüvvəsi
+      let a = 0, used = 0, spinT = 0, brk = 0; if (c.airT < 0) c.airT = Math.min(0, c.airT + dt); // ağır enişdən sonra təkərlər bir an tutmur
+      const gas = !alive ? (vf > .5 && th < 0 ? th : 0) : valve && th >= 0 ? 1 : th, top = S.top, rawGas = !alive ? 0 : this.phase === PHASE.COUNTDOWN ? (both ? 1 : n.th) : gas, hold = (n.drift || both) && this.phase !== PHASE.END && this.phase !== PHASE.FOUL;
+      // Sürətlər qutusu: avtomat özü dəyişir, mexanikada oyunçu
+      const up = n.up && !c.pu, dn = n.dn && !c.pd; c.pu = n.up ? 1 : 0; c.pd = n.dn ? 1 : 0; let r = sp / (GR[c.gear] * top);
+      if (n.man) {
+        if (up && c.gear < TOP && !frozen) { c.gear++; c.shiftT = BX.man / S.shift; this.emit('shift', c.p[0], c.p[1], c.p[2], c.gear, i); }
+        else if (c.gear > 0 && !dn && c.shiftT <= 0 && sp < GR[c.gear - 1] * top * .3) { c.gear--; c.shiftT = .06; } // dayananda qutu özü aşağı düşür: maşın sönmür
+        else if (dn && c.gear > 0 && !frozen) { if (sp < GR[c.gear - 1] * top * 1.08) { c.gear--; c.shiftT = BX.man * .8 / S.shift; this.emit('shift', c.p[0], c.p[1], c.p[2], -1 - c.gear, i); } else this.emit('grind', c.p[0], c.p[1], c.p[2], 1, i); }
+      } else {
+        // Avtomat: tam qazda yüksək dövrdə, yüngül qazda tez keçir; tam qaza basanda (kickdown) aşağı düşür ki, maşın dartsın
+        if (r > (gas > .85 ? .97 : .74) && c.gear < TOP && c.shiftT <= 0 && gas > 0) { c.gear++; c.shiftT = BX.auto / S.shift; this.emit('shift', c.p[0], c.p[1], c.p[2], c.gear, i); }
+        else if (c.gear > 0 && c.shiftT <= 0 && sp < GR[c.gear - 1] * top * (gas > .85 ? .8 : .52)) { c.gear--; c.shiftT = BX.auto * .4 / S.shift; if (sp > 6) this.emit('shift', c.p[0], c.p[1], c.p[2], -1 - c.gear, i); }
+      }
+      r = sp / (GR[c.gear] * top); if (c.shiftT > 0) c.shiftT -= dt;
+      // Turbo təzyiqi qazla və dövrlə yığılır, qaz buraxılanda klapan onu boşaldır
+      const bar = rawGas > 0 ? S.bar * Math.min(1, .25 + (c.wsp > .5 ? 1 : r) * 1.1) : 0; c.psi += (bar - c.psi) * Math.min(1, (bar > c.psi ? 3.4 : 9 - 8 * (S.al || 0)) * dt); if (S.over && alive && !frozen && gas > .85 && r > .5 && this.auth) { c.ov = (c.ov || 0) + dt * (S.over - 1.1); if (c.ov > 1.1) { c.ov = 0; c.hp = 0; c.calm = 0; this.emit('blow', c.p[0], c.p[1], c.p[2], 1, i); this.emit('broke', c.p[0], c.p[1], c.p[2], 1, i); } } // həddindən artıq gücləndirilmiş mühərrik tam qazda partlayır
+      const burn = hold && rawGas > .2 && sp < 4.5, trac = TRAC * Math.sqrt(S.acc) * grip * (1 + tail * (S.drive === 1 ? -.02 : S.drive ? .005 : .02)) * (sp < 13 ? D.start + (1 - D.start) * sp / 13 : 1) * (c.lc > 0 ? 1.4 : c.lc < 0 ? .55 : 1);
+      const press = !burn && gas !== 0 && vf * gas < -0.5 ? Math.abs(gas) : 0; c.bp = (c.bp || 0) + clamp(press - (c.bp || 0), -14 * dt, 6.5 * dt); // əyləcin təzyiqi: pedal basılandan sonra 0.15 saniyəyə yığılır
+      if (burn) { // probuksovka: əyləc və ya əl əyləci maşını saxlayır, çəkən təkərlər boşuna fırlanır (dörd çəkərdə hamısı, bir az zəif)
+        spinT = S.drive === 1 ? .8 : S.drive === 2 ? .85 : 1; a = -vf * 5; c.lc = this.phase === PHASE.PLAY ? 0 : c.lc;
+      }
+      else if (gas !== 0 && vf * gas < -0.5) { brk = 1; a = Math.sign(gas) * 37 * S.brake * grip * c.bp * fadeOf(c.B) * (sp < 3 ? .5 + sp / 6 : 1); /* dayanan anda yumşalır: maşın silkələnmir */ used = 0.5 / S.brake; if (S.noabs && th < -.8 && sp > 6 && gas < 0) { a *= .84; used = .95; c.wsp = 0; } } // əyləc; ABS söndürülübsə, tam basanda təkər bağlanır və maşın dönmür
       else if (gas > 0) {
-        // Ötürücü dəyişəndə dartı bir anlıq kəsilir
-        while (c.gear < 5 && sp > GEARS[c.gear] * S.top) { c.gear++; if (!valve) c.shiftT = 0.1; this.emit('shift', c.p[0], c.p[1], c.p[2], c.gear, i); }
-        a = gas * Math.min(PULL * S.acc * Math.min(1, grip + 0.15), POWER * S.acc / Math.max(sp, 1)) * (c.shiftT > 0 ? 0.35 : 1);
-        used = 0.25;
-      } else if (gas < 0) { if (sp < 14) a = gas * 13 * S.acc; }
-      else a = -Math.sign(vf) * Math.min(sp / dt, frozen ? 30 : 3.4); // mühərriklə əyləc və yuvarlanma
-      while (c.gear > 0 && sp < GEARS[c.gear - 1] * S.top * 0.78) c.gear--;
-      if (c.shiftT > 0) c.shiftT -= dt;
-      a += jet - Math.sign(vf) * DRAG * this.draft(c, i, gx, gz, sp) / (S.top * S.top) * vf * vf;
+        const weak = (c.hp < 40 ? .66 + c.hp * .0085 : 1) * (c.E > ENGT.hot ? Math.max(.6, 1 - (c.E - ENGT.hot) * .025) : 1), e = gas * POWER * S.acc * pullAt(S.tq, r) / GR[c.gear] * (S.pull || 1) * (.86 + .14 * c.psi / S.bar) * weak * (c.shiftT > 0 ? (valve ? Math.max(.7, BX.cut) : BX.cut) : 1);
+        a = Math.min(e, trac * gas); if (e > trac * 1.12 && !valve) { spinT = clamp((e / trac - 1.12) * (S.drive === 2 ? .3 : .75), 0, .8); a *= 1 - .08 * spinT; } // artıq güc təkəri fırladır
+        if (c.lc > 0 && sp < 20) spinT = Math.max(spinT, .95 * Math.min(1, c.lc * 1.5)); // güclü start: təkərlər tüstü ilə qopur
+        used = D.used * gas * (1 + spinT * .4);
+      } else if (gas < 0) { if (sp < 14) a = gas * 11 * S.acc * Math.min(1, grip + .1); }
+      else a = -Math.sign(vf) * Math.min(sp / dt, frozen ? 30 : 1.8 + 3 * Math.min(1, r)); // mühərriklə əyləc: aşağı ötürücüdə güclüdür
+      const kick = c.wsp; if (S.tc && !burn) spinT *= .25; c.wsp += (spinT - c.wsp) * Math.min(1,
+ (spinT > c.wsp ? 7 : 5) * dt); if (kick > .55 && !burn && gas > 0 && sp < 5 && c.lc <= 0 && this.phase === PHASE.PLAY) { c.lc = 1.1; this.emit('launch', c.p[0], c.p[1], c.p[2], 3, i); } // əyləc buraxılan an maşın təkər fırlada-fırlada qopur
+      this.tyres(c, i, dt, S, kind, amb, sp, st, used, brk, drift); this.heat(c, dt, amb, sp, a, brk, drift, burn, gas, r); if (!alive) a -= Math.sign(vf) * Math.min(3.5, sp / dt); // sönmüş mühərrik maşını saxlayır
+      if (flat && sp > .5) a -= Math.sign(vf) * (flat * (1.5 + sp * .15) + ((c.off & 1) + (c.off >> 1 & 1) + (c.off >> 2 & 1) + (c.off >> 3 & 1)) * (2 + sp * .1)); // disk və çılpaq ox yolu qazır: maşın ağır gedir
+      a += (hold && sp < 4.5 ? jet * .15 : jet) - Math.sign(vf) * DRAG * this.draft(c, i, gx, gz, sp) / (top * top) * vf * vf;
+      if (sp > .5) a -= Math.sign(vf) * (SF.roll + (sp > 8 ? (sp - 8) * SF.sink * 1.6 : 0) + (snowy ? .4 : 0)) * (1 - .14 * (S.ride || 0)); // qum, dərin qar və şum sürəti yeyir
+      if (!drift) a -= Math.sign(vf) * Math.abs(st) * Math.min(sp, 40) * 0.085; // tam sükanda ön təkərlər sürəti azaldır, döngə daralır
       vf += a * dt;
       // Yan sürüşmə: təkərin tutuşu məhduddur, həddi keçəndə maşın sürüşür
-      const lim = (drift ? 11 : 40 * (1 - used * 0.35)) * grip;
-      const dv = clamp(vl * (1 - Math.exp(-(drift ? 3 : 14) * dt)), -lim * dt, lim * dt);
+      const lim = (drift ? 11 / D.drift : 38 * D.lim * (1 - used * 0.3)) * grip;
+      const dv = clamp(vl * (1 - Math.exp(-(drift ? 3 : bite) * dt)), -lim * dt, lim * dt);
       vl -= dv; c.slip = vl;
-      let yr = st * 0.2 * vf / (1 + sp * 0.03);
-      if (drift) yr *= 1.55; else { const m = 40 * grip * 1.06 / Math.max(sp, 1); yr = clamp(yr, -m, m); }
+      let yr = st * 0.2 * S.turn * (1 + .02 * tail) * D.turn * (1 - D.push * Math.max(0, gas) * Math.min(1, sp / 30)) * vf / (1 + sp * 0.03);
+      if (burn && this.phase === PHASE.PLAY) yr = st * (S.drive ? .5 : 1.9) * c.wsp; // yerində fırlanma
+      else if (drift) yr *= 1.55 * D.drift * (1 + .05 * tail); else { if (c.fl & 3) yr += ((c.fl & 1) - (c.fl >> 1 & 1)) * Math.min(sp, 26) * .015; if (c.off) yr += ((c.off & 1) - (c.off >> 1 & 1) + ((c.off >> 2 & 1) - (c.off >> 3 & 1)) * .6) * Math.min(sp, 22) * .02; if (flat) yr += Math.sin(this.tick * .5 + i) * Math.min(sp, 18) * .004 * flat; if (c.dl + c.dR > .5) yr += (c.dl - c.dR) * Math.min(sp, 30) * .004; /* boş təkər və əyilmiş asqı sükanı öz tərəfinə çəkir */ const m = lim * (kind >= 3 ? 1.25 : 1) * 0.97 / Math.max(sp, 1); yr = clamp(yr, -m, m); } // sürüşkən yolda burun dönür, gövdə isə düz sürüşür
       yr = clamp(yr, -3.9, 3.9);
-      c.w[1] += (yr - c.w[1]) * Math.min(1, 11 / S.mass * dt);
+      c.w[1] += (yr - c.w[1]) * Math.min(1, (kind >= 3 ? 7 : 11) / (1 + Math.max(0, sp - 34) * .03) / S.mass * dt);
+      if (alive && c.hp < 40 && c.calm > 5) c.hp = Math.min(40, c.hp + 1.5 * dt); c.calm += dt;
       c.w[0] = c.w[2] = 0;
       v[0] = gx * vf + lx * vl; v[2] = gz * vf + lz * vl;
       spin(c.q, 0, c.w[1], 0, dt);
       upright(c.q, 1 - Math.exp(-14 * dt));
-      if (press) { // hidravlik asqı: ağır maşın bir az alçaq qalxır, fırlanma və qazın burnu qaldırması havada davam edir
+      if (c.buf > 0) { c.buf = 0; // hidravlik asqı: ağır maşın bir az alçaq qalxır, fırlanma və qazın burnu qaldırması havada davam edir
         v[1] = 8.4 / Math.sqrt(Math.sqrt(S.mass)); const up = -0.3 * Math.max(0, gas) - (valve ? 0.25 : 0); c.w[0] = lx * up; c.w[2] = lz * up; c.ground = 0; c.jumpT = 0.2; c.canFlip = 1; c.airT = 0; this.emit('jump', c.p[0], c.p[1], c.p[2], 1, i); }
     } else {
       c.airT += dt; c.slip = 0;
       if (c.jumpT > 0) { c.jumpT -= dt; if (jump) v[1] += 14 * dt; else c.jumpT = 0; }
       if (jet) { const j = jet * 0.95; v[0] += fx * j * dt; v[1] += fy * j * dt; v[2] += fz * j * dt; }
+      const h = c.p[1] - CAR.rest, soon = v[1] < -1 && h < -v[1] * 0.38; // yerə az qalıb
       if (c.flipT > 0) {
-        c.flipT -= dt; if (c.flipT <= 0) c.w[0] = c.w[1] = c.w[2] = 0;
-      } else if (press && c.canFlip && c.airT < 1.6) {
-        c.canFlip = 0;
+        c.flipT -= dt; if (c.flipT <= 0) { c.flipT = 0; c.w[0] *= 0.12; c.w[1] *= 0.12; c.w[2] *= 0.12; }
+      } else if (press && c.canFlip && c.airT < 1.6 && !(v[1] < -2 && h < 0.7)) {
+        c.canFlip = 0; c.buf = 0;
         if (Math.abs(th) + Math.abs(st) > 0.3) {
-          const yl = 1 / (Math.hypot(fx, fz) || 1), gx = fx * yl, gz = fz * yl, lx = gz, lz = -gx, l = Math.hypot(th, st), a = th / l, b = st / l;
-          v[0] += (gx * a + lx * b) * 12; v[2] += (gz * a + lz * b) * 12;
-          v[1] = Math.max(0, v[1]) + 2.2;
+          const yl = 1 / (Math.hypot(fx, fz) || 1), gx = fx * yl, gz = fz * yl, lx = gz, lz = -gx, l = Math.hypot(th, st), a = th / l, b = st / l, dx = gx * a + lx * b, dz = gz * a + lz * b, was = Math.max(0, v[0] * dx + v[2] * dz), push = 12 * (1 - 0.45 * Math.min(1, was / 45)); // sürətli maşına təkan az əlavə edir
+          v[0] += dx * push; v[2] += dz * push;
+          v[1] = Math.max(0, v[1]) + 2.6 + Math.max(0, 1 - h) * 1.6; // alçaqda başlanan salto yerə ilişmir
           const r = Math.PI * 2 / FLIP_TIME;
           c.w[0] = (lx * a - gx * b) * r; c.w[1] = 0; c.w[2] = (lz * a - gz * b) * r; c.flipT = FLIP_TIME;
         } else v[1] = Math.max(v[1], 0) + 8;
         this.emit('jump', c.p[0], c.p[1], c.p[2], 1.4, i);
       } else {
-        const roll = clamp((n.roll || 0) + (n.drift ? st : 0), -1, 1), yaw = n.drift ? 0 : st;
-        const k = 1 - Math.exp(-(th || st || roll ? 6.5 : 1.8) * dt), a = th * 2.7, b = yaw * 2.4, d = -roll * 4;
+        const roll = clamp((n.roll || 0) + (n.drift ? st : 0), -1, 1), yaw = n.drift ? 0 : st, tilt = frozen ? 0 : clamp((c.airT - 0.12) * 5, 0, 1);
+        const k = 1 - Math.exp(-(th || st || roll ? 6.5 : 1.8) * dt), a = th * 2.7 * tilt, b = yaw * 2.4, d = -roll * 4;
         for (let j = 0; j < 3; j++) c.w[j] += (M[j] * a + M[3 + j] * b + M[6 + j] * d - c.w[j]) * k;
+        // Oyunçu maşını əymirsə, o özü düzəlir; yerə az qalanda həmişə təkərlər aşağı baxır
+        if (soon) { upright(c.q, 1 - Math.exp(-9 * dt)); const q = Math.exp(-10 * dt); c.w[0] *= q; c.w[2] *= q; } else if (!roll && (Math.abs(th) < 0.2 || c.airT < 0)) upright(c.q, 1 - Math.exp(-2.4 * dt));
       }
       spin(c.q, c.w[0], c.w[1], c.w[2], dt);
       v[1] -= GRAV * o.grav * dt;
@@ -257,15 +399,17 @@ export class World {
     }
 
     const s = Math.hypot(v[0], v[1], v[2]);
-    if (s > 60) { const k = 60 / s; v[0] *= k; v[1] *= k; v[2] *= k; }
+    if (s > 96) { const k = 96 / s; v[0] *= k; v[1] *= k; v[2] *= k; }
     c.p[0] += v[0] * dt; c.p[1] += v[1] * dt; c.p[2] += v[2] * dt;
 
     mat(c.q);
     const ext = Math.abs(M[1]) * CAR.hx + Math.abs(M[4]) * CAR.hy + Math.abs(M[7]) * CAR.hz, low = c.p[1] - ext - CAR.clear;
+    if (low < 0 && v[1] > 1) c.p[1] -= low; // qalxanda da kuzov yerə girmir
     if (low < 0.02 && v[1] <= 1) {
       if (!c.ground && v[1] < -4) this.emit('land', c.p[0], 0, c.p[2], -v[1], i);
       if (low < 0) c.p[1] -= low;
-      if (M[4] > 0.9 && c.p[1] < CAR.rest + 0.38) {
+      if (c.flipT > 0.12 && M[4] < 0.9) { v[1] = Math.max(1.6, -v[1] * 0.25); // salto yarımçıq kəsilmir: maşın yumbalanıb davam edir
+      } else if (M[4] > 0.9 && c.p[1] < CAR.rest + 0.38) {
         if (!c.ground) { c.ground = 1; c.flipT = 0; c.canFlip = 0; c.airT = 0; if (v[1] < -7) { const f = 1 - Math.min(0.09, (-v[1] - 7) * 0.008); v[0] *= f; v[2] *= f; c.airT = -Math.min(0.28, (-v[1] - 7) * 0.025); } }
         v[1] = 0;
       } else {
@@ -285,7 +429,7 @@ export class World {
   }
 
   // Maşının 4 küncü divarlara və qapıya qarşı
-  carArena(c) {
+  carArena(c, i) {
     if (c.dead > 0) return;
     const { L, GW, GD, GH, H } = ARENA;
     if (c.p[1] > H - 1) { c.p[1] = H - 1; if (c.v[1] > 0) c.v[1] = 0; }
@@ -296,7 +440,7 @@ export class World {
       const rx = M[0] * sx + M[6] * sz, ry = M[1] * sx + M[7] * sz, rz = M[2] * sx + M[8] * sz;
       const x = c.p[0] + rx, y = c.p[1] + ry, z = c.p[2] + rz, az = Math.abs(z);
       let nx = 0, nz = 0, d = 0;
-      if (az > L && (inMouth(x, y) || Math.abs(c.p[2]) > L - 0.5)) {
+      if (GW && az > L && (inMouth(x, y) || Math.abs(c.p[2]) > L - 0.5)) {
         const side = Math.abs(x) - GW, back = az - (L + GD);
         if (side > 0) { d = side; nx = Math.sign(x); }
         if (back > d) { d = back; nx = 0; nz = Math.sign(z); }
@@ -306,14 +450,34 @@ export class World {
       c.p[0] -= nx * d; c.p[2] -= nz * d;
       const vn = c.v[0] * nx + c.v[2] * nz;
       if (vn > 0) {
-        if (vn > 7) this.emit('wall', x, y, z, vn, -1);
-        c.v[0] -= nx * vn * 1.2; c.v[2] -= nz * vn * 1.2;
-        const f = Math.min(0.12, vn * 0.006); c.v[0] *= 1 - f; c.v[2] *= 1 - f; // metal sürtünməsi
+        if (vn > 7) { this.emit('wall', x, y, z, vn, i); this.hurt(c, i, nx, nz, vn); }
+        const e = vn > 4 ? 1.2 : 1; c.v[0] -= nx * vn * e; c.v[2] -= nz * vn * e;
+        if (vn > 2.5) { const f = Math.min(0.12, vn * 0.006); c.v[0] *= 1 - f; c.v[2] *= 1 - f; } // metal sürtünməsi; əyri divar boyu sürüşəndə sürət udulmur
       }
       // Divara sürtünəndə burun divar boyu dönür
       const t = clamp(-(rz * nx - rx * nz) * 0.05, -0.05, 0.05) * Math.min(1, d * 6 + Math.max(0, vn) * 0.1);
       spin(c.q, 0, t, 0, 1);
     }
+  }
+
+  // Açıq xəritənin maneələri: maşın iki dairə kimi götürülür (ön və arxa), qutu və dairələrə dəyir. Tramplin sürətli maşını havaya qaldırır
+  carLand(c, i) {
+    if (c.dead > 0) return; const land = ARENA.land; mat(c.q); const fx = M[6], fz = M[8];
+    for (const s of [1.15, -1.15]) {
+      const x = c.p[0] + fx * s, z = c.p[2] + fz * s;
+      for (const o of land.near(x, z)) {
+        if (o.gone > this.tick || c.p[1] - .5 > o.h) continue; let nx, nz, d; const dx = x - o.x, dz = z - o.z;
+        if (o.r) { const l = Math.hypot(dx, dz) || 1e-4; d = o.r + 1.05 - l; nx = dx / l; nz = dz / l; }
+        else { const u = dx * o.c - dz * o.s, v = dx * o.s + dz * o.c, cu = clamp(u, -o.w, o.w), cv = clamp(v, -o.l, o.l); let p = u - cu, q = v - cv, l = Math.hypot(p, q); if (l < 1e-5) { const a = o.w - Math.abs(u), b = o.l - Math.abs(v); if (a < b) { p = Math.sign(u) || 1; q = 0; d = a + 1.05; } else { p = 0; q = Math.sign(v) || 1; d = b + 1.05; } } else { d = 1.05 - l; p /= l; q /= l; } nx = p * o.c + q * o.s; nz = q * o.c - p * o.s; }
+        if (d <= 0) continue;
+        if (o.light && Math.hypot(c.v[0], c.v[2]) > 2.5) { this.knock(c, i, o); continue; } // yüngül əşya uçub gedir, maşın yalnız bir az yavaşlayır
+        c.p[0] += nx * d; c.p[2] += nz * d; const vn = -(c.v[0] * nx + c.v[2] * nz); if (vn <= 0) continue; this.hurt(c, i, -nx, -nz, vn);
+        if (vn > 6) this.emit('wall', x - nx, c.p[1], z - nz, vn, i); const e = vn > 4 ? 1.25 : 1; c.v[0] += nx * vn * e; c.v[2] += nz * vn * e; const f = 1 - Math.min(.14, vn * .006); c.v[0] *= f; c.v[2] *= f;
+        c.w[1] = clamp(c.w[1] + (fz * nx - fx * nz) * Math.sign(s) * Math.min(vn, 14) * .16, -4, 4);
+      }
+    }
+    for (const m of this.movers) this.carMover(c, i, m);
+    if (c.ground) for (const r of land.ramps) { const dx = c.p[0] - r.x, dz = c.p[2] - r.z; if (dx * dx + dz * dz > 40) continue; const u = dx * r.c - dz * r.s, v = dx * r.s + dz * r.c, vf = c.v[0] * r.s + c.v[2] * r.c; if (Math.abs(u) < 3.4 && v > -3.2 && v < 2 && vf > 9) { c.v[1] = Math.min(15, vf * .36); c.ground = 0; c.canFlip = 1; c.airT = -1.6; c.jumpT = 0; c.p[1] += .25; const k = -.45; c.w[0] = r.c * k; c.w[2] = -r.s * k; this.emit('ramp', c.p[0], c.p[1], c.p[2], vf, i); break; } }
   }
 
   carCar(a, b, ia, ib) {
@@ -331,29 +495,31 @@ export class World {
     }
     if (!best) return;
     if (a.ground && b.ground) { ny = 0; const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l; }
+    if (ny > 0.6 && !b.ground) { b.canFlip = 1; b.airT = Math.min(b.airT, 0.3); } else if (ny < -0.6 && !a.ground) { a.canFlip = 1; a.airT = Math.min(a.airT, 0.3); }
     const ma = a.stat.mass, mb = b.stat.mass, ka = mb / (ma + mb), kb = 1 - ka;
     a.p[0] -= nx * best * ka; a.p[1] -= ny * best * ka; a.p[2] -= nz * best * ka;
     b.p[0] += nx * best * kb; b.p[1] += ny * best * kb; b.p[2] += nz * best * kb;
     const vn = (a.v[0] - b.v[0]) * nx + (a.v[1] - b.v[1]) * ny + (a.v[2] - b.v[2]) * nz;
     if (vn <= 0) return;
     // Səsdən sürətli zərbə: rəqib partlayır
-    if (this.opt.demo && (ia & 1) !== (ib & 1) && this.phase === PHASE.PLAY && vn > Math.min(24, this.opt.fast * .55)) {
+    if (this.opt.demo && (this.opt.ffa || (ia & 1) !== (ib & 1)) && this.phase === PHASE.PLAY && vn > Math.min(24, this.opt.fast * .55)) {
       const va = Math.hypot(a.v[0], a.v[1], a.v[2]), vb = Math.hypot(b.v[0], b.v[1], b.v[2]);
-      if (Math.max(va, vb) > this.opt.fast) { const w = va > vb; this.blow(w ? b : a, w ? ib : ia, w ? ia : ib); return; }
+      if (Math.max(va, vb) > this.opt.fast) { const w = va > vb; this.judge(w ? ia : ib, w ? ib : ia, vn); this.blow(w ? b : a, w ? ib : ia, w ? ia : ib); return; }
     }
+    { const pa = a.v[0] * nx + a.v[2] * nz, pb = -(b.v[0] * nx + b.v[2] * nz); if (vn > 12 && Math.abs(pa - pb) > 7) this.judge(pa > pb ? ia : ib, pa > pb ? ib : ia, vn); this.hurt(a, ia, nx, nz, vn, pa > pb ? .6 : .9); this.hurt(b, ib, -nx, -nz, vn, pa > pb ? .9 : .6); }
     const J = vn * 1.35, I = 1.6;
     a.v[0] -= nx * J * ka; a.v[1] -= ny * J * ka; a.v[2] -= nz * J * ka;
     b.v[0] += nx * J * kb; b.v[1] += ny * J * kb; b.v[2] += nz * J * kb;
     // Mərkəzdən kənar zərbə maşını fırladır
     a.w[1] = clamp(a.w[1] - (az * sa * nx - ax * sa * nz) * J * ka / I * 0.5, -7, 7);
     b.w[1] = clamp(b.w[1] + (bz * sb * nx - bx * sb * nz) * J * kb / I * 0.5, -7, 7);
-    if (vn > 9) { if (a.ground) { a.v[1] = 2.2; a.ground = 0; } if (b.ground) { b.v[1] = 2.2; b.ground = 0; } }
+    if (vn > 9) { if (a.ground) { a.v[1] = 2.2; a.ground = 0; a.canFlip = 1; a.airT = 0; } if (b.ground) { b.v[1] = 2.2; b.ground = 0; b.canFlip = 1; b.airT = 0; } }
     if (vn > 3) this.emit('crash', (a.p[0] + b.p[0]) / 2, (a.p[1] + b.p[1]) / 2, (a.p[2] + b.p[2]) / 2, vn, -1);
   }
   blow(c, i, by) {
     if (!this.auth) return;
     this.emit('demo', c.p[0], c.p[1], c.p[2], 20, i); this.award(by, 'demos', 25);
-    c.dead = 2.5; c.v = [0, 0, 0]; c.boosting = 0; c.spool = 0;
+    c.dead = 2.5; c.wreck = 1; c.v = [0, 0, 0]; c.boosting = 0; c.spool = 0;
   }
 
   stepBall(dt) {
@@ -505,47 +671,50 @@ export class World {
       for (let i = 0; i < this.n; i++) {
         const c = this.cars[i];
         if (c.boost >= 100 || c.dead > 0 || c.p[1] > 2.2 || (c.p[0] - x) ** 2 + (c.p[2] - z) ** 2 > r * r) continue;
-        c.boost = Math.min(100, c.boost + (big ? 100 : 14)); this.pads[k] = big ? 9 : 4;
+        c.boost = Math.min(100, c.boost + (big ? 100 : 12)); if (big) c.dry = 0; this.pads[k] = big ? 11 : 6;
         this.emit('pad', x, 0.4, z, big ? 2 : 1, i); break;
       }
     }
   }
 
   // Bütün vəziyyət bir Float32Array-ə yazılır (şəbəkə üçün)
-  get size() { return 19 + this.n * 26 + PADS.length; }
+  get size() { return 26 + this.n * (24 + CAR_FIELDS.length) + PADS.length; }
   write(o, k = 0) {
     o[k++] = this.tick; o[k++] = this.phase; o[k++] = this.phaseT; o[k++] = this.time;
-    o[k++] = this.score[0]; o[k++] = this.score[1]; o[k++] = this.golden; o[k++] = this.scorer; o[k++] = this.lastTouch; o[k++] = this.goalBy ?? -1;
+    o[k++] = this.score[0]; o[k++] = this.score[1]; o[k++] = this.golden; o[k++] = this.scorer; o[k++] = this.lastTouch; o[k++] = this.goalBy ?? -1; const F = this.foul; o[k++] = F ? 1 : 0; for (const q of FOUL_FIELDS) o[k++] = F ? F[q] : 0;
     const b = this.ball;
     for (let j = 0; j < 3; j++) { o[k++] = b.p[j]; o[k++] = b.v[j]; o[k++] = b.w[j]; }
     for (const c of this.cars) {
       for (let j = 0; j < 3; j++) { o[k++] = c.p[j]; o[k++] = c.v[j]; o[k++] = c.w[j]; }
       for (let j = 0; j < 4; j++) o[k++] = c.q[j];
       for (const f of CAR_FIELDS) o[k++] = c[f];
+      for (const j of [0, 2]) { o[k++] = Math.round((c.T[j] + 10) * 8) + 2048 * Math.round((c.T[j + 1] + 10) * 8); o[k++] = Math.round(c.A[j] * 1000) + 4096 * Math.round(c.A[j + 1] * 1000); } o[k++] = c.fl | (c.in.bk ? 256 : 0) | c.off << 9; for (const j of [0, 2]) o[k++] = Math.round(c.B[j] + 10) + 1024 * Math.round(c.B[j + 1] + 10);
       const n = c.in;
-      o[k++] = c.ground | c.canFlip << 1 | c.prevJump << 2 | c.boosting << 3 | (n.jump ? 16 : 0) | (n.boost ? 32 : 0) | (n.drift ? 64 : 0) | (n.reset ? 128 : 0) | (Math.round(n.roll) + 1) << 8;
-      o[k++] = n.th; o[k++] = n.st; o[k++] = 0;
+      o[k++] = c.ground | c.canFlip << 1 | c.prevJump << 2 | c.boosting << 3 | (n.jump ? 16 : 0) | (n.boost ? 32 : 0) | (n.drift ? 64 : 0) | (n.reset ? 128 : 0) | (Math.round(n.roll) + 1) << 8 | c.dry << 10 | (n.up ? 2048 : 0) | (n.dn ? 4096 : 0) | (n.man ? 8192 : 0) | c.pu << 14 | c.pd << 15;
+      o[k++] = n.th; o[k++] = n.st; o[k++] = c.lc;
     }
     for (let j = 0; j < this.pads.length; j++) o[k++] = this.pads[j];
     return k;
   }
   read(o, k = 0) {
     this.tick = o[k++]; this.phase = o[k++]; this.phaseT = o[k++]; this.time = o[k++];
-    this.score[0] = o[k++]; this.score[1] = o[k++]; this.golden = o[k++]; this.scorer = o[k++]; this.lastTouch = o[k++]; this.goalBy = o[k++];
+    this.score[0] = o[k++]; this.score[1] = o[k++]; this.golden = o[k++]; this.scorer = o[k++]; this.lastTouch = o[k++]; this.goalBy = o[k++]; if (o[k++]) { const F = {}; for (const q of FOUL_FIELDS) F[q] = o[k++]; this.foul = F; } else { this.foul = null; k += FOUL_FIELDS.length; }
     const b = this.ball;
     for (let j = 0; j < 3; j++) { b.p[j] = o[k++]; b.v[j] = o[k++]; b.w[j] = o[k++]; }
     for (const c of this.cars) {
       for (let j = 0; j < 3; j++) { c.p[j] = o[k++]; c.v[j] = o[k++]; c.w[j] = o[k++]; }
       for (let j = 0; j < 4; j++) c.q[j] = o[k++];
       for (const f of CAR_FIELDS) c[f] = o[k++];
+      for (const j of [0, 2]) { const t = o[k++], a = o[k++]; c.T[j] = t % 2048 / 8 - 10; c.T[j + 1] = Math.floor(t / 2048) / 8 - 10; c.A[j] = a % 4096 / 1000; c.A[j + 1] = Math.floor(a / 4096) / 1000; } { const f = o[k++]; c.fl = f & 255; c.in.bk = f >> 8 & 1; c.off = f >> 9 & 15; } for (const j of [0, 2]) { const q = o[k++]; c.B[j] = q % 1024 - 10; c.B[j + 1] = Math.floor(q / 1024) - 10; }
       const m = o[k++], n = c.in;
-      c.ground = m & 1; c.canFlip = m >> 1 & 1; c.prevJump = m >> 2 & 1; c.boosting = m >> 3 & 1;
+      c.ground = m & 1; c.canFlip = m >> 1 & 1; c.prevJump = m >> 2 & 1; c.boosting = m >> 3 & 1; c.dry = m >> 10 & 1; n.up = m >> 11 & 1; n.dn = m >> 12 & 1; n.man = m >> 13 & 1; c.pu = m >> 14 & 1; c.pd = m >> 15 & 1;
       n.jump = m >> 4 & 1; n.boost = m >> 5 & 1; n.drift = m >> 6 & 1; n.reset = m >> 7 & 1; n.roll = (m >> 8 & 3) - 1;
-      n.th = o[k++]; n.st = o[k++]; k++;
+      n.th = o[k++]; n.st = o[k++]; c.lc = o[k++];
     }
     for (let j = 0; j < this.pads.length; j++) this.pads[j] = o[k++];
     return k;
   }
 }
 const contactOut = { nx: 0, ny: 0, nz: 0, rx: 0, ry: 0, rz: 0, pen: 0 };
-const CAR_FIELDS = ['boost', 'jumpT', 'flipT', 'airT', 'spool', 'slip', 'gear', 'shiftT', 'dead'];
+const CAR_FIELDS = ['buf', 'boost', 'jumpT', 'flipT', 'airT', 'spool', 'slip', 'gear', 'shiftT', 'dead', 'wsp', 'fix', 'psi',
+ 'hp', 'df', 'dr', 'dl', 'dR', 'cards', 'E', 'rst'], ZONES = ['df', 'dr', 'dl', 'dR'], FOUL_FIELDS = ['by', 'on', 'kind', 'pen', 'x', 'z'];

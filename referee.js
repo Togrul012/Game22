@@ -1,0 +1,29 @@
+// Hakim maşını: qayda pozulanda meydana girir, bayraq qaldırır, VAR ekranına baxır və kart göstərir. Yalnız görünüşdür, qərarı physics.js verir.
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { ARENA, CAR, FOUL_TIME } from './physics.js';
+import { CarView } from './car.js';
+import { MODELS, GLOWS, cleanLook } from './data.js';
+
+const PI = Math.PI, tint = (g, hex) => { const q = g.index ? g.toNonIndexed() : g, n = q.attributes.position.count, a = new Float32Array(n * 3), c = new THREE.Color(hex); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); q.setAttribute('color', new THREE.BufferAttribute(a, 3)); return q; };
+const kit = P => mergeGeometries(P.map(([g, c]) => tint(g, c))), bx = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z), ease = k => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
+export class Referee {
+  constructor(scene, tier) {
+    this.scene = scene; this.root = new THREE.Group(); this.car = new THREE.Group(); const M = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }); this.M = M; this.root.add(this.car); scene.add(this.root);
+    // Hakim oyunun öz patrul modelidir: ağ-qara damalı kuzov, sarı işıq, sayrışan mayak
+    this.view = new CarView(1, cleanLook({ m: MODELS.findIndex(m => m.name === 'Patrul'), p: 2, a: 1, d: 5, g: GLOWS.findIndex(g => g[1] === 0xffc400 || /[Ss]arı/.test(g[0])), j: 5, u: 1 }), tier).addTo(scene); this.view.root.visible = this.view.ground.visible = false; this.st = { v: [0, 0, 0], w: [0, 0, 0], ground: 1, in: { th: 0, st: 0 }, stat: { drive: 0 }, spool: 0, wsp: 0 }; this.pos = new THREE.Vector3(); this.last = 0;
+    this.arm = new THREE.Group(); this.arm.position.set(.5, 1.5, -.5); this.arm.add(new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, 2.5, 8).translate(0, 1.25, 0), new THREE.MeshLambertMaterial({ color: 0xd8dde2 }))); this.flag = new THREE.Mesh(new THREE.PlaneGeometry(1.35, .85, 6, 1).translate(.68, 2.05, 0), new THREE.MeshBasicMaterial({ color: 0xffd23c, side: THREE.DoubleSide })); this.card = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.5, .06).translate(0, 3.1, 0), new THREE.MeshBasicMaterial({ color: 0xffd21f })); this.arm.add(this.flag, this.card); this.car.add(this.arm);
+    // VAR məntəqəsi: günlük, dirək və ekran
+    this.cv = document.createElement('canvas'); this.cv.width = 256; this.cv.height = 144; this.tex = new THREE.CanvasTexture(this.cv); this.tex.colorSpace = THREE.SRGBColorSpace; this.box = new THREE.Group(); const frame = new THREE.Mesh(kit([[bx(.18, 2.2, .18, 0, 1.1, 0), 0x2a3038], [bx(1.3, .12, .9, 0, .06, 0), 0x2a3038], [bx(3, 1.8, .16, 0, 2.5, 0), 0x12161c], [bx(4, .12, 2.6, 0, 4.2, .5), 0x0b4dff], [bx(.12, 4.2, .12, -1.9, 2.1, -.7), 0x8b929b], [bx(.12, 4.2, .12, 1.9, 2.1, -.7), 0x8b929b]]), M), scr = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 1.6).translate(0, 2.5, .1), new THREE.MeshBasicMaterial({ map: this.tex })); this.box.add(frame, scr); this.root.add(this.box); this.root.visible = false; this.key = '';
+  }
+  screen(txt, col, f) { const k = txt + (f | 0); if (k === this.key) return; this.key = k; const c = this.cv.getContext('2d'); c.fillStyle = '#0b3a1e'; c.fillRect(0, 0, 256, 144); c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 3; c.strokeRect(12, 12, 232, 120); const x = 60 + (f * 9) % 120; c.fillStyle = '#2f7bff'; c.fillRect(x, 60, 26, 14); c.fillStyle = '#ff6a1c'; c.fillRect(150 + (x > 124 ? x - 124 : 0), 66, 26, 14); c.fillStyle = col; c.fillRect(0, 0, 92, 40); c.fillStyle = '#fff'; c.font = '800 30px "Barlow Condensed", Arial, sans-serif'; c.textBaseline = 'middle'; c.fillText(txt, 14, 22); this.tex.needsUpdate = true; }
+  // t: pozuntudan keçən saniyə. Mərhələlər: gəlir, bayraq, VAR, qərar, kart
+  update(F, left, time) {
+    const V = this.view; if (!F) { if (this.root.visible) this.root.visible = V.root.visible = V.ground.visible = false; this.last = time; return ''; } const t = FOUL_TIME - left, W = ARENA.W, side = F.x >= 0 ? 1 : -1, bx0 = side * (W - 3.2), bz = Math.max(-ARENA.L + 30, Math.min(ARENA.L - 30, F.z)), c = this.car, sx = F.x + side * 6.4, sz = F.z + 3.4; this.root.visible = true; this.box.position.set(bx0, 0, bz); this.box.rotation.y = side > 0 ? -PI / 2 : PI / 2;
+    const A = [side * (W - 4), Math.max(-ARENA.L + 14, F.z - 26)], B = [sx, sz], C = [bx0 - side * 6.2, bz], go = (a, b, k) => { const e = ease(k); c.position.set(a[0] + (b[0] - a[0]) * e, 0, a[1] + (b[1] - a[1]) * e); if (k > 0 && k < 1) c.rotation.y = Math.atan2(b[0] - a[0], b[1] - a[1]); }; let st = 'come', arm = 0;
+    if (t < 1.3) go(A, B, t / 1.3); else if (t < 2.4) { go(A, B, 1); st = 'flag'; arm = ease((t - 1.3) * 3); } else if (t < 3.3) go(B, C, (t - 2.4) / .9); else if (t < 5) { go(B, C, 1); c.rotation.y = side > 0 ? PI / 2 : -PI / 2; st = 'var'; } else if (t < 5.8) { go(C, B, (t - 5) / .8); st = 'back'; } else { go(C, B, 1); st = 'card'; arm = ease((t - 5.8) * 4); }
+    { const dt = Math.min(.05, Math.max(0, time - this.last)), n = this.st; this.last = time; if (dt > 0) { n.v[0] = (c.position.x - this.pos.x) / dt; n.v[2] = (c.position.z - this.pos.z) / dt; if (Math.hypot(n.v[0], n.v[2]) > 90) n.v[0] = n.v[2] = 0; } this.pos.set(c.position.x, CAR.rest, c.position.z); V.root.visible = true; V.update(n, this.pos, c.quaternion, dt, time); }
+    this.arm.visible = st === 'flag' || st === 'card'; this.arm.rotation.z = -1.7 * (1 - arm); this.flag.visible = st === 'flag'; this.card.visible = st === 'card'; this.flag.rotation.y = Math.sin(time * 9) * .5; this.card.material.color.set(F.kind === 2 ? 0xe01822 : 0xffd21f); this.screen('VAR', '#0b4dff', time * 4); return st;
+  }
+  dispose() { this.view.dispose(); this.root.removeFromParent(); this.root.traverse(o => { o.geometry?.dispose(); o.material?.dispose?.(); }); this.tex.dispose(); }
+}

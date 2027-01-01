@@ -1,0 +1,40 @@
+// Cihazı tanıma: videokartın adından ailə və nisbi güc, kiçik ölçü ilə prosessorun sürəti. Buradan ilk keyfiyyət pilləsi, piksel həddi,
+// kənar hamarlaması, axının sıxlığı və səslərin sayı çıxır. Sonra kadr vaxtı onsuz da ölçülür və düzəliş verilir.
+// Güc: Adreno 740 = 100. Mali üçün: bir nüvənin gücü × nüvə sayı (MC, MP yazılmayıbsa, tipik say)
+const ADRENO = { 840: 190, 830: 160, 829: 95, 825: 85, 820: 75, 810: 45, 750: 130, 740: 100, 735: 85, 732: 45, 730: 75, 725: 70, 722: 40, 720: 38, 710: 26, 702: 6, 690: 55, 685: 42, 680: 45, 675: 38, 660: 52, 650: 42, 644: 28, 643: 27, 642: 26, 640: 33, 630: 26, 620: 16, 619: 13, 618: 12, 616: 11, 615: 10, 613: 9, 612: 8, 610: 7, 540: 20, 530: 15, 512: 7, 510: 5.5, 509: 5.5, 508: 5, 506: 4, 505: 3.2, 504: 3, 430: 8, 420: 5, 418: 4, 405: 2 };
+const MALI = { G31: [.9, 2], G51: [1.1, 4], G52: [2, 2], G57: [3, 2], G68: [4, 4], G71: [1.6, 8], G72: [2, 9], G76: [3.6, 10], G77: [4.4, 9], G78: [3.7, 14], G310: [2.6, 2], G510: [4.5, 4], G610: [5.6, 4], G615: [6.4, 4], G620: [7, 4], G625: [7.5, 4], G710: [5.8, 10], G715: [7.6, 7], G720: [9, 8], G725: [11, 10], G925: [12, 12], T880: [1.2, 4], T860: [.9, 2], T830: [.8, 2], T820: [.8, 1], T760: [.9, 4], T720: [.6, 2], T628: [.7, 4], T624: [.7, 4], T604: [.6, 4] };
+const PVR = [[/DXT-48|DXT/, 72], [/CXT|CXTP/, 40], [/BXS-8|BXM-8/, 9], [/BXM|BXS|BXE/, 5], [/GM94|GM9/, 10], [/GT7[6-9]|GT8/, 10], [/GX6|GT7/, 6], [/GE8[34]|G6\d{3}|GE\d/, 3], [/SGX/, 1]];
+const XC = { 960: 170, 950: 130, 940: 90, 920: 60, 550: 34, 540: 30, 530: 22 }, MAL = { 935: 80, 920: 60, 910: 46 };
+
+function phone(g) {
+  let m; if ((m = /Adreno.*?X(\d)-?(\d\d)/i.exec(g))) return ['adreno', +m[2] >= 80 ? 130 : 65]; if ((m = /Adreno\D*(\d{3})/i.exec(g))) { const n = +m[1]; return ['adreno', ADRENO[n] || (n >= 850 ? 200 : n >= 800 ? 80 : n >= 700 ? 40 : n >= 640 ? 28 : n >= 600 ? 9 : n >= 500 ? 4 : n >= 400 ? 3 : 1.5)]; }
+  if ((m = /Mali-?G1\b/i.exec(g))) { const c = /M[CP] ?(\d+)/i.exec(g); return ['mali', 13 * (c ? +c[1] : 10)]; } if ((m = /Mali-?([GT]\d{2,3})/i.exec(g))) { const k = MALI[m[1].toUpperCase()], c = /M[CP] ?(\d+)/i.exec(g), im = /Immortalis/i.test(g); if (k) return ['mali', k[0] * (c ? +c[1] : im ? Math.max(10, k[1]) : k[1])]; const n = +m[1].slice(1); return ['mali', m[1][0].toUpperCase() === 'T' ? 2 : n > 700 ? 80 : n > 600 ? 26 : n > 100 ? 12 : 5]; }
+  if (/Immortalis/i.test(g)) return ['mali', 90]; if (/Mali/i.test(g)) return ['mali', 1]; if ((m = /Maleoon\D*(\d{3})/i.exec(g))) return ['maleoon', MAL[m[1]] || (+m[1] > 935 ? 90 : 46)]; if ((m = /Xclipse\D*(\d{3})/i.exec(g))) return ['xclipse', XC[m[1]] || 60];
+  if (/PowerVR|IMG |Imagination/i.test(g)) { for (const [r, v] of PVR) if (r.test(g)) return ['powervr', v]; return ['powervr', 3]; } if (/Tegra|Vivante|VideoCore|V3D|Lima|Panfrost/i.test(g)) return ['old', 2]; return null;
+}
+// Kompüterlər: [ad, ailə, pillə, daxili videokart]
+const PC = [
+  [/RTX ?(PRO|A?[2-6]\d{3})/i, g => (/RTX ?(20[45]0|3050|A[12]000?\b|A500)/i.test(g) ? 'high' : 'ultra'), 'nvidia'], [/GTX ?(16|10[678]|9[78]|TITAN)/i, 'high', 'nvidia'], [/TITAN|Quadro (RTX|P[3-6]\d{3}|GV)|Tesla|T1200|T2000/i, 'high', 'nvidia'], [/GTX ?(10[0-5]|9[0-6]|7[678]|6[78])|Quadro|T[4-9]00\b|T1000|MX ?[45]\d0/i, 'mid', 'nvidia'], [/MX ?[1-3]\d0|GTX|GT ?1\d{3}|GeForce 9\d\dM/i, 'mid', 'nvidia'], [/GeForce|NVIDIA|NVE|NVC/i, g => (/GT ?[67]\d0|8\d\dM|7\d\dM/i.test(g) ? 'low' : /9[4-6]\dM/i.test(g) ? 'mid' : /GT ?[2-5]\d0|GeForce [2-3]\d0|GeForce [6-9]\d{3}|[1-4]\d\dM/i.test(g) ? 'potato' : 'mid'), 'nvidia'],
+  [/RX ?(9\d{3}|7\d{3}|6[6-9]\d{2}|Vega ?(56|64))|Radeon VII|Radeon PRO W[67]/i, 'ultra', 'amd'], [/RX ?(6[0-5]\d{2}|5[3-7]\d{2}|5[789]0|4[78]0)|R9 (Fury|Nano|29\d|39\d)/i, 'high', 'amd'], [/RX ?\d{3}|R9|R7 (2[67]|3[67])\d|HD 79/i, 'mid', 'amd'], [/(8[89]0|7[4-9]0|6[68]0)M\b/i, 'mid', 'amd', 1], [/Vega ?(6|7|8|9|10|11)\b/i, 'mid', 'amd', 1], [/Vega ?[1-5]\b|(610|6[1-4]\d)M\b/i, 'low', 'amd', 1], [/Radeon\(TM\) Graphics|Radeon Graphics/i, 'mid', 'amd', 1], [/Radeon\(TM\) R[2-7]|Radeon R[2-7]\b|HD [78]\d{3}/i, 'low', 'amd', 1], [/Radeon.*HD|Radeon|AMD|ATI/i, 'potato', 'amd', 1],
+  [/Arc.*[AB]\d{2,3}M?\b/i, g => (/A3\d0|A3[15]/i.test(g) ? 'mid' : 'high'), 'intel'], [/Arc/i, 'mid', 'intel', 1], [/Iris.*Xe|Iris\(R\) Xe/i, 'mid', 'intel', 1], [/Iris/i, 'low', 'intel', 1], [/UHD Graphics 7[57]0|UHD/i, 'low', 'intel', 1], [/HD Graphics (P?[56]\d{2}|[56]\d{3})/i, 'low', 'intel', 1], [/HD Graphics (P?4\d{3}|2500|3000|2000)|GMA/i, 'potato', 'intel', 1], [/HD Graphics.*similar|Intel.*HD Graphics|Intel/i, 'low', 'intel', 1],
+  [/Apple M\d+ (Pro|Max|Ultra)/i, 'ultra', 'apple'], [/Apple M\d/i, 'high', 'apple'], [/Apple/i, 'mid', 'apple', 1], [/MTT S\d|Moore/i, 'mid', 'mtt'], [/Zhaoxin|Chrome ?9|S3 /i, 'potato', 'old', 1]];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ORDER = ['legacy', 'potato', 'low', 'mid', 'high', 'ultra'], low = (a, b) => ORDER[Math.min(ORDER.indexOf(a), ORDER.indexOf(b))];
+
+// cpu: 1 = yaxşı noutbuk prosessorunun bir nüvəsi; 0: ölçülməyib
+export function classify({ gpu = '', mem = 4, cores = 4, touch = false, cpu = 0 }) {
+  const g = String(gpu), weak = cpu > 0 && cpu < .2, slow = cpu > 0 && cpu < .1, crowd = clamp((cpu > 0 ? .55 + cpu * .8 : 1) * (cores <= 2 ? .6 : cores <= 4 ? .85 : 1), .4, 1.3), base = { fam: 'other', power: 0, igp: true, crowd, voices: slow || cores <= 2 ? 1 : weak ? 2 : 6 };
+  if (/swiftshader|llvmpipe|softpipe|basic render|software/i.test(g)) return { ...base, fam: 'soft', tier: 'legacy', aa: false, budget: .3e6, batch: 6, aniso: 1, crowd: .4 };
+  const p = phone(g); if (p || touch) {
+    const pc = !p && !/Apple/i.test(g) && PC.find(q => q[0].test(g)), of = q => ({ legacy: 1, potato: 4, low: 13, mid: 44, high: 90, ultra: 130 }[typeof q === 'function' ? q(g) : q]);
+    let [fam, power] = p || (/Apple/i.test(g) ? ['apple', 62] : pc ? [pc[2], of(pc[1])] : ['other', mem >= 6 && cores >= 8 ? 14 : 5]); let tier = power >= 38 ? 'mid' : power >= 6 ? 'low' : power >= 2.6 ? 'potato' : 'legacy'; if (mem < 2) tier = 'legacy'; else if (mem <= 2) tier = low(tier, 'potato'); else if (mem <= 3) tier = low(tier, 'low'); if (slow) tier = low(tier, 'low');
+    // Piksel həddi gücə görə hamar dəyişir: eyni pillədə güclü çip daha aydın, zəif çip daha yüngül çəkir. PowerVR və Maleoon dolğu ilə yavaşdır
+    const fill = fam === 'powervr' ? .8 : fam === 'maleoon' ? .85 : 1, budget = Math.round({ mid: clamp(1.35e6 + (power - 38) * .013e6, 1.35e6, 3e6), low: clamp(.8e6 + (power - 6) * .026e6, .8e6, 1.6e6), potato: clamp(.48e6 + (power - 2.6) * .07e6, .48e6, .78e6), legacy: .34e6 }[tier] * fill);
+    return { ...base, fam, power, tier, budget, aa: power >= 5 && fam !== 'powervr' && fam !== 'maleoon', batch: power >= 70 ? 16 : power >= 20 ? 10 : 6, aniso: power >= 60 ? 8 : power >= 12 ? 4 : 2, dens: power >= 110 ? 1.35 : power < 8 ? .8 : 1 };
+  }
+  for (const [r, t, fam, igp] of PC) if (r.test(g)) { let tier = typeof t === 'function' ? t(g) : t; if (mem <= 2) tier = low(tier, 'potato'); else if (mem <= 4 && igp) tier = low(tier, 'mid'); if (slow || cores <= 2) tier = low(tier, 'low'); else if (weak) tier = low(tier, 'mid'); return { ...base, fam, tier, igp: !!igp, aa: !igp, batch: igp ? 24 : 40, aniso: igp ? 8 : 16 }; }
+  return { ...base, tier: cores >= 8 && mem >= 8 ? 'mid' : 'low', aa: false, batch: 24, aniso: 8 };
+}
+
+// Prosessor ölçüsü: üç dəfə 3 millisaniyə, ən yaxşısı götürülür
+export function cpuSpeed() { let best = 0; const a = new Float32Array(256); for (let r = 0; r < 4; r++) { const t = performance.now(); let n = 0, e = 0; do { for (let i = 0; i < 256; i++) { const x = a[i] + i * .37 + n; a[i] = Math.sqrt(x * x + 1.3) * .5 - Math.sin(x) * .2; } n++; e = performance.now() - t; } while (e < 3); if (r) best = Math.max(best, n / e); } return best / BASE; }
+const BASE = 140;

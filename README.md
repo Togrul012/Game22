@@ -1,6 +1,6 @@
 # Nitro Fırtınası
 
-Brauzerdə işləyən 3D maşın futbolu və yarışlar: 42 maşın, 20 stadion, 27 böyük açıq xəritə (canlı axın və avtobuslarla), 160 missiya, 70 mini oyun, onlayn yarış, pulsuz mühərrik redaktoru, 1×1-dən 5×5-ə qədər matç, botlarla və ya dostlarla. Kompüterdə və telefonda oynanır. Azərbaycan, rus və ingilis dilində, qara və ağ temada. Quraşdırma və öz serverin lazım deyil.
+Brauzerdə işləyən 3D maşın futbolu və yarışlar: 42 maşın, 20 stadion, 32 böyük açıq xəritə (canlı axın və avtobuslarla), 250 missiya, 81 mini oyun, onlayn yarış, pulsuz mühərrik redaktoru, 1×1-dən 5×5-ə qədər matç, botlarla və ya dostlarla. Kompüterdə və telefonda oynanır. Azərbaycan, rus və ingilis dilində, qara və ağ temada. Quraşdırma və öz serverin lazım deyil.
 
 Yeniliklərin tam siyahısı: [YENILIKLER.md](YENILIKLER.md)
 
@@ -18,7 +18,7 @@ Köhnə versiya artıq yüklənibsə, eyni yolla yeni faylları üstünə yükl�
 
 1. **Dostla oyna** bas, serveri seç (məsələn, Azərbaycan və Qafqaz), sonra **Otaq yarat**. Otaq dərhal açılır, kod yoxdur.
 2. Dostun da **Dostla oyna** basıb eyni serveri seçir və siyahıda sənin adına toxunur.
-3. Oyunu və ya xəritəni dəyişmək üçün fasilədə **Oyunu və xəritəni dəyiş** bas: futbol, yarış, birgə sürüş, missiya, mini oyun. Hamı birlikdə keçir. Missiya keçiləndə mükafatı hər oyunçu alır.
+3. Oyunu və ya xəritəni dəyişmək üçün fasilədə **Oyunu və xəritəni dəyiş** bas: futbol, yarış, birgə sürüş, missiya, mini oyun. Hamı birlikdə keçir. Missiya keçiləndə mükafatı hər oyunçu alır. Otaqda bot yoxdur (yalnız missiyalarda var). Finişi birinci keçən dostunu gözləyir, sonra yerlər elan olunur: 1-ci yer 1 300, 2-ci yer 900 qəpik.
 4. Otaqda 10 nəfərə qədər oynaya bilər, oyun gedə-gedə də qoşulmaq olur. Otağın siyahıda görünməsini istəmirsənsə, **Oyunçular** bölməsində onu gizlət və dostuna dəvət linkini göndər.
 
 Server seçimi otağın hansı siyahıda görünəcəyini müəyyən edir. Oyunun özü cihazlar arasında birbaşa gedir, ona görə gecikmə oyunçular arasındakı məsafədən və internetdən asılıdır.
@@ -33,7 +33,7 @@ Missiyanı, mini oyunu və ya botlarla matçı fasilə menyusundakı **Yenidən 
 
 İlk açılışda ad yazıb profil yaradırsan. Üç yaddaş yeri var, **Profil → Profili dəyiş** bölməsindən keçirsən. Profil həmin brauzerdə saxlanır: brauzerin məlumatını silsən, o da silinir. Başqa cihaza keçirmək və ya ehtiyat saxlamaq üçün aşağıdakı "Yaddaş" bölməsinə bax.
 
-Başlanğıcda 6000 qəpik verilir. Matç, missiya, mini oyun və sərbəst sürüş qəpik qazandırır. Qarajda qəpiklə maşın və bəzək alırsan, hər maşının 12 hissəsini üç mərhələ gücləndirirsən. Bəzəyi almadan maşının üstündə sınamaq olur. Artıq lazım olmayan maşını yarı qiymətinə satmaq, almaq istədiyini isə öz maşınınla müqayisə etmək mümkündür. Hər maşının ötürücüsü (FWD, RWD və ya AWD) və sürətlər qutusu xarakteristikasında yazılıb və sürüşünü dəyişir.
+Başlanğıcda 6000 qəpik verilir. Matç, missiya, mini oyun və sərbəst sürüş qəpik qazandırır. Uçuş, fırlanma, salto və drift ayrıca fənd pulu verir, finişdə hamısı toplanıb ödənilir. Qarajda qəpiklə maşın və bəzək alırsan, hər maşının 12 hissəsini üç mərhələ gücləndirirsən. Bəzəyi almadan maşının üstündə sınamaq olur. Artıq lazım olmayan maşını yarı qiymətinə satmaq, almaq istədiyini isə öz maşınınla müqayisə etmək mümkündür. Hər maşının ötürücüsü (FWD, RWD və ya AWD) və sürətlər qutusu xarakteristikasında yazılıb və sürüşünü dəyişir.
 
 Tuninq mərhələsini almazdan əvvəl zolaqda yaşıl nə qazandığını, qırmızı nə itirdiyini göstərir. **Ayar** bölməsində maşının hündürlüyü, amortizatoru, sərtliyi və ağırlıq mərkəzi, **Kuzov** bölməsində bufer, krılo, kapot, fara və spoyler seçilir.
 

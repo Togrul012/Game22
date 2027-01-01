@@ -1,0 +1,59 @@
+// Mühərrikin səsi: hər silindrin partlayışı öz bucağında yazılır, sonra kollektor, borular və səsboğucudan keçir.
+// Nəticə bir neçə dövr üçün hazır dövrəvi səsdir. Oyun yalnız sürətini dəyişir, ona görə telefonda çox yüngüldür.
+import { flashes, cycleOf, bankOf, boostAt, lope, infoOf } from './engine.js';
+
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+function rng(seed) { let k = seed % 2147483647 || 7; return () => (k = k * 16807 % 2147483647) / 2147483647; }
+
+export function renderLoop(s, rpm, load, sr) {
+  const C = cycleOf(s), T = C / 6 / rpm, x = rpm / s.rev, n = Math.max(4, Math.min(44, Math.round((x < .2 ? 1.1 : .55) / T))), N = Math.round(T * n * sr), L = [new Float32Array(N), new Float32Array(N)], I = new Float32Array(N), M = new Float32Array(N), F = flashes(s), R = rng(s.cc * 7 + s.cyl * 131 + Math.round(rpm)), W = Array.from({ length: s.cyl }, () => R());
+  const b = boostAt(s, rpm) * load, V = Math.sqrt(s.cc / 500), two = s.st, rot = s.lay === 3, big = Math.cbrt(s.cc / 500);
+  // Təzyiq dalğası: klapan açılanda kəskin qalxır, sonra boşalır. İki taktlı və vankeldə pəncərə qəfil açılır
+  const tau = clamp((rot ? .00034 : two ? .0005 : .00095 * big) * (1 + .35 * (1 - x)), .00025, .0022), amp = (.32 + .68 * load) * (1 + b * .25), lp = lope(s), hd = s.hdr ? .0017 * (s.el / 100) : .0002, idle2 = two && load < .3;
+  const plen = Math.min(N - 1, Math.round(sr * tau * 9)), pulse = new Float32Array(plen); for (let i = 0; i < plen; i++) { const q = i / sr / tau; pulse[i] = q * Math.exp(1 - q) - .34 * Math.max(0, q - 2.2) * Math.exp(1 - (q - 2.2) * .8) * .8; }
+  const rasp = (.05 + load * .16 + b * .04) * (s.gr / 100);
+  for (let c = 0; c < n; c++) for (const [a, k] of F) {
+    let g = amp * (1 + (W[k - 1] - .5) * .16 + (R() - .5) * (.1 + (1 - load) * .1)); if (idle2 && R() < .4) g *= .12; /* iki taktlı boş dövrdə hər dəfə alışmır */ if (lp && x < .3 && R() < lp * .38) g *= .15;
+    const bank = bankOf(s, k), del = hd * ((k * 37 % s.cyl) / Math.max(1, s.cyl)) + (R() - .5) * .00012 * (1 - x), at = Math.round(((c * C + a) / 6 / rpm + del) * sr), B = L[bank]; for (let i = 0; i < plen; i++) { const j = (at + i) % N; B[j] += pulse[i] * g * (1 + (R() - .5) * 2 * rasp * 2.2); }
+    // Sorma: klapan açılanda hava dalğası (partlayışdan təxminən bir dövrə əvvəl)
+    const ia = Math.round(((c * C + a + C * .52) / 6 / rpm) * sr), il = Math.min(N, Math.round(sr * .0026)); for (let i = 0; i < il; i++) I[(ia + i) % N] += Math.sin(i / il * Math.PI) * g * (.7 + R() * .6);
+    // Klapan və forsunka çıqqıltısı, dizeldə yanacağın sərt alışması
+    const kn = s.die ? (1 - load * .45) * [1.5, 1.15, .7][s.inj3] : .05 + (s.train === 3 ? .05 : 0), kl = Math.min(N, Math.round(sr * (s.die ? .0032 : .0011))), fr = (s.die ? 1750 + W[k - 1] * 900 : 3600 + W[k - 1] * 1500) * 6.2832 / sr; for (let i = 0; i < kl; i++) M[(at + i) % N] += Math.sin(i * fr) * Math.exp(-i / kl * 5) * kn * (.7 + R() * .5);
+  }
+  // Borular: açıq ucdan qayıdan dalğa (tək harmoniklər), uzun boru aşağı ton verir
+  const comb = (buf, len, fb, damp) => { const D = Math.max(2, Math.round(2 * len / 480 * sr)), o = new Float32Array(N); let z = 0; for (let p = 0; p < 2; p++) for (let i = 0; i < N; i++) { const d = o[(i - D % N + N) % N]; z += (d - z) * damp; o[i] = buf[i] - fb * z; } return o; };
+  const len = s.el / 100, dual = s.lay === 1 || s.lay === 2 || s.lay === 4; let A = comb(L[0], (two ? .75 : 1.15) * len, two ? .62 : .46, .55), O = new Float32Array(N);
+  if (dual) { const Q = comb(L[1], 1.15 * len * (s.pipe ? 1 : 1.09), .46, .55), d = s.pipe === 1 ? Math.round(.0004 * sr) : s.pipe === 2 ? Math.round(.0007 * sr) : 0, w = s.pipe === 1 ? .95 : s.pipe === 2 ? .8 : .62; for (let i = 0; i < N; i++) O[i] = s.pipe ? A[i] + Q[(i - d + N) % N] * w + Q[i] * (1 - w) * .4 : A[i] + Q[i] * w; } else O = A;
+  O = comb(O, 2.6 * len, .3, .35);
+  // Səsboğucu: açıq olanda hər şey keçir, bağlı olanda yalnız alçaq tonlar. Uzunluq və diametr boğulan tonu seçir
+  const op = s.eo / 100, cut = clamp((760 + 6400 * op ** 1.35) * (1.25 - s.md / 80) * (.75 + load * .5) * (s.boost === 1 || s.boost === 3 ? .72 : 1) * (.7 + x * .6), 160, sr * .42), k1 = 1 - Math.exp(-6.2832 * cut / sr); let y1 = 0, y2 = 0; const mD = Math.max(1, Math.round(s.ml / 100 * 2 / 420 * sr)), mg = .5 * (1 - op) * clamp(s.md / 18, .4, 1.6), G = new Float32Array(N);
+  for (let p = 0; p < 2; p++) for (let i = 0; i < N; i++) { const v = O[i] + O[(i - mD % N + N) % N] * mg; y1 += (v - y1) * k1; y2 += (y1 - y2) * (op > .8 ? 1 : k1); G[i] = y2; }
+  // Sorma və mexaniki səs zolaqlı süzgəcdən keçir
+  const fi = 2 * Math.sin(Math.PI * clamp(210 + 520 * x, 100, 1500) / sr), H = new Float32Array(N); let lo = 0, ba = 0; const ing = s.ins / 100 * (.16 + load * .5) * V * (s.boost ? .55 : 1), res = .5; for (let p = 0; p < 2; p++) for (let i = 0; i < N; i++) { const hi = I[i] + (R() - .5) * I[i] * .8 - lo - res * ba; ba += fi * hi; lo += fi * ba; H[i] = ba * ing; }
+  let mean = 0; for (let i = 0; i < N; i++) { G[i] = G[i] * V + H[i] + M[i] * (s.die ? .55 : .5 + x * .5) * .5; mean += G[i]; } mean /= N;
+  let e = 0; for (let i = 0; i < N; i++) { G[i] -= mean; e += G[i] * G[i]; } const k = 1 / Math.sqrt(e / N + 1e-9), dr = .8 + load * .7 * (s.gr / 100); for (let i = 0; i < N; i++) G[i] = Math.tanh(G[i] * k * dr * .8) * .55; return G;
+}
+
+// Səsi dəyişən ayarların açarı: qalan dəyişikliklər səsi yenidən hesablatmır
+export const soundKey = s => [s.lay, s.cyl, s.ang, s.st, s.die, s.inj3, s.fire, s.odd, s.ord || '', s.cc, s.rev, s.ve, s.train, s.boost, s.bar, s.tn, s.ts, s.tq, s.vvt, s.gr, s.el, s.eo, s.ml, s.md, s.ins, s.hdr, s.pipe, s.mp?.ci || '', s.mp?.ce || ''].join('|');
+export const BANDS = [.11, .21, .38, .62, .95]; const CACHE = new Map(), QUEUE = []; let busy = false;
+// Zolaqlar bir-bir, kadrların arasında hesablanır: oyun donmur
+function work() { const j = QUEUE.shift(); if (!j) { busy = false; return; } const { c, s, i, sr, load } = j; if (!c.dead) { const rpm = Math.max(s.idle, s.rev * BANDS[i]), d = renderLoop(s, rpm, load, sr), b = c.ctx.createBuffer(1, d.length, sr); b.copyToChannel(d, 0); c.b[i] = [b, rpm]; c.n++; } setTimeout(work, 12); }
+export function bank(ctx, s, lite = 0) { const key = soundKey(s) + '|' + lite; let c = CACHE.get(key); if (c && c.ctx === ctx) { CACHE.delete(key); CACHE.set(key, c); return c; } c = { ctx, b: [], n: 0 }; CACHE.set(key, c); if (CACHE.size > 26) { const [k0, v0] = CACHE.entries().next().value; v0.dead = 1; CACHE.delete(k0); } const sr = lite ? 16000 : 26000; for (const i of lite ? [1, 3, 4] : [2, 0, 1, 3, 4]) QUEUE.push({ c, s, i, sr, load: BANDS[i] < .15 ? .3 : .85 }); if (!busy) { busy = true; setTimeout(work, 0); } return c; }
+
+// Bir mühərrikin səsi. out: AudioNode
+export class EngineVoice {
+  constructor(ctx, out, lite = 0) { this.ctx = ctx; this.lite = lite; this.g = ctx.createGain(); this.g.gain.value = 0; this.lp = ctx.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.Q.value = .6; this.lp.frequency.value = 2500; this.lp.connect(this.g).connect(out); this.src = []; this.key = ''; }
+  set(s) { const k = soundKey(s); if (k === this.key) return; this.key = k; this.bank = bank(this.ctx, { ...s }, this.lite); this.stale = this.src; this.src = []; }
+  drop(e, t) { e.g.gain.setTargetAtTime(0, t, .04); e.o.stop(t + .3); e.o.onended = () => e.g.disconnect(); }
+  // rpm: dövr, load: 0–1, vol: ucalıq, rate: ağır çəkiliş və doppler
+  play(rpm, load, vol, rate = 1) {
+    const B = this.bank; if (!B) return; const c = this.ctx, t = c.currentTime; this.g.gain.setTargetAtTime(vol * (.5 + load * .5), t, .04); this.lp.frequency.setTargetAtTime(Math.min(14500, this.lp.frequency.maxValue || 14500, (1500 + 11500 * load ** .9 + rpm * .4) * (.4 + .6 * rate)), t, .05);
+    if (vol < .0005) { if (this.src.some(Boolean) && (this.off ??= t) < t - .6) { for (const e of this.src) if (e) this.drop(e, t); this.src = []; } return; } this.off = undefined;
+    const L = []; B.b.forEach((x, i) => { if (x) L.push([i, x[0], x[1]]); }); if (!L.length) return; if (this.stale) { for (const e of this.stale) if (e) this.drop(e, t); this.stale = null; } L.sort((a, b) => a[2] - b[2]); let hi = L.findIndex(x => x[2] >= rpm); if (hi < 0) hi = L.length - 1; const lo = Math.max(0, hi - 1), a = L[lo], b = L[hi], k = lo === hi ? 1 : clamp(Math.log(rpm / a[2]) / Math.log(b[2] / a[2]), 0, 1), W = { [a[0]]: Math.cos(k * Math.PI / 2) }; W[b[0]] = lo === hi ? 1 : Math.sin(k * Math.PI / 2);
+    for (const [i, buf, r] of L) { const w = W[i] || 0; let e = this.src[i]; if (w < .02) { if (e) { this.drop(e, t); this.src[i] = null; } continue; } if (!e) { const o = c.createBufferSource(), g = c.createGain(); o.buffer = buf; o.loop = true; g.gain.value = 0; o.connect(g).connect(this.lp); o.playbackRate.value = rpm / r * rate; o.start(t, Math.random() * buf.duration); e = this.src[i] = { o, g }; } e.o.playbackRate.setTargetAtTime(clamp(rpm / r * rate, .02, 6), t, .018); e.g.gain.setTargetAtTime(w, t, .03); }
+  }
+  mute() { const t = this.ctx.currentTime; this.g.gain.setTargetAtTime(0, t, .05); for (const e of this.src) if (e) this.drop(e, t); this.src = []; }
+  close() { const t = this.ctx.currentTime; for (const e of [...this.src, ...(this.stale || [])]) if (e) this.drop(e, t); this.src = []; this.key = ''; this.g.gain.setTargetAtTime(0, t, .05); setTimeout(() => this.g.disconnect(), 500); }
+}
+export const rpmMax = s => infoOf(s).Hr;

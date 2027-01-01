@@ -1,6 +1,6 @@
-# 888 yenilik
+# 956 yenilik
 
-1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–617: on üçüncü, 618–659: on dördüncü, 660–671: on beşinci, 672–684: on altıncı, 685–720: on yeddinci, 721–800: on səkkizinci, 801–820: on doqquzuncu, 821–844: iyirminci, 845–852: iyirmi birinci, 853–888: iyirmi ikinci versiyada əlavə olunanlar.
+1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–617: on üçüncü, 618–659: on dördüncü, 660–671: on beşinci, 672–684: on altıncı, 685–720: on yeddinci, 721–800: on səkkizinci, 801–820: on doqquzuncu, 821–844: iyirminci, 845–852: iyirmi birinci, 853–888: iyirmi ikinci, 889–935: iyirmi altıncı, 936–956: iyirmi yeddinci versiyada əlavə olunanlar.
 
 49-cu bənd (kadr həddi) üçüncü versiyada götürülüb, çünki oyun indi ekranın öz tezliyi ilə işləyir.
 
@@ -1076,3 +1076,71 @@
 886. Axındakı hər model bir çəkilişdir, əziklər videokartda hesablanır
 887. Daxili və ayrıca videokartlar üçün kompüterdə fərqli başlanğıc seçilir
 888. Düzəliş: missiyalar arasında tez keçəndə çıxan nadir xəta götürüldü
+889. Birlikdə oyna: otaq açan dərhal içəri düşür, dostlar gözləyərkən sərbəst sürür
+890. Otaqların siyahısı özü yenilənir, kod yazmaq lazım deyil
+891. Xəritə və oyun otağın içindən, oyun dayanmadan dəyişir
+892. Mühərrik yeri tam yenidən quruldu: Motor, Tuning, Stend və Qaraj bölmələri
+893. Mühərrikə yandan, egzozdan, maşının içində və hissə-hissə baxmaq olur
+894. Radiator, qayış və qasnaqlar, turbo və kompressor ayrı-ayrı modellərdir
+895. Qarajda iyirmi hazır mühərrik, maşınların öz mühərrikləri və sənin qurduqların
+896. Mühərrik yerinin öz parametrləri: qrafika, işıq, səs
+897. Stenddə mühərrik sürəti ətaləti ilə yığılır: ağır mühərrik yavaş, yüngül tez
+898. Stend nəticələri yadda qalır, iki qrafiki üst-üstə qoymaq olur
+899. Kompressorda indi fit səsi gəlir, turbonun üfürmə səsi yox
+900. Telefonda analoq sürətölçən: dövr, ötürmə, sürət və nitro bir yerdə
+901. Sürətölçən ayrıca çəkilir, oyunu yavaşlatmır
+902. Bir əllə idarə: coystik yerində durur, düymələr barmağın altındadır
+903. Missiyadan missiyaya keçəndə videokart yaddaşı hər dəfə boşaldılmır ki, donma olmasın
+904. Xəritə açılanda şəkillər və şeyderlər hissə-hissə göndərilir
+905. Videokart cavab vermirsə, oyun özü bir pillə yüngülləşir
+906. "Stadion qurulur" yazısında qalmağa qarşı nəzarətçi əlavə olundu
+907. Futbol missiyalarında ekranın yanıb-sönməsinin səbəbi götürüldü
+908. Bütün açıq xəritələr 1.3 dəfə uzandı
+909. Yeni xəritə: Şəhər Mərkəzi
+910. Yeni xəritə: Neft Yataqları, nasoslar tərpənir
+911. Yeni xəritə: Villa Qəsəbəsi
+912. Yeni xəritə: Dağ Serpantini
+913. Yeni xəritə: Kartinq Mərkəzi
+914. Yeni oyun: Ötmə ustası
+915. Yeni oyun: Siqnalizasiya
+916. Yeni oyun: Sürət dəhlizi
+917. Yeni oyun: Avtobus reysi
+918. Yeni oyun: Qarşı axın
+919. Yeni oyun: Arxaya sürüş
+920. Yeni oyun: İşığın ardınca
+921. Yeni oyun: Dəqiq dayanma
+922. Yeni oyun: Məxfi izləmə
+923. Yeni oyun: Yaddaş meydanı
+924. Yeni oyun: Yaşıl işıq
+925. Doxsan yeni missiya və doqquz yeni fəsil: cəmi 250 missiya
+926. Yol kənarında saxlanmış maşınlar: zərbədən əzilir
+927. Saxlanmış maşına dəyəndə siqnalizasiyası çalır, işıqları yanıb-sönür
+928. Zibil qutuları yolun ortasından səkiyə keçdi
+929. Adamların bədəni, saçı, papağı və geyimi yeniləndi, hərəsi bir cürdür
+930. Hər təkərə ayrıca disk və təkər taxmaq olur, maşının üstündə görünür
+931. Qarışıq təkərlər tutuşu da dəyişir
+932. Hər təkər növünün öz protektor naxışı var
+933. Əyləcin təzyiqi yığılır: yüngül basanda yumşaq, möhkəm basanda güclü
+934. Maşın tam dayananda silkələnmir
+935. Qıl payı oyununda yalnız gedən maşınlar sayılır
+936. Bütün sezon təkəri (12 000 qəpik): asfalt, yağış, torpaq, qar və buzda tutur, qarda sürüşmür
+937. Bütün sezon təkərinin öz naxışı var və dörd təkərdən istənilən birinə ayrıca taxılır
+938. Onlayn oyunda 1-ci yerə 1 300, 2-ci yerə 900 qəpik, qalanlara yerinə görə
+939. Onlayn oyundan sonra təklifə baxana 1 200 qəpik
+940. Finişi birinci keçən dostunu gözləyir, dost uduzmuş sayılmır
+941. Birinci keçəndə dostun ekranında «finişi keçdi» yazılır, səndə isə dostun gəldiyi görünür
+942. Hamı finişə çatanda yerlər, vaxtlar və qazanc cədvəldə göstərilir
+943. Onlayn yarışda yerlər cədvəli yarış gedə-gedə dolur
+944. Finişə gəlməyən üçün ən çox 90 saniyə gözlənilir
+945. Otaqda bot yoxdur: əvvəl tək sənsən, sonra qoşulan dostların. Botlar yalnız missiyalardadır
+946. Birinci dost qoşulanda onlayn yarış hamı üçün startdan başlayır
+947. Otaqdakı yarış mini oyunlarında rəqib dostlarındır
+948. Fənd pulu: havada hər saniyə səslə +10 qəpik
+949. Fırlanma və salto: 90, 120, 180, 270, 360 dərəcə və daha çoxu, qəpiyi dərəcəsi qədər
+950. Drift ən çox qazandırır: vaxt və dönmə dərəcəsi birlikdə hesablanır
+951. Yığılan fənd pulu ekranda canlı görünür
+952. Finişdə fənd pulu ayrı-ayrı göstərilir, toplanır və tam ödənilir
+953. Kompüter üçün ayrıca mühərrik dəzgahı: solda yığma, ortada 3D, sağda cihazlar
+954. Kompüterdə 3D mühərrikin hissəsinə klikləyəndə onun ayarları açılır
+955. Mühərrik dəzgahında klaviatura: W qaz, S əyləc, Q və E ötürücü, C mufta, Space işə salmaq
+956. Otaq axtarışında I və ı hərfləri qarışmır
