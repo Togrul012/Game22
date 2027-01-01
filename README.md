@@ -35,7 +35,7 @@ Missiyanı, mini oyunu və ya botlarla matçı fasilə menyusundakı **Yenidən 
 
 Başlanğıcda 6000 qəpik verilir. Matç, missiya, mini oyun və sərbəst sürüş qəpik qazandırır. Uçuş, fırlanma, salto və drift ayrıca fənd pulu verir, finişdə hamısı toplanıb ödənilir. Qarajda qəpiklə maşın və bəzək alırsan, hər maşının 12 hissəsini üç mərhələ gücləndirirsən. Bəzəyi almadan maşının üstündə sınamaq olur. Artıq lazım olmayan maşını yarı qiymətinə satmaq, almaq istədiyini isə öz maşınınla müqayisə etmək mümkündür. Hər maşının ötürücüsü (FWD, RWD və ya AWD) və sürətlər qutusu xarakteristikasında yazılıb və sürüşünü dəyişir.
 
-Tuninq mərhələsini almazdan əvvəl zolaqda yaşıl nə qazandığını, qırmızı nə itirdiyini göstərir. **Ayar** bölməsində maşının hündürlüyü, amortizatoru, sərtliyi və ağırlıq mərkəzi, **Kuzov** bölməsində bufer, krılo, kapot, fara və spoyler seçilir.
+Tuninq mərhələsini almazdan əvvəl zolaqda yaşıl nə qazandığını, qırmızı nə itirdiyini göstərir. **Ayar** bölməsində maşının hündürlüyü, amortizatoru, sərtliyi və ağırlıq mərkəzi, **Kuzov** bölməsində bufer, krılo, yan yubka, güzgü, barmaqlıq, kapot, fara, arxa fənər, egzoz ucluğu və spoyler seçilir.
 
 ### Brilyantlar və pulsuz qəpik
 

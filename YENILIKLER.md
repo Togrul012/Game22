@@ -1,6 +1,6 @@
-# 1006 yenilik
+# 1026 yenilik
 
-1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–617: on üçüncü, 618–659: on dördüncü, 660–671: on beşinci, 672–684: on altıncı, 685–720: on yeddinci, 721–800: on səkkizinci, 801–820: on doqquzuncu, 821–844: iyirminci, 845–852: iyirmi birinci, 853–888: iyirmi ikinci, 889–935: iyirmi altıncı, 936–956: iyirmi yeddinci, 957–1006: iyirmi səkkizinci versiyada əlavə olunanlar.
+1–200: ikinci versiyada birinciyə əlavə olunanlar. 201–315: üçüncü versiyada, 316–352: dördüncü, 353–370: beşinci, 371–379: altıncı, 380–407: yeddinci, 408–430: səkkizinci, 431–480: doqquzuncu, 481–488: onuncu, 489–559: on birinci, 560–597: on ikinci, 598–617: on üçüncü, 618–659: on dördüncü, 660–671: on beşinci, 672–684: on altıncı, 685–720: on yeddinci, 721–800: on səkkizinci, 801–820: on doqquzuncu, 821–844: iyirminci, 845–852: iyirmi birinci, 853–888: iyirmi ikinci, 889–935: iyirmi altıncı, 936–956: iyirmi yeddinci, 957–1006: iyirmi səkkizinci, 1007–1026: iyirmi doqquzuncu versiyada əlavə olunanlar.
 
 49-cu bənd (kadr həddi) üçüncü versiyada götürülüb, çünki oyun indi ekranın öz tezliyi ilə işləyir.
 
@@ -1197,3 +1197,26 @@
 1004. "Bu telefon 3D göstərə bilmir" yazısı 3D normal işləyəndə çıxmır. Şəkil düzələn kimi yazı özü silinir, köhnə versiyanın cəhd sayğacı yeni versiyaya keçmir.
 1005. Videokart dayanıb qayıdanda ən sadə qrafikada da səhifə təzələnmir, oyun olduğu yerdən davam edir.
 1006. Videokart dalbadal dayansa, oyun özünü təkrar-təkrar açmır: "Yenidən yoxla" düyməsi çıxır, videokart özü qayıtsa, düymə yox olur.
+
+## 29-cu versiya
+
+1007. Qarajın **Kuzov** bölməsində 11 yeni ayrıca detal: yan yubka, güzgülər, radiator barmaqlığı, arxa fənərlər, egzoz ucluğu, dam hissəsi, arxa şüşə jalüzü, yan zolaq, kapot qıfılı, palçıqlıq və yedək qarmağı.
+1008. Kapotun altı doldu: akkumulyator, bəndlər, borular, şlanqlar, naqillər və başqa hissələr mühərrikin ətrafında öz yerindədir.
+1009. Kapotun iç üzündə də detal var: bərkidici qabırğalar, istilik örtüyü və kapotu saxlayan dayaqlar.
+1010. Mühərrik redaktorunda altı növ səsboğucu. Hər növün öz forması, çəkisi, gücə təsiri və səsi var.
+1011. Səkkiz növ egzoz ucluğu: həm redaktorda, həm maşının arxasında eyni forma görünür və səsi bir az dəyişir.
+1012. "Bu mühərrikə uyğununu qoy" düyməsi mühərrikə uyğun səsboğucunu və ucluğu özü seçir.
+1013. Səsboğucu, ucluq, maxavik, dirsəkli val, sürgü qolu, paylayıcı val, mufta və ön qapaq da karbon və ya başqa rəngdə olur. "Hamısı karbon" bütün hissələri bir düymə ilə dəyişir, mühərrikin çəkisi azalır.
+1014. Səsboğucu və ya ucluq seçiləndə kamera özü arxaya, egzozun yanına keçir.
+1015. Mühərrik səsi yenidən quruldu. 6 silindrli mühərrik yüksək dövrdə hamar və dolğun səslənir, dövr artanda səs pillə-pillə yox, rəvan qalxır.
+1016. Dizelin səsi benzindən aydın seçilir: taqqıltılı və sərtdir.
+1017. Arxa, ön və dörd çəkər maşınlarda tüstü, təkər izi və boşuna fırlanma yalnız çəkən təkərlərdən çıxır.
+1018. Dörd çəkər maşın güclü startda həqiqətən dörd təkəri də fırladır.
+1019. Telefonda əvvəlki rəqəmsal spidometr qayıtdı, yanında balaca əqrəbli göstərici var. Şkala bir dəfə çəkilir, hər kadrda yalnız əqrəb dönür, ona görə oyunu dondurmur.
+1020. Küçədəki maşınlar sükanla dönür: vurulandan sonra yanı üstə sürüşmür, dönüb öz zolağına qayıdır, lazım olsa geri verir.
+1021. Yolu kəsəndə sürücü siqnal verir, bir az gözləyir, geri verib yandan keçir.
+1022. Vurulan maşın binanın, hasarın və konteynerin içindən keçmir, ondan qayıdır.
+1023. Yoldan çox uzaqda ilişib qalan maşın heç kim görməyəndə yola qaytarılır.
+1024. Səkidəki adamlar sürüşən maşından da qaçır, divarın içinə girmir, arabir dayanıb dincəlir və dayananda ayaqları tərpənmir.
+1025. Dəniz Bulvarı, Qədim Qala və Şəhər Mərkəzi xəritələrində bir-birinin içinə düşən bina, fənər, palma və abidələr ayrıldı.
+1026. Telefonda hesab lövhəsindəki "km/saat" yazısı kəsilmir.

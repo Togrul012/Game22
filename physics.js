@@ -340,7 +340,7 @@ export class World {
       else if (gas !== 0 && vf * gas < -0.5) { brk = 1; a = Math.sign(gas) * 37 * S.brake * grip * c.bp * fadeOf(c.B) * (sp < 3 ? .5 + sp / 6 : 1); /* dayanan anda yumşalır: maşın silkələnmir */ used = 0.5 / S.brake; if (S.noabs && th < -.8 && sp > 6 && gas < 0) { a *= .84; used = .95; c.wsp = 0; } } // əyləc; ABS söndürülübsə, tam basanda təkər bağlanır və maşın dönmür
       else if (gas > 0) {
         const weak = (c.hp < 40 ? .66 + c.hp * .0085 : 1) * (c.E > ENGT.hot ? Math.max(.6, 1 - (c.E - ENGT.hot) * .025) : 1), e = gas * POWER * S.acc * pullAt(S.tq, r) / GR[c.gear] * (S.pull || 1) * (.86 + .14 * c.psi / S.bar) * weak * (c.shiftT > 0 ? (valve ? Math.max(.7, BX.cut) : BX.cut) : 1);
-        a = Math.min(e, trac * gas); if (e > trac * 1.12 && !valve) { spinT = clamp((e / trac - 1.12) * (S.drive === 2 ? .3 : .75), 0, .8); a *= 1 - .08 * spinT; } // artıq güc təkəri fırladır
+        a = Math.min(e, trac * gas); if (e > trac * 1.12 && !valve) { spinT = clamp((e / trac - 1.12) * (S.drive === 2 ? .45 : .75), 0, .8); a *= 1 - .08 * spinT; } // artıq güc təkəri fırladır
         if (c.lc > 0 && sp < 20) spinT = Math.max(spinT, .95 * Math.min(1, c.lc * 1.5)); // güclü start: təkərlər tüstü ilə qopur
         used = D.used * gas * (1 + spinT * .4);
       } else if (gas < 0) { if (sp < 14) a = gas * 11 * S.acc * Math.min(1, grip + .1); }

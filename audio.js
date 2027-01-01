@@ -56,12 +56,12 @@ export class Sound {
   }
 
   // Maşının mühərriki: öz yığdığı və ya zavod variantı. Elektrik maşınlarda əvvəlki fit qalır
-  voice(e, i, model, en) { const s = en || stockOf(model); if (!s) { if (e.ev) { e.ev.close(); e.ev = null; } return null; } e.ev ??= new EngineVoice(this.ctx, e.pan, this.phone && (i > 0 || this.weak) || this.weak ? 1 : 0); e.ev.set(s); return s; }
-  engine(i, car, model, dist, side, on, mine, dt, en) {
+  voice(e, i, model, en, nz = 0) { let s = en || stockOf(model); if (s && nz && s.tip !== nz) { if (e.nz?.[0] !== s || e.nz[1] !== nz) e.nz = [s, nz, { ...s, tip: nz }]; s = e.nz[2]; } if (!s) { if (e.ev) { e.ev.close(); e.ev = null; } return null; } e.ev ??= new EngineVoice(this.ctx, e.pan, this.phone && (i > 0 || this.weak) || this.weak ? 1 : 0); e.ev.set(s); return s; }
+  engine(i, car, model, dist, side, on, mine, dt, en, nz = 0) {
     const e = this.cars[i]; if (!e) return; e.w = (e.w || 0) + dt; if (e.w < this.step) return; dt = e.w; e.w = 0; const t = this.ctx.currentTime, sp = Math.hypot(car.v[0], car.v[1], car.v[2]), near = on && !(car.dead > 0) && !(car.hp <= 0) ? 1 / (1 + dist * dist * .008) : 0, [tone, bite, deep] = ENG[model] || ENG[0], th = Math.abs(car.in.th);
     if (e.m !== model) { e.m = model; CYL[cylOf(model)].forEach(([w, m, g], k) => { const q = e.o[k]; q[0].type = w; q[1] = m; q[2].gain.setTargetAtTime(g * (k === 3 && this.phone ? 2 : 1), t, .03); }); }
     // Dövrlər fizikadakı real ötürücüdən gəlir
-    const rev = Math.max(0, revOf(car, sp) * 1.25 - .25), eng = this.voice(e, i, model, en);
+    const rev = Math.max(0, revOf(car, sp) * 1.25 - .25), eng = this.voice(e, i, model, en, nz);
     const slipW = car.ground ? car.wsp || 0 : 0, want = (46 + (slipW > .3 && sp < 12 ? 20 + slipW * 88 : car.lc > 0 && sp < 1 ? 12 + car.lc * 92 : sp < .5 ? th * 18 : 26 + rev * 74 + car.gear * 5) + (car.ground ? 0 : 24)) * tone * (car.shiftT > 0 ? [.92, .68, .74, .95, .84][car.stat?.box | 0] : 1); e.rpm += (want - e.rpm) * Math.min(1, dt * 11);
     for (const [o, m] of e.o) o.frequency.setTargetAtTime(e.rpm * m, t, .02); e.lp.frequency.setTargetAtTime((420 + e.rpm * 8 + th * 900) * bite * (this.phone ? 1.6 : 1), t, .04); e.out.gain.setTargetAtTime(eng ? 0 : near * (mine ? .15 + th * .13 : .09 + th * .07) * (.7 + .3 * deep) * this.engV, t, .05);
     if (!!eng !== !!e.dis) { e.dis = !!eng; eng ? e.out.disconnect() : e.out.connect(e.pan); } // köhnə səs xətti işləmirsə, hesablanmır

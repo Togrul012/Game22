@@ -2,7 +2,7 @@
 // siyahı isə həmin yerlərə birbaşa sual göndərib açıq otaqları yığır. Oyunun özü yenə iki cihaz arasında birbaşa gedir.
 import { cleanName } from './data.js';
 
-export const PREFIX = 'nitro-v28-', SLOTS = 24, cleanRoom = s => (typeof s === 'string' ? s.replace(/[\s\u0000-\u001f]+/g, ' ').trim().slice(0, 24) : '');
+export const PREFIX = 'nitro-v29-', SLOTS = 24, cleanRoom = s => (typeof s === 'string' ? s.replace(/[\s\u0000-\u001f]+/g, ' ').trim().slice(0, 24) : '');
 // id, ad, ehtiyat ötürücünün yeri (birbaşa əlaqə alınmayanda)
 export const REGIONS = [['eu', 'Avropa (Almaniya)', 'eu'], ['az', 'Azərbaycan və Qafqaz', 'eu'], ['tr', 'Türkiyə', 'eu'], ['ru', 'Rusiya', 'eu'], ['as', 'Asiya', 'eu'], ['am', 'Amerika', 'us']];
 export function homeRegion() { // ilk dəfə: cihazın saat qurşağına görə

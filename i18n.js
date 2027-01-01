@@ -1470,6 +1470,54 @@ Dostunla əlaqə kəsildi.|Connection with your friend was lost.|Связь с �
 Dostun çıxdı. Oyun davam edir, otaq indi sənindir.|Your friend left. The game goes on and the room is yours now.|Друг вышел. Игра продолжается, комната теперь твоя.
 O biri komandada|On the other team|В другой команде
 Dostların oyuna sənsiz davam edəcək.|Your friends will play on without you.|Друзья продолжат игру без тебя.
+Tünd qara|Black|Чёрный
+Karbon bıçaq|Carbon blade|Карбоновое лезвие
+Hava kanallı|Vented|С воздуховодами
+Boru pillə|Tube step|Трубчатая подножка
+Kameralı|Chambered|Камерный
+Şaquli dilimli|Vertical slats|Вертикальные планки
+Üfüqi dilimli|Horizontal slats|Горизонтальные планки
+Bağlı panel|Closed panel|Глухая панель
+Arı şanı|Honeycomb|Соты
+Dördlü yumru|Quad round|Четыре круглых
+Nazik xətlər|Thin lines|Тонкие линии
+Üç bölməli|Three-bar|Три секции
+Köndələn relslər|Cross bars|Поперечные дуги
+Üzgəc antena|Shark fin antenna|Антенна-плавник
+LED işıq çubuğu|LED light bar|LED-балка
+Yük qutusu|Cargo box|Грузовой бокс
+Kuzov rəngində|Body colour|В цвет кузова
+Naxış rəngində|Accent colour|В цвет узора
+Ön və arxa|Front and rear|Спереди и сзади
+Yarış kəməri|Race strap|Гоночная петля
+Sancaqlı|Pins|Замки-штыри
+Dəri kəmərli|Leather straps|Кожаные ремни
+İri yumru|Big round|Большой круглый
+Çəp kəsik|Slash cut|Косой срез
+Oval|Oval|Овальный
+Dördkünc|Square|Квадратный
+Yuxarı baxan|Upward stack|Вверх
+Üçlük|Triple|Тройной
+Yan yubka|Side skirts|Боковые юбки
+Güzgülər|Mirrors|Зеркала
+Radiator barmaqlığı|Grille|Решётка радиатора
+Arxa fənərlər|Tail lights|Задние фонари
+Egzoz ucluğu|Exhaust tip|Насадка глушителя
+Dam hissəsi|Roof part|Деталь крыши
+Arxa şüşə jalüzü|Rear louvres|Жалюзи заднего стекла
+Kapot qıfılı|Bonnet pins|Замки капота
+Palçıqlıq|Mud flaps|Брызговики
+Yedək qarmağı|Tow hook|Буксирный крюк
+Düz axınlı|Straight-through|Прямоточный
+Qoşa barabanlı|Twin drum|Двойной барабан
+Səsboğucusuz|No silencer|Без глушителя
+Ön qapaq|Front cover|Передняя крышка
+Səsboğucunun növü|Silencer type|Тип глушителя
+Səsboğucunun üzlüyü|Silencer finish|Отделка глушителя
+Ucluğun üzlüyü|Tip finish|Отделка насадки
+Bu mühərrikə uyğununu qoy|Fit the one that suits this engine|Поставить подходящий этому мотору
+Düz axınlı: açıq və idman səsi. Kameralı: dərin gurultu, V8 üçün. Qoşa barabanlı: yumşaq və sakit, altı silindr və dizel üçün. Yarış: yüngül və çox uca. Səsboğucusuz: ən yüngül və ən uca.|Straight-through: open, sporty sound. Chambered: a deep rumble for a V8. Twin drum: smooth and quiet, for sixes and diesels. Race: light and very loud. No silencer: the lightest and the loudest.|Прямоточный: открытый спортивный звук. Камерный: глубокий рокот для V8. Двойной барабан: мягкий и тихий, для шестёрок и дизелей. Гоночный: лёгкий и очень громкий. Без глушителя: самый лёгкий и самый громкий.
+Borunun ucundakı nasadka. Forması maşının arxasında da görünür, səsə öz çalarını verir: iri ucluq dərin, çəp və üçlük ucluq iti səslənir.|The tip at the end of the pipe. Its shape also shows on the back of the car and colours the sound: a big tip sounds deeper, slash-cut and triple tips sound sharper.|Насадка на конце трубы. Её форма видна и сзади машины и меняет звук: большая звучит глубже, косая и тройная резче.
 Risk et|Take the risk|Рискнуть
 Yanıb|Burnt out|Сгорел
 Blok çatladı! Qazı burax, yoxsa mühərrik dağılacaq|The block has cracked! Lift off or the engine will come apart|Блок треснул! Отпусти газ, иначе мотор разлетится
